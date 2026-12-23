@@ -341,21 +341,21 @@ export default function HeroSection(): React.ReactElement {
           </div>
         </div>
 
-        {/* Anchor the portrait beside the copy on mobile and center it on desktop. */}
+        {/* Keep the lower quarter below the frame so parallax never exposes the image edge. */}
         <div
           ref={portraitWrapRef}
-          className="pointer-events-none absolute bottom-0 left-[69%] z-10 w-[min(133vw,69dvh)] -translate-x-1/2 max-xl:landscape:left-[71%] max-xl:landscape:w-[82dvh] xl:left-[55%] xl:z-20 xl:w-[min(68vw,94dvh)]"
+          className="pointer-events-none absolute bottom-0 left-[69%] z-10 w-[min(107vw,60dvh)] -translate-x-1/2 translate-y-1/4 max-xl:landscape:left-[71%] max-xl:landscape:w-[82dvh] xl:left-[55%] xl:z-20 xl:w-[min(56vw,86dvh)]"
         >
           <div ref={portraitMaskRef} className="hero-mask-reveal">
             <Image
-              src="/images/ishak-hero-relit.webp"
+              src="/images/ishak-hero-charcoal.webp"
               alt="Portrait of Ishak Qureshee Akib"
-              width={1600}
-              height={1600}
+              width={1086}
+              height={1448}
               quality={90}
               priority
-              sizes="(min-width: 1280px) min(68vw, 94vh), (orientation: landscape) 82vh, min(133vw, 69vh)"
-              className="h-auto w-full [mask-image:linear-gradient(to_right,transparent,black_9%)]"
+              sizes="(min-width: 1280px) min(56vw, 86vh), (orientation: landscape) 82vh, min(107vw, 60vh)"
+              className="h-auto w-full"
             />
           </div>
         </div>
