@@ -1,120 +1,320 @@
 @import "tailwindcss";
 
 @theme {
-  --color-teal: #00857d;
-  --color-orange: #fdb913;
-  --color-primary: #2396fb;
-  --color-red: #dd372f;
-  --font-auto_wide: var(--font-auto_wide);
+  --font-sans: var(--font-host-grotesk), "Host Grotesk", system-ui, -apple-system, sans-serif;
+  --font-host-grotesk: var(--font-host-grotesk), "Host Grotesk", system-ui, sans-serif;
+  --color-brand-orange: #f16b0d;
+  --color-brand-red: #e61416;
+  --color-surface-dark: #070707;
+  --color-surface-card: #161616;
+  --color-surface-cream: #f4efe9;
   --breakpoint-3xl: 121rem;
-  --animate-wheel: wheel 1.5s infinite;
+}
 
+:root {
+  --default-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-pill-fill: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  --ease-pill-text: cubic-bezier(0.625, 0.05, 0, 1);
+  --brand-orange: #f16b0d;
+  --brand-red: #e61416;
+  --brand-gradient: linear-gradient(90deg, #f16b0d 0%, #e61416 100%);
 }
 
 html {
   width: 100%;
-  position: relative;
-  scroll-behavior: smooth;
-  overflow-x: hidden;
+  background-color: #070707;
+  color: #ffffff;
+  scroll-behavior: auto;
 }
 
-ul, li {
-  list-style: none;
+body {
+  width: 100%;
+  overflow-x: clip;
+  background-color: #070707;
+  color: #ffffff;
+  font-family: var(--font-host-grotesk), "Host Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-.scroll-section {
+
+::selection {
+  background-color: #f16b0d;
+  color: #070707;
+}
+
+/* Custom Elena Voss gradient scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070707;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f16b0d 0%, #e61416 100%);
+  border-radius: 9999px;
+}
+
+/* Lenis helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Signature warm orange-crimson mesh gradient */
+.hero-mesh-bg {
+  background-color: #180d08;
+  background-image:
+    radial-gradient(65% 55% at 92% 6%, #f0640d 0%, transparent 65%),
+    radial-gradient(60% 55% at 4% 82%, #ec690f 0%, transparent 65%),
+    radial-gradient(75% 80% at 48% 42%, #b01205 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      #d8470a 0%,
+      #c0300a 28%,
+      #b01205 46%,
+      #7a1c08 68%,
+      #2a1108 88%,
+      #180d08 100%
+    );
+}
+
+/* Hero portrait diagonal mask reveal */
+.hero-mask-reveal {
+  --reveal: 125%;
+  -webkit-mask-image: linear-gradient(
+    to top left,
+    #000 var(--reveal, 125%),
+    transparent calc(var(--reveal, 125%) + 25%)
+  );
+  mask-image: linear-gradient(
+    to top left,
+    #000 var(--reveal, 125%),
+    transparent calc(var(--reveal, 125%) + 25%)
+  );
+}
+
+/* Skills card radial gradient mask flood (applied to leaf overlay only) */
+.skill-card-radial-mask {
+  --reveal: -40%;
+  -webkit-mask-image: radial-gradient(
+    circle at center,
+    #000 var(--reveal, -40%),
+    transparent min(calc(var(--reveal, -40%) + 18%), 100%)
+  );
+  mask-image: radial-gradient(
+    circle at center,
+    #000 var(--reveal, -40%),
+    transparent min(calc(var(--reveal, -40%) + 18%), 100%)
+  );
+}
+
+/* SplitText mask helpers */
+.char-mask {
+  overflow: clip;
+  padding-inline: 0.04em;
+  margin-inline: -0.04em;
+  display: inline-block;
+  vertical-align: top;
+}
+
+.line-mask {
+  overflow: clip;
+}
+
+/* Asymmetric vertical marquee behind Hero */
+@keyframes marquee-scroll-y {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.marquee-col-1 {
+  animation: marquee-scroll-y 14s linear infinite;
+  will-change: transform;
+}
+
+.marquee-col-2 {
+  animation: marquee-scroll-y 22s linear infinite;
+  will-change: transform;
+}
+
+.marquee-paused .marquee-col-1,
+.marquee-paused .marquee-col-2 {
+  animation-play-state: paused !important;
+}
+
+/* Animated multi-line underline */
+.under-multi {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 450ms var(--default-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .under-multi:hover,
+  .under-multi:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Pressable tactile feedback */
+.pressable {
+  transition: transform 150ms var(--ease-out-snappy);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* PillButton dot flood + dual-layer char roll */
+.pill-btn-dot {
+  transition: transform 400ms var(--ease-pill-fill);
+}
+
+.pill-btn-char {
+  display: inline-block;
+  text-shadow: 0 1.3em 0 currentColor;
+  transition: transform 600ms var(--ease-pill-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill-btn:hover .pill-btn-dot {
+    transform: scale(120);
+  }
+
+  .pill-btn:hover .pill-btn-char {
+    transform: translateY(-1.3em);
+  }
+}
+
+/* Interruptible CSS grid accordion (note: performs CSS layout cleanly without JS scrollHeight reads) */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 260ms var(--ease-out-snappy),
+    opacity 220ms var(--ease-out-snappy);
+}
+
+.faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+/* Contact modal status entry */
+.status-banner {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  position: relative;
-  scroll-margin-top: 80px;
-}
-@keyframes wheel {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-@keyframes sectionFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.scroll-section.revealed {
-  animation: sectionFadeIn 0.8s ease forwards;
-}
-.scroll-section::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 100px;
-  background: linear-gradient(to bottom, transparent, rgba(11, 47, 82, 0.1));
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.scroll-section:hover::after {
-  opacity: 1;
+  transition:
+    opacity 220ms var(--ease-out-snappy),
+    transform 220ms var(--ease-out-snappy);
 }
 
-@keyframes liquidWave {
-  0% { transform: translate(-50%, -75%) rotate(0deg); }
-  100% { transform: translate(-50%, -75%) rotate(360deg); }
-}
-.liquid-effect {
-  background: var(--liquid-bg-gradient);
-  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
-}
-.liquid-effect::before,
-.liquid-effect::after {
-  content: "";
-  width: 200%;
-  height: 200%;
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -75%);
-}
-.liquid-effect::before {
-  border-radius: 45%;
-  background: var(--liquid-bg);
-  animation: liquidWave 10s linear infinite;
-}
-.liquid-effect::after {
-  border-radius: 40%;
-  background: var(--liquid-bg-transparent);
-  animation: liquidWave 8s linear infinite;
-}
-.group-disabled .liquid-effect,
-.group-disabled .liquid-effect::before,
-.group-disabled .liquid-effect::after {
-  animation: none;
+@starting-style {
+  .status-banner {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #f16b0d;
+  outline-offset: 3px;
+}
+
+/* Synchronized sticky-choreography gate (>= 320x540 and no reduced-motion preference)
+   Matches Elena Voss responsive sticky architecture across mobile, tablet, and desktop
+   while falling back cleanly on landscape phones and reduced-motion setups. */
+.sticky-stage-active {
+  display: none;
+}
+
+.flow-fallback-only {
+  display: block;
+}
+
+@media (min-width: 320px) and (min-height: 540px) and (prefers-reduced-motion: no-preference) {
+  .sticky-stage-active {
+    display: block;
+  }
+
+  .flow-fallback-only {
+    display: none;
+  }
+
+  .hero-scroll-track {
+    height: 260vh;
+  }
+
+  .hero-sticky-frame {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+
+  .hero-marquee-backdrop {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .marquee-col-1 {
+    animation-duration: 12s;
+  }
+
+  .marquee-col-2 {
+    animation-duration: 19s;
+  }
+}
+
+/* Reduced motion: disable looping and transform-heavy transitions cleanly */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .marquee-col-1,
+  .marquee-col-2 {
+    animation: none !important;
   }
 
-  .animate-wheel,
-  .scroll-section.revealed,
-  .liquid-effect::before,
-  .liquid-effect::after {
-    animation: none;
+  .hero-mask-reveal {
+    --reveal: 125%;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
-  .scroll-section,
-  .liquid-effect {
-    transition-duration: 0.01ms;
+  .pill-btn-dot,
+  .pill-btn-char,
+  .pressable,
+  .faq-panel,
+  .under-multi {
+    transition-duration: 120ms !important;
+  }
+
+  .pill-btn:hover .pill-btn-char {
+    transform: none;
   }
 }

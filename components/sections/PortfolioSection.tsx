@@ -1,0 +1,454 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { ArrowUpRight, FolderOpen } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
+import { PROJECTS_DATA, type Project } from "@/lib/projects";
+import { getPortfolioSnapStep } from "@/lib/motionConfig";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import ProjectCaseStudyModal from "@/components/ui/ProjectCaseStudyModal";
+
+export default function PortfolioSection(): React.ReactElement {
+  const sectionRef = useRef<HTMLElement>(null);
+  const clipRef = useRef<HTMLDivElement>(null);
+  const deckStageRef = useRef<HTMLDivElement>(null);
+  const progressLineRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const deckTriggerRef = useRef<ScrollTrigger | null>(null);
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const { scrollToTarget } = useSmoothScroll();
+
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      const clip = clipRef.current;
+      const stage = deckStageRef.current;
+      const progressLine = progressLineRef.current;
+      if (!section || !clip || !stage) return;
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // 1. Separate curved ellipse transition ScrollTrigger
+      if (!prefersReduced) {
+        gsap.fromTo(
+          clip,
+          {
+            yPercent: -55,
+            clipPath: "ellipse(150% 100% at 50% 100%)",
+          },
+          {
+            yPercent: 0,
+            clipPath: "ellipse(60% 100% at 50% 100%)",
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "top 15%",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      }
+
+      // 2. Responsive 3-project snapped deck ScrollTrigger across mobile, tablet, and desktop
+      const mm = gsap.matchMedia();
+      mm.add(
+        "(min-width: 320px) and (min-height: 540px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const count = PROJECTS_DATA.length;
+          const snapStep = getPortfolioSnapStep(count);
+
+          cardRefs.current.forEach((card, idx) => {
+            if (!card) return;
+            gsap.set(card, {
+              yPercent: idx === 0 ? 0 : 105,
+              filter: "brightness(1)",
+            });
+          });
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: stage,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: true,
+              invalidateOnRefresh: true,
+              snap: {
+                snapTo: snapStep,
+                duration: { min: 0.2, max: 0.55 },
+                ease: "power1.inOut",
+              },
+              onUpdate: (self) => {
+                const nextIdx = Math.min(
+                  count - 1,
+                  Math.max(0, Math.round(self.progress * (count - 1))),
+                );
+                setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
+              },
+            },
+          });
+
+          deckTriggerRef.current = tl.scrollTrigger ?? null;
+
+          if (progressLine) {
+            tl.fromTo(
+              progressLine,
+              { scaleY: 0 },
+              { scaleY: 1, duration: count - 1, ease: "none" },
+              0,
+            );
+          }
+
+          for (let i = 0; i < count - 1; i += 1) {
+            const outgoing = cardRefs.current[i];
+            const incoming = cardRefs.current[i + 1];
+            if (outgoing) {
+              tl.to(outgoing, { filter: "brightness(0.32)", duration: 1, ease: "power2.inOut" }, i);
+            }
+            if (incoming) {
+              tl.to(incoming, { yPercent: 0, duration: 1, ease: "power2.inOut" }, i);
+            }
+          }
+
+          return () => {
+            deckTriggerRef.current = null;
+          };
+        },
+      );
+
+      return () => {
+        mm.revert();
+      };
+    },
+    { scope: sectionRef },
+  );
+
+  const jumpToProject = (index: number): void => {
+    const trigger = deckTriggerRef.current;
+    if (trigger) {
+      const ratio = PROJECTS_DATA.length > 1 ? index / (PROJECTS_DATA.length - 1) : 0;
+      const targetScroll = trigger.start + (trigger.end - trigger.start) * ratio;
+      scrollToTarget(targetScroll, { immediate: true });
+      requestAnimationFrame(() => {
+        ScrollTrigger.update();
+      });
+    }
+    setActiveIndex(index);
+  };
+
+  const activeProject = PROJECTS_DATA[activeIndex] ?? PROJECTS_DATA[0];
+
+  return (
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="relative w-full bg-[#070707]"
+      aria-labelledby="projects-heading"
+    >
+      {/* Curved horizon wipe into orange-red showcase */}
+      <div
+        ref={clipRef}
+        aria-hidden="true"
+        className="pointer-events-none relative z-10 -mb-px h-[14vh] w-full bg-gradient-to-r from-[#F16B0D] to-[#E61416] sm:h-[20vh] lg:h-[30vh]"
+        style={{ clipPath: "ellipse(150% 100% at 50% 100%)" }}
+      />
+
+      {/* Responsive Sticky Pinned Showcase across Mobile, Tablet, and Desktop (Elena Voss pattern) */}
+      <div
+        ref={deckStageRef}
+        className="sticky-stage-active relative h-[260vh] bg-gradient-to-r from-[#F16B0D] to-[#E61416] lg:h-[250vh]"
+      >
+        <div className="sticky top-0 flex h-[100dvh] w-full flex-col justify-between px-[5vw] pt-16 pb-5 sm:pt-20 sm:pb-8 lg:px-[4vw] lg:py-10">
+          <div className="flex items-end justify-between gap-4">
+            <h2
+              id="projects-heading"
+              className="text-[clamp(1.85rem,8vw,2.65rem)] leading-[1.06] font-medium tracking-[-0.03em] text-white md:text-[clamp(2.5rem,6vw,3.8rem)] lg:text-[clamp(2.8rem,4.8vw,5.2rem)]"
+            >
+              Selected Work
+            </h2>
+            <p className="shrink-0 rounded-full bg-[#070707]/80 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.12em] text-white uppercase sm:px-4 sm:text-xs">
+              0{activeIndex + 1} / 0{PROJECTS_DATA.length}
+            </p>
+          </div>
+
+          <div className="my-auto flex w-full flex-col gap-4 sm:gap-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-[3.5vw]">
+            {/* Compact Elena Voss Project Index (stacked above preview on mobile/tablet, left rail on desktop) */}
+            <div className="flex flex-col gap-4 lg:col-span-4 lg:gap-6">
+              <div className="relative pl-6 sm:pl-7">
+                {/* Vertical progress rail */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-2 bottom-2 left-[4px] w-[2px] rounded-full bg-white/30"
+                >
+                  <div
+                    ref={progressLineRef}
+                    className="h-full w-full origin-top rounded-full bg-white"
+                    style={{ transform: "scaleY(0)" }}
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2.5 sm:gap-4 lg:gap-5">
+                  {PROJECTS_DATA.map((project, idx) => {
+                    const isActive = idx === activeIndex;
+                    return (
+                      <button
+                        key={project.slug}
+                        type="button"
+                        onClick={() => jumpToProject(idx)}
+                        aria-current={isActive ? "step" : undefined}
+                        className="group relative flex cursor-pointer flex-col items-start text-left focus-visible:outline-white"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`absolute top-1.5 -left-6 h-2.5 w-2.5 rounded-full border transition-all duration-200 sm:top-2 sm:-left-7 ${
+                            isActive
+                              ? "scale-110 border-white bg-white"
+                              : "border-white/70 bg-[#F06A0E]"
+                          }`}
+                        />
+                        <span
+                          className={`text-[clamp(1.05rem,4.6vw,1.35rem)] leading-tight font-medium tracking-tight transition-opacity duration-200 md:text-[clamp(1.35rem,3.2vw,1.75rem)] lg:text-2xl xl:text-[1.9vw] ${
+                            isActive ? "text-white opacity-100" : "text-white/70 hover:text-white"
+                          }`}
+                        >
+                          {project.title}
+                        </span>
+                        <span className="mt-0.5 text-[11px] leading-tight text-white/90 sm:text-xs">
+                          {project.category}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Desktop high-contrast dark info dock */}
+              <div className="hidden rounded-2xl border border-white/15 bg-[#070707]/85 p-5 backdrop-blur-md lg:block">
+                <p className="text-sm leading-relaxed text-white/85">
+                  {activeProject.shortDescription}
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(activeProject)}
+                    className="pressable inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-colors hover:bg-white/90"
+                  >
+                    <FolderOpen className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span>View Case Study</span>
+                  </button>
+
+                  {activeProject.liveUrl && (
+                    <a
+                      href={activeProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white hover:bg-white/10"
+                    >
+                      <span>{activeProject.liveLabel ?? "Live Demo"}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    </a>
+                  )}
+
+                  {activeProject.clientRepo && (
+                    <a
+                      href={activeProject.clientRepo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${activeProject.title} GitHub repository`}
+                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white hover:bg-white/10"
+                    >
+                      <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Code</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Stacked showcase deck (full-width below index on mobile/tablet, col-span-8 right on desktop) */}
+            <div className="relative aspect-[16/10] max-h-[34dvh] w-full overflow-hidden rounded-xl sm:max-h-[42dvh] sm:rounded-2xl lg:col-span-8 lg:max-h-[66dvh]">
+              {PROJECTS_DATA.map((project, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <div
+                    key={project.slug}
+                    ref={(el) => {
+                      cardRefs.current[idx] = el;
+                    }}
+                    aria-hidden={!isActive}
+                    style={{ zIndex: idx + 1 }}
+                    className={`absolute inset-0 overflow-hidden rounded-xl bg-[#F4EFE9] p-1.5 shadow-2xl sm:rounded-2xl sm:p-2.5 ${
+                      isActive ? "pointer-events-auto" : "pointer-events-none"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      tabIndex={isActive ? 0 : -1}
+                      onClick={() => setSelectedProject(project)}
+                      aria-label={`Open ${project.title} case study and screenshots`}
+                      className="group relative block h-full w-full cursor-pointer overflow-hidden rounded-lg bg-[#111111] text-left sm:rounded-xl"
+                    >
+                      <Image
+                        src={project.image}
+                        alt={project.gallery[0]?.alt ?? project.title}
+                        fill
+                        sizes="(max-width: 1023px) 92vw, 62vw"
+                        priority={idx === 0}
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                      <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-[#070707]/85 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur-md sm:right-4 sm:bottom-4 sm:px-4 sm:py-2 sm:text-xs">
+                        <span>
+                          Explore {project.gallery.length}{" "}
+                          {project.gallery.length === 1 ? "view" : "screens"}
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                      </span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Mobile & Tablet compact high-contrast action dock directly under preview */}
+            <div className="rounded-2xl border border-white/15 bg-[#070707]/85 p-3.5 backdrop-blur-md sm:p-4 lg:hidden">
+              <p className="line-clamp-2 text-xs leading-relaxed text-white/85 sm:text-sm">
+                {activeProject.shortDescription}
+              </p>
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(activeProject)}
+                  className="pressable inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111111] transition-colors hover:bg-white/90"
+                >
+                  <FolderOpen className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Case Study</span>
+                </button>
+
+                {activeProject.liveUrl && (
+                  <a
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pressable inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/10"
+                  >
+                    <span>{activeProject.liveLabel ?? "Live Demo"}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                )}
+
+                {activeProject.clientRepo && (
+                  <a
+                    href={activeProject.clientRepo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${activeProject.title} GitHub repository`}
+                    className="pressable inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/10"
+                  >
+                    <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Code</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile / Tablet / Short-Viewport / Reduced-Motion Clean Flowing Layout */}
+      <div className="flow-fallback-only bg-gradient-to-r from-[#F16B0D] to-[#E61416] px-[5vw] py-14">
+        <h2 className="text-4xl leading-[1.1] font-medium tracking-[-0.03em] text-white sm:text-5xl">
+          Selected Work
+        </h2>
+
+        <div className="mt-10 flex flex-col gap-8">
+          {PROJECTS_DATA.map((project, idx) => (
+            <article
+              key={project.slug}
+              className="overflow-hidden rounded-3xl border border-white/15 bg-[#070707]/85 p-4 backdrop-blur-md"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedProject(project)}
+                className="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-2xl bg-[#F4EFE9]"
+                aria-label={`Open ${project.title} case study`}
+              >
+                <Image
+                  src={project.image}
+                  alt={project.gallery[0]?.alt ?? project.title}
+                  fill
+                  sizes="92vw"
+                  className="object-cover"
+                />
+              </button>
+
+              <div className="mt-5 px-1">
+                <p className="text-xs font-medium tracking-[0.12em] text-[#F16B0D] uppercase">
+                  0{idx + 1} · {project.category}
+                </p>
+                <h3 className="mt-1.5 text-2xl font-medium text-white">{project.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/80">
+                  {project.shortDescription}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="pressable inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#111111]"
+                  >
+                    <FolderOpen className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span>View Case Study</span>
+                  </button>
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white"
+                    >
+                      <span>{project.liveLabel ?? "Live Demo"}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    </a>
+                  )}
+
+                  {project.clientRepo && (
+                    <a
+                      href={project.clientRepo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white"
+                    >
+                      <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Code</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Warm bottom ambient bleed into #070707 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none h-24 w-full bg-gradient-to-b from-[#E61416]/55 via-[#7A1C08]/25 to-[#070707] blur-xl"
+      />
+
+      <ProjectCaseStudyModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+    </section>
+  );
+}

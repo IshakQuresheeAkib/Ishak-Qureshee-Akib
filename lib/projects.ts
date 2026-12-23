@@ -1,95 +1,168 @@
-import type { IconType } from "react-icons";
-import { FaReact, FaNodeJs, FaHtml5, FaCss3Alt } from "react-icons/fa";
-import { SiNextdotjs, SiTypescript, SiMongodb, SiExpress, SiTailwindcss, SiFirebase, SiStripe } from "react-icons/si";
+export interface ProjectGalleryItem {
+  src: string;
+  alt: string;
+  label: string;
+}
 
 export interface Project {
   id: number;
+  slug: string;
   title: string;
-  description: string;
+  category: string;
+  shortDescription: string;
+  overview: string;
   features: string[];
   image: string;
-  liveUrl: string;
+  gallery: ProjectGalleryItem[];
+  liveUrl?: string;
+  liveLabel?: string;
   clientRepo?: string;
   serverRepo?: string;
+  statusNote?: string;
   techStack: {
     frontend: string[];
     backend: string[];
     database: string[];
+    infrastructure?: string[];
   };
 }
-
-// Icon Mapping Helper
-export const TECH_ICONS: Record<string, IconType> = {
-  "React": FaReact,
-  "Next.js": SiNextdotjs,
-  "TypeScript": SiTypescript,
-  "JavaScript": FaReact,
-  "Tailwind CSS": SiTailwindcss,
-  "Node.js": FaNodeJs,
-  "Express.js": SiExpress,
-  "MongoDB": SiMongodb,
-  "Firebase": SiFirebase,
-  "Stripe": SiStripe,
-  "HTML": FaHtml5,
-  "CSS": FaCss3Alt
-};
 
 export const PROJECTS_DATA: Project[] = [
   {
     id: 1,
-    title: "Concord",
-    description: "A responsive full-stack MERN matrimony platform with role-based access control (RBAC) and JWT-secured authentication.",
+    slug: "minan",
+    title: "MINAN",
+    category: "Nationwide Apparel Commerce · Next.js 16 & PostgreSQL",
+    shortDescription:
+      "Full-stack apparel storefront and staff operations dashboard shipping across all 64 districts of Bangladesh.",
+    overview:
+      "Built directly with the brand owner in Sylhet to convert a physical clothing retail concept into a live nationwide commerce platform—covering requirement analysis, user journey design, full-stack engineering, technical SEO, web performance, and Linux VPS deployment.",
     features: [
-      "Stripe payment integration for contact requests",
-      "Role-based dashboards (Admin vs User)",
-      "Advanced filtering by location, age, gender"
+      "Migrated backend persistence from MongoDB/Mongoose to PostgreSQL with Drizzle ORM for strict relational inventory and order integrity.",
+      "Integrated tokenized bKash checkout requiring advance delivery-fee verification to curb return fraud on cash-on-delivery orders.",
+      "Optimized mobile speed with Speculation Rules API prerendering, anti-CLS layout skeletons, and responsive Cloudinary media.",
+      "Implemented Schema.org JSON-LD, dynamic metadata, public llms.txt discovery, and server-side Meta Conversions API (CAPI) with event deduplication.",
+      "Built an internal staff dashboard for real-time inventory management, order processing, and invoice printing.",
     ],
-    image: "https://i.ibb.co/jkHS0LD/IMG-20240227-WA0020-01-jpeg.jpg",
+    image: "/images/projects/minan-showcase.jpg",
+    gallery: [
+      {
+        src: "/images/projects/minan-showcase.jpg",
+        alt: "MINAN multi-device showcase displaying storefront, admin dashboard, and mobile product view",
+        label: "Multi-Device Overview",
+      },
+      {
+        src: "/images/projects/minan-dashboard.jpg",
+        alt: "MINAN staff analytics dashboard showing order overview chart and sample test orders",
+        label: "Staff Dashboard",
+      },
+      {
+        src: "/images/projects/minan-catalog.jpg",
+        alt: "MINAN featured categories storefront with apparel grid and pricing",
+        label: "Storefront Catalog",
+      },
+    ],
+    statusNote: "Sanitized Case Study · Private Repository (Live storefront undergoing maintenance)",
+    techStack: {
+      frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Zustand"],
+      backend: ["Express.js", "Drizzle ORM", "bKash API", "Meta CAPI"],
+      database: ["PostgreSQL"],
+      infrastructure: ["Cloudinary", "Linux VPS"],
+    },
+  },
+  {
+    id: 2,
+    slug: "salt-and-ember",
+    title: "Salt & Ember",
+    category: "Restaurant COD Ordering Platform · Next.js 16 & Docker",
+    shortDescription:
+      "Dark-mode dining storefront, real-time menu management, and kitchen order operations platform in Sylhet.",
+    overview:
+      "A full-stack Cash-on-Delivery restaurant ordering platform and dining showcase for Salt & Ember in Sylhet, Bangladesh. Pairs the custom 'Ember Seam' dark visual system in Next.js 16 with an Express.js, PostgreSQL 16, and Drizzle ORM backend packaged via Docker Compose behind Nginx and Certbot.",
+    features: [
+      "Staff dashboard controls prices, portion sizes, availability, and signed Cloudinary dish uploads while refreshing storefront cache automatically.",
+      "Server-enforced store hours, minimum order rules, authoritative fee calculations, Cloudflare Turnstile bot protection, and idempotent request keys preventing duplicate orders.",
+      "Customer order tracking via order code and phone number, paired with instant Telegram alerts for kitchen staff and separate cash-collection logging.",
+      "Dashboard analytics for revenue, Sylhet delivery zones, and top-selling dishes, backed by scheduled nightly PostgreSQL backups to Cloudflare R2.",
+    ],
+    image: "/images/projects/salt-ember-showcase.jpg",
+    gallery: [
+      {
+        src: "/images/projects/salt-ember-showcase.jpg",
+        alt: "Salt & Ember storefront, mobile menu, and tablet kitchen operations dashboard",
+        label: "Platform Overview",
+      },
+      {
+        src: "/images/projects/salt-ember-hero.jpg",
+        alt: "Salt & Ember dark Ember Seam homepage hero with category rail",
+        label: "Storefront Hero",
+      },
+      {
+        src: "/images/projects/salt-ember-menu.jpg",
+        alt: "Salt & Ember interactive dish catalog with search and category filters",
+        label: "Dish Catalog",
+      },
+      {
+        src: "/images/projects/salt-ember-flipbook.jpg",
+        alt: "Salt & Ember fanned interactive menu showcase",
+        label: "Interactive Menu",
+      },
+    ],
+    liveUrl: "https://salt-ember.vercel.app/",
+    liveLabel: "Visit Storefront",
+    statusNote: "Public Storefront Live · Dashboard shown with sample records",
+    techStack: {
+      frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
+      backend: ["Express.js", "Drizzle ORM", "Cloudflare Turnstile", "Telegram Alerts"],
+      database: ["PostgreSQL 16"],
+      infrastructure: ["Docker Compose", "Nginx", "Cloudinary", "Cloudflare R2"],
+    },
+  },
+  {
+    id: 3,
+    slug: "concord",
+    title: "Concord",
+    category: "Full-Stack MERN Platform · RBAC & Stripe",
+    shortDescription:
+      "Responsive matrimony platform with JWT-secured role-based dashboards, multi-criteria filtering, and Stripe checkout.",
+    overview:
+      "A full-stack MERN application built around secure role separation between administrators and registered members, featuring advanced profile filtering and monetized contact-request workflows via Stripe.",
+    features: [
+      "Stripe payment integration handling verified contact-request unlocks.",
+      "JWT-protected Role-Based Access Control (RBAC) powering distinct Admin and User dashboards.",
+      "Advanced multi-parameter filtering across location, age range, and gender.",
+    ],
+    image: "/images/projects/concord-showcase.jpg",
+    gallery: [
+      {
+        src: "/images/projects/concord-showcase.jpg",
+        alt: "Concord matrimony web platform showcase screenshot",
+        label: "Platform Preview",
+      },
+    ],
     liveUrl: "https://assignment-12-847d7.web.app/",
+    liveLabel: "Live Demo",
     clientRepo: "https://github.com/IshakQuresheeAkib/concord",
     serverRepo: "https://github.com/IshakQuresheeAkib/concord-server",
     techStack: {
       frontend: ["React", "Tailwind CSS"],
-      backend: ["Node.js", "Express.js"],
-      database: ["MongoDB"]
-    }
-  },
-  {
-    id: 2,
-    title: "NourishNet",
-    description: "NourishNet is a Community Food Sharing and Surplus Reduction Platform offering a user-friendly interface for donation tracking and profile management.",
-    features: [
-      "Surplus food listing and management",
-      "Food request system with status tracking",
-      "Donor dashboard for delivery confirmation"
-    ],
-    image: "https://i.ibb.co/Z8BTdK4/Whats-App-Image-2024-02-27-at-23-19-30-a5c82f45.jpg",
-    liveUrl: "https://nourish-net.web.app/",
-    clientRepo: "https://github.com/IshakQuresheeAkib/nourish-net",
-    serverRepo: "https://github.com/IshakQuresheeAkib/nourish-net-server",
-    techStack: {
-      frontend: ["React", "TypeScript"],
-      backend: ["Node.js", "Express.js"],
-      database: ["MongoDB"]
-    }
-  },
-  {
-    id: 3,
-    title: "Car Canvas",
-    description: "Car Canvas allows visitors to easily browse and explore a diverse selection of cars from renowned automobile manufacturers worldwide.",
-    features: [
-      "Add cars with specific details",
-      "Shopping cart management functionality",
-      "Fully responsive design across devices"
-    ],
-    image: "https://i.ibb.co/myZqSvL/Whats-App-Image-2024-02-28-at-00-13-23-c0f74721.jpg",
-    liveUrl: "https://car-canvas.web.app/",
-    clientRepo: "https://github.com/IshakQuresheeAkib/car-canvas",
-    serverRepo: "https://github.com/IshakQuresheeAkib/car-canvas-server",
-    techStack: {
-      frontend: ["React", "Tailwind CSS"],
-      backend: ["Node.js", "Express.js"],
-      database: ["MongoDB"]
-    }
+      backend: ["Node.js", "Express.js", "JWT", "Stripe"],
+      database: ["MongoDB"],
+    },
   },
 ];
+
+export const HERO_MARQUEE_MEDIA = {
+  columnOne: [
+    { src: "/images/projects/minan-showcase.jpg", alt: "MINAN commerce platform preview" },
+    { src: "/images/projects/salt-ember-hero.jpg", alt: "Salt & Ember storefront hero preview" },
+    { src: "/images/projects/minan-dashboard.jpg", alt: "MINAN admin analytics dashboard" },
+    { src: "/images/projects/salt-ember-flipbook.jpg", alt: "Salt & Ember interactive menu showcase" },
+  ],
+  columnTwo: [
+    { src: "/images/projects/salt-ember-showcase.jpg", alt: "Salt & Ember multi-device showcase" },
+    { src: "/images/projects/minan-catalog.jpg", alt: "MINAN apparel storefront catalog" },
+    { src: "/images/projects/salt-ember-menu.jpg", alt: "Salt & Ember dish catalog interface" },
+    { src: "/images/projects/concord-showcase.jpg", alt: "Concord MERN platform preview" },
+  ],
+} as const;

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" fill="none" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="waveGlowLeft" cx="15%" cy="95%" r="65%">
+      <stop offset="0%" stop-color="#F16B0D" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#E61416" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#070707" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="waveGlowRight" cx="85%" cy="90%" r="60%">
+      <stop offset="0%" stop-color="#F0640D" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#B01205" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#070707" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="waveBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F16B0D" />
+      <stop offset="50%" stop-color="#E61416" />
+      <stop offset="100%" stop-color="#F0640D" />
+    </linearGradient>
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="42" />
+    </filter>
+  </defs>
+  <rect width="1440" height="520" fill="#070707" />
+  <ellipse cx="260" cy="480" rx="640" ry="260" fill="url(#waveGlowLeft)" filter="url(#softBlur)" />
+  <ellipse cx="1180" cy="460" rx="600" ry="250" fill="url(#waveGlowRight)" filter="url(#softBlur)" />
+  <path
+    d="M0 355C210 270 430 250 720 320C1010 390 1235 335 1440 245V520H0V355Z"
+    fill="url(#waveBand)"
+    fill-opacity="0.62"
+    filter="url(#softBlur)"
+  />
+  <path
+    d="M0 420C280 350 520 395 820 435C1100 472 1280 415 1440 365V520H0V420Z"
+    fill="url(#waveBand)"
+    fill-opacity="0.82"
+    filter="url(#softBlur)"
+  />
+</svg>
