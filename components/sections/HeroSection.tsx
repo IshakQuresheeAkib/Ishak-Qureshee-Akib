@@ -348,7 +348,7 @@ export default function HeroSection(): React.ReactElement {
         >
           <div ref={portraitMaskRef} className="hero-mask-reveal">
             <Image
-              src="/images/ishak-hero-relit.webp"
+              src="/images/ishak-hero-charcoal.webp"
               alt="Portrait of Ishak Qureshee Akib"
               width={1086}
               height={1448}
