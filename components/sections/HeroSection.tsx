@@ -355,7 +355,7 @@ export default function HeroSection(): React.ReactElement {
               quality={90}
               priority
               sizes="(min-width: 1280px) min(68vw, 94vh), (orientation: landscape) 82vh, min(133vw, 69vh)"
-              className="h-auto w-full"
+              className="h-auto w-full [mask-image:linear-gradient(to_right,transparent,black_9%)]"
             />
           </div>
         </div>

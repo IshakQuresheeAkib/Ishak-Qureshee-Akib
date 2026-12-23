@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState, type UIEvent } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { SKILL_CAPABILITIES, type SkillEntry } from "@/lib/skills";
 import { computeHorizontalTravel } from "@/lib/motionConfig";
@@ -28,6 +29,7 @@ function SkillIcons({ skills }: { skills: SkillEntry[] }): React.ReactElement {
 
 export default function SkillsSection(): React.ReactElement {
   const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const maskRefs = useRef<Array<HTMLDivElement | null>>([]);
   const activeCardRef = useRef(0);
   const [activeCard, setActiveCard] = useState(0);
@@ -72,6 +74,30 @@ export default function SkillsSection(): React.ReactElement {
   useGSAP(
     () => {
       maskRefs.current[0]?.style.setProperty("--reveal", "100%");
+
+      const track = trackRef.current;
+      if (!track) return;
+
+      const media = gsap.matchMedia();
+      media.add("(min-height: 540px) and (prefers-reduced-motion: no-preference)", () => {
+        let travel = 0;
+        const updateTrack = ({ progress }: ScrollTrigger): void => {
+          if (travel > 0) track.scrollLeft = progress * travel;
+        };
+
+        ScrollTrigger.create({
+          trigger: track,
+          start: "center 66%",
+          end: "center 34%",
+          onUpdate: updateTrack,
+          onRefresh: (trigger) => {
+            travel = computeHorizontalTravel(track.scrollWidth, track.clientWidth);
+            updateTrack(trigger);
+          },
+        });
+      });
+
+      return () => media.revert();
     },
     { scope: sectionRef },
   );
@@ -109,9 +135,10 @@ export default function SkillsSection(): React.ReactElement {
       </div>
 
       <div
+        ref={trackRef}
         data-lenis-prevent-horizontal
         onScroll={handleScroll}
-        className="mt-3 flex snap-x snap-proximity items-stretch gap-[5vw] overflow-x-auto scroll-px-[5vw] px-[5vw] pt-1 md:gap-[3vw] lg:mt-5 lg:gap-[2vw] lg:scroll-px-[4vw] lg:px-[4vw]"
+        className="mt-3 flex items-stretch gap-[5vw] overflow-x-auto px-[5vw] pt-1 [scrollbar-width:none] md:gap-[3vw] lg:mt-5 lg:gap-[2vw] lg:px-[4vw]"
       >
         {SKILL_CAPABILITIES.map((card, idx) => {
           const isActive = idx === activeCard;
@@ -122,7 +149,7 @@ export default function SkillsSection(): React.ReactElement {
               onClick={() => activateCard(idx)}
               onMouseEnter={() => activateCard(idx)}
               onFocus={() => activateCard(idx)}
-              className="relative flex w-[78vw] min-w-[272px] max-w-[340px] shrink-0 snap-start cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/20 bg-[#161616] p-4 transition-colors duration-300 focus-visible:-outline-offset-4 motion-reduce:transition-none sm:p-5 md:w-[56vw] md:min-w-[380px] md:max-w-[440px] md:p-7 lg:w-[29vw] lg:min-w-[350px] lg:max-w-[460px] lg:p-8"
+              className="relative flex w-[78vw] min-w-[272px] max-w-[340px] shrink-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/20 bg-[#161616] p-4 transition-colors duration-300 focus-visible:-outline-offset-4 motion-reduce:transition-none sm:p-5 md:w-[56vw] md:min-w-[380px] md:max-w-[440px] md:p-7 lg:w-[29vw] lg:min-w-[350px] lg:max-w-[460px] lg:p-8"
             >
               {/* Radial gradient mask overlay (leaf element only) */}
               <div
@@ -168,7 +195,7 @@ export default function SkillsSection(): React.ReactElement {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 px-[5vw] text-xs font-medium tracking-[0.12em] text-white/60 uppercase lg:hidden">
-        <span>Scroll horizontally to explore</span>
+        <span>Scroll to explore capabilities</span>
         <span className="text-white">
           0{activeCard + 1} / 0{SKILL_CAPABILITIES.length}
         </span>
