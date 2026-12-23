@@ -1,26 +1,34 @@
-import Banner from "@/components/sections/Banner/Banner";
-import Projects from "@/components/sections/Projects/Projects";
-import MySkills from "@/components/sections/MySkills/MySkills";
-import Experience from "@/components/sections/Experience/Experience";
-import Education from "@/components/sections/Education/Education";
-import ContactUs from "@/components/sections/ContactUs/ContactUs";
-import SectionIndicator from "@/components/ui/SectionIndicator/SectionIndicator";
+import HeroSection from "@/components/sections/HeroSection";
+import PortfolioSection from "@/components/sections/PortfolioSection";
+import AboutSection from "@/components/sections/AboutSection";
+import ExperienceSection from "@/components/sections/ExperienceSection";
+import HighlightsSection from "@/components/sections/HighlightsSection";
+import FaqSection from "@/components/sections/FaqSection";
+import { PERSONAL_INFO, SOCIAL_LINKS } from "@/lib/constants";
 
 export default function HomePage(): React.ReactElement {
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Ishak Qureshee Akib",
+    name: PERSONAL_INFO.fullName,
     alternateName: ["Akib", "Qureshee"],
     jobTitle: "Front-End Developer",
+    email: `mailto:${PERSONAL_INFO.email}`,
     url: "https://ishak-qureshee-akib.netlify.app",
-    sameAs: [
-      "https://github.com/ishakqureshee",
-      "https://linkedin.com/in/ishakqureshee",
-      "https://www.facebook.com/AkibIshak"
+    sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.facebook],
+    knowsAbout: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Express.js",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "MongoDB",
+      "Docker",
+      "Front-End Development",
+      "Full-Stack Web Development",
     ],
-    knowsAbout: ["Web Development", "React", "Next.js", "Front-End development", "software development", "programming", "technology"],
   };
 
   return (
@@ -29,16 +37,13 @@ export default function HomePage(): React.ReactElement {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <SectionIndicator />
 
-      <div className="scroll-container xl:mx-10 md:mx-8 mx-2 relative">
-        <Banner />
-        <Projects />
-        <MySkills /> 
-        <Experience />
-        <Education />
-        <ContactUs /> 
-      </div>
+      <HeroSection />
+      <PortfolioSection />
+      <AboutSection />
+      <ExperienceSection />
+      <HighlightsSection />
+      <FaqSection />
     </>
   );
 }

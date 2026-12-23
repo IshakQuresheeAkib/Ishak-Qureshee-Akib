@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import CustomButton from "@/components/ui/CustomButton/CustomButton";
+import PillButton from "@/components/ui/PillButton";
 
 interface ErrorProps {
   error: Error & { digest?: string };
@@ -10,30 +10,21 @@ interface ErrorProps {
 
 export default function Error({ error, reset }: ErrorProps): React.ReactElement {
   useEffect(() => {
-    // Log the error to an error reporting service
     console.error("Application error:", error);
   }, [error]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center text-white px-4">
-      <div className="text-center max-w-md">
-        <h1 className="text-6xl font-bold mb-4 text-red-500">Oops!</h1>
-        <h2 className="text-2xl mb-4">Something went wrong</h2>
-        <p className="text-white/70 mb-8">
-          We apologize for the inconvenience. An unexpected error has occurred.
+    <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#070707] px-6 text-center text-white">
+      <div className="max-w-md space-y-5">
+        <p className="text-xs font-medium tracking-[0.18em] text-[#F16B0D] uppercase">Error</p>
+        <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">Something went wrong</h1>
+        <p className="text-base text-white/70">
+          An unexpected error occurred while rendering this view.
         </p>
-        {error.digest && (
-          <p className="text-white/50 text-sm mb-4">
-            Error ID: {error.digest}
-          </p>
-        )}
-        <div className="flex gap-4 justify-center">
-          <CustomButton variant="primary" onClick={reset} content="Try Again" />
-          <CustomButton
-            variant="secondary"
-            href="/"
-            content="Go Home"
-          />
+        {error.digest && <p className="text-xs text-white/45">Error ID: {error.digest}</p>}
+        <div className="flex flex-wrap justify-center gap-3 pt-2">
+          <PillButton variant="gradient" onClick={reset} label="Try Again" />
+          <PillButton variant="light" href="/" label="Go Home" />
         </div>
       </div>
     </div>

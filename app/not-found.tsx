@@ -1,14 +1,16 @@
-import CustomButton from "@/components/ui/CustomButton/CustomButton";
+import PillButton from "@/components/ui/PillButton";
 
 export default function NotFound(): React.ReactElement {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center text-white">
-      <h1 className="text-6xl font-bold mb-4">404</h1>
-      <h2 className="text-2xl mb-8">Page Not Found</h2>
-      <p className="text-white/70 mb-8">
-        The page you are looking for does not exist.
+    <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#070707] px-6 text-center text-white">
+      <p className="text-xs font-medium tracking-[0.18em] text-[#F16B0D] uppercase">404</p>
+      <h1 className="mt-3 text-5xl font-medium tracking-tight sm:text-6xl">Page Not Found</h1>
+      <p className="mt-4 max-w-md text-base text-white/70">
+        The page you are looking for does not exist or has moved.
       </p>
-      <CustomButton variant="primary" size="md" content="Go Home" href="/" />
+      <div className="mt-8">
+        <PillButton variant="light" href="/" label="Back to Portfolio" />
+      </div>
     </div>
   );
 }

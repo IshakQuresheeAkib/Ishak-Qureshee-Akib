@@ -1,0 +1,364 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import SocialLinks from "@/components/ui/SocialLinks";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import { useGSAP } from "@gsap/react";
+import { Pause, Play } from "lucide-react";
+import { PERSONAL_INFO } from "@/lib/constants";
+import { HERO_MARQUEE_MEDIA } from "@/lib/projects";
+import { computeParallaxOffset } from "@/lib/motionConfig";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+}
+
+export default function HeroSection(): React.ReactElement {
+  const sectionRef = useRef<HTMLElement>(null);
+  const heroCardRef = useRef<HTMLDivElement>(null);
+  const textLayerRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const subtitleTopRef = useRef<HTMLParagraphElement>(null);
+  const subtitleBottomRef = useRef<HTMLParagraphElement>(null);
+  const portraitWrapRef = useRef<HTMLDivElement>(null);
+  const portraitMaskRef = useRef<HTMLDivElement>(null);
+  const marqueeLayerRef = useRef<HTMLDivElement>(null);
+
+  const [marqueePaused, setMarqueePaused] = useState(false);
+
+  // Entrance + scroll-scrubbed scale choreography
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      const heroCard = heroCardRef.current;
+      const heading = headingRef.current;
+      const subTop = subtitleTopRef.current;
+      const subBottom = subtitleBottomRef.current;
+      const portraitMask = portraitMaskRef.current;
+      const marqueeLayer = marqueeLayerRef.current;
+      if (!section || !heroCard || !heading || !subTop || !subBottom || !portraitMask || !marqueeLayer) {
+        return;
+      }
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const header = document.getElementById("header");
+
+      if (prefersReduced) {
+        gsap.set(portraitMask, { "--reveal": "125%", opacity: 1 });
+        if (header) gsap.set(header, { opacity: 1, yPercent: 0 });
+        return;
+      }
+
+      // 1. Portrait diagonal mask sweep + fade
+      const maskProxy = { reveal: -40 };
+      gsap.set(portraitMask, { "--reveal": "-40%", opacity: 0 });
+      gsap.to(maskProxy, {
+        reveal: 125,
+        duration: 2.2,
+        ease: "power2.out",
+        onUpdate: () => {
+          portraitMask.style.setProperty("--reveal", `${maskProxy.reveal}%`);
+        },
+      });
+      gsap.to(portraitMask, {
+        opacity: 1,
+        duration: 1.1,
+        ease: "power2.out",
+      });
+
+      // 2. Hero H1 SplitText chars with smartWrap & autoSplit
+      const splitHeading = SplitText.create(heading, {
+        type: "chars",
+        mask: "chars",
+        smartWrap: true,
+        autoSplit: true,
+        onSplit(self) {
+          return gsap.from(self.chars, {
+            yPercent: 110,
+            stagger: 0.016,
+            duration: 0.85,
+            ease: "power3.out",
+            delay: 0.3,
+          });
+        },
+      });
+
+      // 3. Split-corner subtitles SplitText lines
+      const splitSubs = SplitText.create([subTop, subBottom], {
+        type: "lines",
+        mask: "lines",
+        autoSplit: true,
+        onSplit(self) {
+          return gsap.from(self.lines, {
+            yPercent: 105,
+            opacity: 0,
+            stagger: 0.08,
+            duration: 0.7,
+            ease: "power3.out",
+            delay: 0.65,
+          });
+        },
+      });
+
+      // 4. Header drop-in entrance
+      if (header) {
+        gsap.fromTo(
+          header,
+          { yPercent: -45, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.75, ease: "power3.out", delay: 0.8 },
+        );
+      }
+
+      // 5. Scroll-scrubbed shrink exposing 2-column project marquee across mobile, tablet, and desktop
+      const mm = gsap.matchMedia();
+      mm.add(
+        "(min-width: 320px) and (min-height: 540px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          gsap.set(heroCard, {
+            scale: 1,
+            transformOrigin: "center center",
+            willChange: "transform",
+          });
+          gsap.set(marqueeLayer, {
+            opacity: 0.3,
+            scale: 1.04,
+            willChange: "transform, opacity",
+          });
+
+          const scrubTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          scrubTl.to(
+            heroCard,
+            {
+              scale: 0.5,
+              ease: "power2.inOut",
+              duration: 1,
+            },
+            0,
+          );
+
+          scrubTl.to(
+            marqueeLayer,
+            {
+              opacity: 1,
+              scale: 1,
+              ease: "power2.out",
+              duration: 0.35,
+            },
+            0.18,
+          );
+
+          ScrollTrigger.refresh();
+        },
+      );
+
+      return () => {
+        mm.revert();
+        splitHeading.revert();
+        splitSubs.revert();
+      };
+    },
+    { scope: sectionRef },
+  );
+
+  // Desktop fine-pointer mouse parallax with 0.08 exponential lerp
+  useEffect(() => {
+    const portrait = portraitWrapRef.current;
+    const textLayer = textLayerRef.current;
+    if (!portrait || !textLayer) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (prefersReduced || !isFinePointer || window.innerWidth < 1024) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rafId = 0;
+
+    const onMouseMove = (event: MouseEvent): void => {
+      targetX = (event.clientX / window.innerWidth) * 2 - 1;
+      targetY = (event.clientY / window.innerHeight) * 2 - 1;
+    };
+
+    const tick = (): void => {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+
+      const px = computeParallaxOffset(currentX, 24);
+      const py = computeParallaxOffset(currentY, 20);
+      const tx = computeParallaxOffset(currentX, 10);
+      const ty = computeParallaxOffset(currentY, 8);
+
+      portrait.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+      textLayer.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener("mousemove", onMouseMove);
+      cancelAnimationFrame(rafId);
+      portrait.style.transform = "";
+      textLayer.style.transform = "";
+    };
+  }, []);
+
+  const colOneItems = [...HERO_MARQUEE_MEDIA.columnOne, ...HERO_MARQUEE_MEDIA.columnOne];
+  const colTwoItems = [...HERO_MARQUEE_MEDIA.columnTwo, ...HERO_MARQUEE_MEDIA.columnTwo];
+
+  return (
+    <section
+      id="banner"
+      ref={sectionRef}
+      className="hero-scroll-track relative w-full bg-[#070707]"
+      aria-label="Introduction"
+    >
+      {/* Behind-hero 2-column vertical marquee (scroll reveal) */}
+      <div
+        className={`hero-marquee-backdrop pointer-events-none absolute inset-0 hidden ${
+          marqueePaused ? "marquee-paused" : ""
+        }`}
+      >
+        <div
+          ref={marqueeLayerRef}
+          className="sticky top-0 h-[100dvh] w-full overflow-hidden px-[4vw] py-4 max-lg:px-[5vw]"
+        >
+          <div className="grid h-full grid-cols-2 gap-[2.5vw] max-md:gap-[3vw]">
+            <div className="overflow-hidden">
+              <div className="marquee-col-1 flex flex-col gap-[2.5vw] max-md:gap-[3vw]">
+                {colOneItems.map((item, idx) => (
+                  <div
+                    key={`col1-${item.src}-${idx}`}
+                    className="relative h-[54vw] w-full overflow-hidden rounded-lg border border-white/10 bg-[#141414] md:h-[42vw] lg:aspect-[16/10] lg:h-auto"
+                  >
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 767px) 46vw, 48vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="overflow-hidden">
+              <div className="marquee-col-2 flex flex-col gap-[2.5vw] max-md:gap-[3vw]">
+                {colTwoItems.map((item, idx) => (
+                  <div
+                    key={`col2-${item.src}-${idx}`}
+                    className="relative h-[54vw] w-full overflow-hidden rounded-lg border border-white/10 bg-[#141414] md:h-[42vw] lg:aspect-[16/10] lg:h-auto"
+                  >
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 767px) 46vw, 48vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* WCAG 2.2.2 Pause/Play toggle for persistent marquee motion */}
+          <button
+            type="button"
+            onClick={() => setMarqueePaused((prev) => !prev)}
+            aria-label={marqueePaused ? "Resume background marquee" : "Pause background marquee"}
+            className="pressable pointer-events-auto absolute right-[5vw] bottom-5 z-30 inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#070707]/85 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition-colors hover:border-white/40 lg:right-[2.5vw] lg:bottom-6"
+          >
+            {marqueePaused ? (
+              <>
+                <Play className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>Play reel</span>
+              </>
+            ) : (
+              <>
+                <Pause className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>Pause reel</span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Foreground sticky Hero composition matching Elena Voss reference */}
+      <div
+        ref={heroCardRef}
+        className="hero-mesh-bg hero-sticky-frame relative z-20 flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden px-[4vw] pt-[max(5rem,12svh)] pb-0 shadow-[0_30px_90px_rgba(0,0,0,0.65)] md:pt-[max(6.5rem,12svh)] [@media(max-height:32rem)_and_(orientation:landscape)]:pt-20 xl:pt-28 max-xl:px-[5vw]"
+      >
+        {/* Subtle bottom atmospheric vignette + mobile left-edge text legibility wash */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_78%_96%,rgba(12,5,4,0.82)_0%,transparent_70%)] max-xl:bg-[linear-gradient(125deg,rgba(12,5,4,0.28)_0%,transparent_52%,rgba(12,5,4,0.78)_100%)]"
+        />
+
+        {/* Editorial text layer (z-20 on mobile/tablet over bottom-right portrait, z-10 behind center portrait on desktop) */}
+        <div
+          ref={textLayerRef}
+          className="relative z-20 flex w-full flex-1 flex-col justify-start gap-[3svh] xl:gap-8 xl:z-10 xl:flex-row xl:items-stretch xl:justify-between xl:pb-14"
+        >
+          <div className="flex w-full flex-col items-start gap-[2svh] xl:w-[46%] xl:justify-center xl:gap-6">
+            <h1
+              ref={headingRef}
+              className="text-[min(18vw,9.5svh)] max-xl:landscape:text-[min(10vw,11svh)] leading-[1.04] font-medium tracking-[-0.03em] text-white xl:text-[clamp(3.8rem,7.2vw,7.8rem)]"
+            >
+              {PERSONAL_INFO.heroLines[0]}
+              <br />
+              {PERSONAL_INFO.heroLines[1]}
+              <br />
+              {PERSONAL_INFO.heroLines[2]}
+            </h1>
+            <SocialLinks hero />
+          </div>
+
+          {/* Split top-right & bottom-right on desktop; left-aligned stacked column on tablet & mobile (Elena Voss pattern) */}
+          <div className="flex w-fit flex-col items-start gap-[2svh] [@media(max-height:32rem)_and_(orientation:landscape)]:flex-row [@media(max-height:32rem)_and_(orientation:landscape)]:gap-[4vw] text-left text-[clamp(1rem,min(4.8vw,2.7svh),2rem)] leading-[1.28] font-normal text-white/95 xl:w-[15rem] xl:flex-col xl:items-end xl:justify-between xl:gap-6 xl:py-4 xl:text-right xl:text-[clamp(0.95rem,1.2vw,1.25rem)]">
+            <p ref={subtitleTopRef} className="max-w-[12ch] max-xl:text-balance">
+              {PERSONAL_INFO.heroSubtitles[0]}
+            </p>
+            <p ref={subtitleBottomRef} className="max-w-[12ch] max-xl:text-balance">
+              {PERSONAL_INFO.heroSubtitles[1]}
+            </p>
+          </div>
+        </div>
+
+        {/* Anchor the portrait beside the copy on mobile and center it on desktop. */}
+        <div
+          ref={portraitWrapRef}
+          className="pointer-events-none absolute bottom-0 left-[69%] z-10 w-[min(133vw,69dvh)] -translate-x-1/2 max-xl:landscape:left-[71%] max-xl:landscape:w-[82dvh] xl:left-[55%] xl:z-20 xl:w-[min(68vw,94dvh)]"
+        >
+          <div ref={portraitMaskRef} className="hero-mask-reveal">
+            <Image
+              src="/images/ishak-hero-panjabi.webp"
+              alt="Portrait of Ishak Qureshee Akib"
+              width={1254}
+              height={1254}
+              priority
+              sizes="(min-width: 1280px) min(68vw, 94vh), (orientation: landscape) 82vh, min(133vw, 69vh)"
+              className="h-auto w-full"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
