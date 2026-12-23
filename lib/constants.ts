@@ -1,6 +1,3 @@
-export const ANIMATION_DURATION = 1;
-export const SCROLL_THRESHOLD = 100;
-
 export interface EducationItem {
   id: number;
   period: string;
@@ -16,15 +13,6 @@ export const SOCIAL_LINKS = {
 
 export const EXTERNAL_URLS = {
   resume: "https://www.dropbox.com/scl/fi/5t5b4xapf2ktardww479f/Akib_software_developer.pdf?rlkey=3o3kso6hfme7fjj8oio7dcroo&st=3seeh8rm&dl=1",
-  aboutImage: "https://i.ibb.co/hJbS7G9G/Untitled-design-1.png",
-} as const;
-
-export const PERSONAL_INFO = {
-  name: "Ishak Qureshee Akib",
-  email: "Akibqureshee11@gmail.com",
-  location: "Sylhet, Bangladesh",
-  passion: "Traveling & Hiking",
-  age: "26 years",
 } as const;
 
 export const getEmailJSConfig = () => ({

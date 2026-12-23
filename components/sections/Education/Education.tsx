@@ -1,26 +1,17 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Title from "@/components/ui/Title/Title";
 import { EDUCATION_DATA, EducationItem } from "@/lib/constants";
 
 export default function Education(): React.ReactElement {
   return (
-    <section className="scroll-section max-w-6xl mx-auto py-12 sm:py-9 lg:py-12 px-4 sm:px-6 lg:px-8" id="education">
+    <section className="deferred-section scroll-section max-w-6xl mx-auto py-12 sm:py-9 lg:py-12 px-4 sm:px-6 lg:px-8" id="education">
       <div className="mx-auto w-fit pb-8 sm:pb-12 lg:pb-16">
         <Title>Education</Title>
       </div>
-      <motion.div
-        className="flex flex-wrap gap-6 sm:gap-10 lg:gap-16 xl:gap-20 justify-center text-white"
-        initial={{ y: 50, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: true }}
-      >
+      <div className="flex flex-wrap gap-6 sm:gap-10 lg:gap-16 xl:gap-20 justify-center text-white">
         {EDUCATION_DATA.map((item) => (
           <EducationCard key={item.id} item={item} />
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 }

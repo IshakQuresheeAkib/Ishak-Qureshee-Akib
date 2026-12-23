@@ -1,17 +1,5 @@
-"use client";
-
 import type { ReactElement } from "react";
-import { motion } from "framer-motion";
 import { Skill } from "@/lib/skills";
-
-const itemVariants = {
-  hidden: { scale: 0, opacity: 0 },
-  visible: {
-    scale: 1,
-    opacity: 1,
-    transition: { type: "spring", stiffness: 260, damping: 20 },
-  },
-};
 
 interface NeoSkillCircleProps {
   skill: Skill;
@@ -22,11 +10,8 @@ export default function NeoSkillCircle({ skill, size = "lg" }: NeoSkillCirclePro
   const isSm = size === "sm";
 
   return (
-    <motion.div
-      variants={itemVariants}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.95 }}
-      className={`group relative flex flex-col items-center justify-center ${isSm ? "gap-2 m-1" : "gap-5"}`}
+    <div
+      className={`group relative flex flex-col items-center justify-center transition-transform duration-200 motion-safe:hover:scale-105 ${isSm ? "gap-2 m-1" : "gap-5"}`}
       title={isSm ? skill.name : undefined}
     >
       <div className={`
@@ -50,6 +35,6 @@ export default function NeoSkillCircle({ skill, size = "lg" }: NeoSkillCirclePro
           {skill.name}
         </span>
       )}
-    </motion.div>
+    </div>
   );
 }

@@ -1,18 +1,10 @@
 "use client";
 
 import { useScrollSnap } from "@/context/ScrollSnapContext";
-import { useCallback } from "react";
 import "./SectionIndicator.css";
 
 export default function SectionIndicator(): React.ReactElement {
   const { activeSection, sections, scrollToSection } = useScrollSnap();
-
-  const handleDotClick = useCallback(
-    (index: number): void => {
-      scrollToSection(index);
-    },
-    [scrollToSection]
-  );
 
   return (
     <nav className="indicator" aria-label="Section navigation" data-active={activeSection}>
@@ -26,7 +18,7 @@ export default function SectionIndicator(): React.ReactElement {
             type="radio"
             name="section-indicator"
             checked={activeSection === index}
-            onChange={() => handleDotClick(index)}
+            onChange={() => scrollToSection(index)}
             className="sr-only"
           />
           <span className="indicator-dot" />

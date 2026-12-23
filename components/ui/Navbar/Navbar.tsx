@@ -1,31 +1,14 @@
 "use client";
 
-import { useState, useEffect, useCallback, memo } from "react";
 import BurgerMenu from "./BurgerMenu/BurgerMenu";
-import { SCROLL_THRESHOLD } from "@/lib/constants";
 import { useScrollSnap } from "@/context/ScrollSnapContext";
 import { NAV_SECTIONS } from "@/lib/navigation";
 import { SquigglyUnderline } from "@/components/ui/squiggly-underline";
 import "./Navbar.css";
 
-const Navbar = memo(function Navbar(): React.ReactElement {
-  const [scrolled, setScrolled] = useState<boolean>(false);
+export default function Navbar(): React.ReactElement {
   const { activeSection, scrollToSection } = useScrollSnap();
-
-  // Scroll handler for background state only (header is always visible)
-  const handleScroll = useCallback((): void => {
-    const currentScrollY = window.scrollY;
-    setScrolled(currentScrollY > SCROLL_THRESHOLD);
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
-
-  const handleNavClick = (index: number): void => {
-    scrollToSection(index);
-  };
+  const scrolled = activeSection > 0;
 
   return (
     <header className="site-header fixed top-0 left-0 right-0 z-1000 text-sm 3xl:text-2xl flex justify-center pt-[2vh] max-lg:p-4">
@@ -37,7 +20,7 @@ const Navbar = memo(function Navbar(): React.ReactElement {
                 className={`nav-link relative flex items-center px-[clamp(1rem,1.5vw,2rem)] py-[clamp(0.75rem,1.5vw,1rem)] bg-transparent border-none  hover:text-white text-sm cursor-pointer rounded-full whitespace-nowrap z-10 transition-colors duration-300 ${
                   activeSection === index ? "active font-bold text-white" : "text-white/70"
                 }`}
-                onClick={() => handleNavClick(index)}
+                onClick={() => scrollToSection(index)}
                 type="button"
                 aria-label={`Navigate to ${section.title}`}
                 aria-current={activeSection === index ? "page" : undefined}
@@ -57,6 +40,4 @@ const Navbar = memo(function Navbar(): React.ReactElement {
       </nav>
     </header>
   );
-});
-
-export default Navbar;
+}

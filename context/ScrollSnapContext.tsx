@@ -15,10 +15,8 @@ type SectionId = SectionConfig["id"];
 
 interface ScrollSnapContextValue {
   activeSection: number;
-  setActiveSection: (index: number) => void;
   sections: readonly SectionConfig[];
   scrollToSection: (index: number) => void;
-  scrollProgress: number;
 }
 
 const ScrollSnapContext = createContext<ScrollSnapContextValue | undefined>(
@@ -33,7 +31,6 @@ export function ScrollSnapProvider({
   children,
 }: ScrollSnapProviderProps): React.ReactElement {
   const [activeSection, setActiveSection] = useState<number>(0);
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   // Scroll to specific section
   const scrollToSection = useCallback((index: number): void => {
@@ -45,34 +42,6 @@ export function ScrollSnapProvider({
       element.scrollIntoView({ behavior: "smooth", block: "start" });
       setActiveSection(index);
     }
-  }, []);
-
-  useEffect(() => {
-    let rafId = 0;
-    const handleScroll = (): void => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        const scrollTop = window.scrollY;
-        const windowHeight = window.innerHeight;
-        const docHeight = document.documentElement.scrollHeight;
-
-        // Calculate overall scroll progress (0 to 1)
-        const maxScroll = Math.max(docHeight - windowHeight, 0);
-        const progress = maxScroll === 0 ? 0 : scrollTop / maxScroll;
-        setScrollProgress(Math.min(Math.max(progress, 0), 1));
-        rafId = 0;
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-      }
-    };
   }, []);
 
   useEffect(() => {
@@ -121,12 +90,10 @@ export function ScrollSnapProvider({
   const value = useMemo(
     () => ({
       activeSection,
-      setActiveSection,
       sections: NAV_SECTIONS,
       scrollToSection,
-      scrollProgress,
     }),
-    [activeSection, scrollToSection, scrollProgress]
+    [activeSection, scrollToSection]
   );
 
   return (

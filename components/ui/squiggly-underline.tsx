@@ -1,29 +1,15 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import "./squiggly-underline.css";
 
 interface SquigglyUnderlineProps {
   className?: string;
-  layoutId?: string;
 }
 
 export function SquigglyUnderline({
   className = "",
-  layoutId = "navbar-squiggly-underline",
 }: SquigglyUnderlineProps): React.ReactElement {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <motion.span
-      layoutId={layoutId}
+    <span
       className={`pointer-events-none absolute left-1/2 top-full mt-0.5 h-2 w-[calc(100%+0.5rem)] -translate-x-1/2 text-[#2da7ff] ${className}`}
-      transition={{
-        layout: {
-          duration: shouldReduceMotion ? 0 : 0.35,
-          ease: [0.25, 1, 0.5, 1],
-        },
-      }}
       aria-hidden="true"
     >
       <svg
@@ -41,6 +27,6 @@ export function SquigglyUnderline({
           strokeLinejoin="round"
         />
       </svg>
-    </motion.span>
+    </span>
   );
 }

@@ -1,8 +1,3 @@
-@keyframes badgeSpin {
-  0%   { transform: rotate(0deg)   scale(1.2);   }
-  50%  { transform: rotate(180deg) scale(1.8); }
-  100% { transform: rotate(360deg) scale(1);   }
-}
 .skill-badge::before {
   content: "";
   position: absolute;
@@ -39,10 +34,4 @@
     rgba(255, 255, 255, 0.916),
     transparent
   );
-}
-
-/* Fire animation on hover */
-.skill-badge:hover .skill-badge__sparkle::before,
-.skill-badge:hover .skill-badge__sparkle::after {
-  animation: badgeSpin 2s ease-in-out;
 }

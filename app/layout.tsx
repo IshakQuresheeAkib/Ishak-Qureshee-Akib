@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { Audiowide, Recursive } from "next/font/google";
 import "./globals.css";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import Navbar from "@/components/ui/Navbar/Navbar";
 import Footer from "@/components/ui/Footer/Footer";
 import { ScrollSnapProvider } from "@/context/ScrollSnapContext";
-import SmoothScroll from "@/components/providers/SmoothScroll";
 
 const recursive = Recursive({
   subsets: ["latin"],
@@ -105,23 +102,13 @@ export default function RootLayout({
         }) }} />
       </head>
       <body className={`${recursive.className} ${auto_wide.variable} antialiased bg-[#0E3576]`}>
-        <SmoothScroll>
-          <ScrollSnapProvider>
-            <main className="bg-[url('/pattern.svg')] bg-cover bg-scroll md:bg-fixed min-h-screen w-full">
-              <Navbar />
-              {children}
-              <Footer />
-            </main>
-            <ToastContainer
-              position="top-right"
-              autoClose={3000}
-              hideProgressBar={false}
-              closeOnClick
-              pauseOnHover
-              theme="dark"
-            />
-          </ScrollSnapProvider>
-        </SmoothScroll>
+        <ScrollSnapProvider>
+          <main className="min-h-screen w-full bg-[url('/pattern.svg')] bg-cover bg-scroll">
+            <Navbar />
+            {children}
+            <Footer />
+          </main>
+        </ScrollSnapProvider>
       </body>
     </html>
   );

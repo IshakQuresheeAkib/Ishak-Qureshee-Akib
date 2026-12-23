@@ -1,6 +1,5 @@
 import { TECH_ICONS } from "@/lib/projects";
 import type { IconType } from "react-icons";
-import NeoSkillCircle from "@/components/sections/MySkills/NeoSkillCircle";
 
 interface TechIconListProps {
   techs: string[];
@@ -14,25 +13,24 @@ export default function TechIconList({
   if (!techs || techs.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <span className="text-[9px] sm:text-[10px] uppercase tracking-widest font-bold text-slate-500">
+    <div className="min-w-0">
+      <h5 className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-300">
         {label}
-      </span>
-      <div className="flex flex-wrap gap-1.5 items-center">
+      </h5>
+      <ul className="flex flex-wrap gap-2">
         {techs.map((tech) => {
           const Icon: IconType = TECH_ICONS[tech] || TECH_ICONS["React"];
           return (
-            <NeoSkillCircle 
+            <li
               key={tech}
-              size="sm"
-              skill={{ 
-                name: tech, 
-                icon: <Icon aria-hidden="true" className="text-slate-300 group-hover:text-white transition-colors" /> 
-              }} 
-            />
+              className="inline-flex min-h-8 items-center gap-2 rounded-full border border-slate-600/80 bg-slate-950/60 px-2.5 py-1.5 text-xs font-medium text-slate-100"
+            >
+              <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-blue-300" />
+              <span>{tech}</span>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </div>
   );
 }

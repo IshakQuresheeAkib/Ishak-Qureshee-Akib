@@ -1,7 +1,3 @@
-"use client";
-
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import { FaCloudDownloadAlt, FaGithub, FaLinkedin, FaFacebook } from "react-icons/fa";
 import CustomButton from "@/components/ui/CustomButton/CustomButton";
 import AnimatedAvatar from "@/components/sections/Banner/AnimatedAvatar/AnimatedAvatar";
@@ -9,13 +5,7 @@ import SocialIconButton from "@/components/sections/Banner/SocialIconButton/Soci
 import { SOCIAL_LINKS, EXTERNAL_URLS } from "@/lib/constants";
 import ScrollDown from "./ScrollDown/ScrollDown";
 
-const ROLES: string[] = [
-  "Web Developer",
-  "Front-End Developer",
-  "MERN Stack Developer",
-  "Full Stack Developer",
-  "JavaScript Developer",
-];
+const HERO_ROLE = "Front-End Developer";
 
 const SOCIAL_ICONS = [
   {
@@ -39,129 +29,6 @@ const SOCIAL_ICONS = [
 ];
 
 export default function Banner(): React.ReactElement {
-  const textWrapperRef = useRef<HTMLDivElement>(null);
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
-  const staticRoleRef = useRef<HTMLSpanElement>(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
-  const [canAnimateRoles, setCanAnimateRoles] = useState<boolean>(false);
-  const splitTextRef = useRef<(typeof import("split-text-js"))["default"] | null>(null);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPrefersReducedMotion(media.matches);
-
-    updatePreference();
-
-    if (media.addEventListener) {
-      media.addEventListener("change", updatePreference);
-      return () => media.removeEventListener("change", updatePreference);
-    }
-
-    media.addListener(updatePreference);
-    return () => media.removeListener(updatePreference);
-  }, []);
-
-  useEffect(() => {
-    let isActive = true;
-
-    if (prefersReducedMotion) {
-      setCanAnimateRoles(false);
-      return () => {
-        isActive = false;
-      };
-    }
-
-    const loadSplitText = async (): Promise<void> => {
-      try {
-        const SplitTextJS = (await import("split-text-js")).default;
-        if (!isActive) return;
-        splitTextRef.current = SplitTextJS;
-        setCanAnimateRoles(true);
-      } catch (error) {
-        console.error("Error loading text animation module:", error);
-        setCanAnimateRoles(false);
-      }
-    };
-
-    loadSplitText();
-
-    return () => {
-      isActive = false;
-    };
-  }, [prefersReducedMotion]);
-
-  useLayoutEffect(() => {
-    if (!canAnimateRoles) {
-      if (timelineRef.current) {
-        timelineRef.current.kill();
-        timelineRef.current = null;
-      }
-      if (textWrapperRef.current) {
-        gsap.set(textWrapperRef.current, { autoAlpha: 0 });
-      }
-      if (staticRoleRef.current) {
-        gsap.set(staticRoleRef.current, { autoAlpha: 1 });
-      }
-      return;
-    }
-
-    const SplitTextJS = splitTextRef.current;
-    if (!SplitTextJS || !textWrapperRef.current) return;
-
-    gsap.set(textWrapperRef.current, { autoAlpha: 1 });
-    if (staticRoleRef.current) {
-      gsap.set(staticRoleRef.current, { autoAlpha: 0 });
-    }
-
-    const titles = textWrapperRef.current.querySelectorAll("[data-hero-role]");
-    if (titles.length === 0) return;
-
-    if (timelineRef.current) {
-      timelineRef.current.kill();
-    }
-
-    const tl = gsap.timeline({ repeat: -1 });
-    timelineRef.current = tl;
-
-    titles.forEach((title) => {
-      const splitTitle = new SplitTextJS(title as HTMLElement);
-      gsap.set(splitTitle.chars, { opacity: 0, y: 10, rotateX: -90 });
-
-      tl.to(
-        splitTitle.chars,
-        {
-          opacity: 1,
-          y: 0,
-          rotateX: 0,
-          duration: 0.35,
-          stagger: 0.02,
-        }
-      ).to(
-        splitTitle.chars,
-        {
-          opacity: 0,
-          y: -10,
-          rotateX: 90,
-          duration: 0.25,
-          stagger: 0.015,
-        },
-        "+=0.8"
-      );
-    });
-
-    return () => {
-      if (timelineRef.current) {
-        timelineRef.current.kill();
-      }
-    };
-  }, [canAnimateRoles]);
-
-  const roleBaseClassName =
-    "whitespace-nowrap text-xl sm:text-3xl 3xl:text-5xl font-bold text-[#65c1ff]";
-  const rolePlaceholderClassName = `invisible ${roleBaseClassName}`;
-  const animatedWrapperClassName = "absolute left-0 opacity-0";
-  const animatedRoleClassName = `absolute left-0 m-0 ${roleBaseClassName}`;
-
   return (
     <section
       id="banner"
@@ -174,26 +41,10 @@ export default function Banner(): React.ReactElement {
           Ishak Qureshee Akib
         </h1>
         <div className="flex items-center gap-2 3xl:gap-4 xl:mt-9 3xl:mt-11">
-          <p className="text-xl sm:text-3xl 3xl:text-5xl font-bold text-white whitespace-nowrap">I&apos;m a</p>
-          <div className="relative inline-flex min-w-0 items-baseline">
-            <span className={rolePlaceholderClassName} aria-hidden="true">
-              {ROLES.reduce((longest, role) => (role.length > longest.length ? role : longest), ROLES[0])}
-            </span>
-            <span ref={staticRoleRef} className={animatedRoleClassName}>
-              {ROLES[0]}
-            </span>
-            <div
-              ref={textWrapperRef}
-              className={animatedWrapperClassName}
-              aria-hidden="true"
-            >
-              {ROLES.map((role) => (
-                <span key={role} data-hero-role className={animatedRoleClassName}>
-                  {role}
-                </span>
-              ))}
-            </div>
-          </div>
+          <p className="whitespace-nowrap text-xl font-bold text-white sm:text-3xl 3xl:text-5xl">I&apos;m a</p>
+          <span className="text-xl font-bold text-[#65c1ff] sm:text-3xl 3xl:text-5xl">
+            {HERO_ROLE}
+          </span>
         </div>
           <p className="mt-2 text-sm text-white/80 sm:max-w-4/5 2xl:text-lg 3xl:mt-5 3xl:text-2xl 3xl:leading-10">I build scalable, high-performance web applications with the MERN stack. I focus on accessible interfaces, thoughtful user experiences, and maintainable front-end architecture.</p>
           <ul className="my-6 flex w-fit gap-3 sm:my-7 sm:gap-5">

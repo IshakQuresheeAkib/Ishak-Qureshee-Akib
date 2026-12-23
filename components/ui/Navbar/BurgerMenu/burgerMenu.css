@@ -37,7 +37,6 @@
   height: 4px;
   background-color: white;
   box-shadow: -5px -5px 10px rgb(4, 103, 164), 5px 5px 15px rgba(4, 126, 241, 0.619);
-  backdrop-filter: blur(50px);
   margin-bottom: 4px;
   position: relative;
   transform: rotate(-45deg); 
@@ -138,7 +137,6 @@
   top: -75%;
   background-color: #090f8307;
   transition: transform 1s var(--ease-in-out);
-  will-change: transform;
 }
 .menu-bg.top {
   transform: rotate(-45deg) translateY(-150%);
@@ -160,7 +158,7 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(50px);
-  transition: all 0.7s ease-out;
+  transition: opacity 0.7s ease-out, visibility 0.7s ease-out, transform 0.7s ease-out;
 }
 .nav-open .menu-content {
   opacity: 1;

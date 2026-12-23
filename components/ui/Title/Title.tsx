@@ -1,19 +1,15 @@
-import { motion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface TitleProps {
   children: ReactNode;
+  id?: string;
 }
 
-export default function Title({ children }: TitleProps): React.ReactElement {
+export default function Title({ children, id }: TitleProps): React.ReactElement {
   return (
-    <motion.div
-      className="w-fit"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
-    >
+    <div className="w-fit">
       <h2
+        id={id}
         className="text-[6vw] sm:text-3xl lg:text-4xl 3xl:text-5xl font-medium uppercase text-white before:content-[''] before:block before:w-20.5 before:h-2 before:rounded-4xl font-auto_wide before:bg-[#2282ff] before:mb-2 text-center sm:text-left"
         style={{
           textShadow:
@@ -22,6 +18,6 @@ export default function Title({ children }: TitleProps): React.ReactElement {
       >
         {children}
       </h2>
-    </motion.div>
+    </div>
   );
 }
