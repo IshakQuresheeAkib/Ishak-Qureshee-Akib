@@ -75,8 +75,9 @@ export default function SkillsSection(): React.ReactElement {
     () => {
       maskRefs.current[0]?.style.setProperty("--reveal", "100%");
 
+      const section = sectionRef.current;
       const track = trackRef.current;
-      if (!track) return;
+      if (!section || !track) return;
 
       const media = gsap.matchMedia();
       media.add("(min-height: 540px) and (prefers-reduced-motion: no-preference)", () => {
@@ -87,13 +88,14 @@ export default function SkillsSection(): React.ReactElement {
 
         ScrollTrigger.create({
           trigger: track,
-          start: "center 66%",
-          end: "center 34%",
-          onUpdate: updateTrack,
-          onRefresh: (trigger) => {
+          pin: section,
+          start: "center center",
+          end: () => {
             travel = computeHorizontalTravel(track.scrollWidth, track.clientWidth);
-            updateTrack(trigger);
+            return `+=${travel}`;
           },
+          onUpdate: updateTrack,
+          onRefresh: updateTrack,
         });
       });
 
@@ -138,7 +140,7 @@ export default function SkillsSection(): React.ReactElement {
         ref={trackRef}
         data-lenis-prevent-horizontal
         onScroll={handleScroll}
-        className="mt-3 flex items-stretch gap-[5vw] overflow-x-auto px-[5vw] pt-1 [scrollbar-width:none] md:gap-[3vw] lg:mt-5 lg:gap-[2vw] lg:px-[4vw]"
+        className="mt-4 flex items-stretch gap-[5vw] overflow-x-auto px-[5vw] [scrollbar-width:none] md:gap-[3vw] lg:mt-6 lg:gap-[2vw] lg:px-[4vw]"
       >
         {SKILL_CAPABILITIES.map((card, idx) => {
           const isActive = idx === activeCard;

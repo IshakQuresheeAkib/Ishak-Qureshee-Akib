@@ -31,7 +31,7 @@ export const PERSONAL_INFO = {
   wordmarkFirst: "ISHAK",
   wordmarkSecond: "QURESHEE",
   heroLines: ["Ishak", "Qureshee", "Akib"] as const,
-  heroSubtitles: ["Front-End Developer", "Next.js & Full-Stack"] as const,
+  heroSubtitles: ["Software Developer", "PERN & MERN stack developer"] as const,
   email: "Akibqureshee11@gmail.com",
   location: "Sylhet, Bangladesh",
   availability: "Remote Worldwide",
@@ -164,7 +164,7 @@ export const FAQ_DATA: FaqItem[] = [
     id: "faq-roles",
     question: "What kind of roles or projects are you currently open to?",
     answer:
-      "I am open to remote Front-End and Full-Stack Software Developer roles (Next.js, React, TypeScript, Node.js/Express, PostgreSQL) as well as end-to-end freelance commerce and web application builds.",
+      "I am open to onsite/remote for roles where i can provide technical solution and provide business solution with my expertise (Next.js, React, TypeScript, Node.js/Express, PostgreSQL) as well as end-to-end freelance commerce and web application builds.",
   },
   {
     id: "faq-remote",

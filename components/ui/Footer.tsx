@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
@@ -68,9 +69,15 @@ export default function Footer(): React.ReactElement {
         >
           {/* Top CTA row — Elena Voss pattern: CTA & button above centered logo on mobile/tablet; logo left & right-aligned CTA on desktop */}
           <div className="flex flex-col-reverse items-center justify-between gap-8 border-b border-white/15 pb-8 text-center sm:gap-10 sm:pb-10 lg:flex-row lg:items-start lg:text-right">
-            <div className="inline-flex shrink-0 items-baseline text-[clamp(1.15rem,5.2vw,1.55rem)] font-semibold tracking-[0.06em] uppercase md:text-[clamp(1.4rem,3.6vw,1.85rem)] lg:pt-1 lg:text-[clamp(1.25rem,1.8vw,1.85rem)]">
-              <span className="text-white">{PERSONAL_INFO.wordmarkFirst}</span>
-              <span className="ml-1 text-white/55">{PERSONAL_INFO.wordmarkSecond}</span>
+            <div className="shrink-0 lg:pt-1">
+              <Image
+                src="/images/akib-logo.svg"
+                width={1862}
+                height={845}
+                alt="Akib — Ishak Qureshee Akib"
+                sizes="(min-width: 768px) 160px, 144px"
+                className="h-auto w-36 md:w-40"
+              />
             </div>
 
             <div className="flex flex-col items-center gap-6 lg:w-[70%] lg:items-end lg:gap-7">

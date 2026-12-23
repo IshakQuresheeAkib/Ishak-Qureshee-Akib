@@ -12,7 +12,7 @@ export default function HomePage(): React.ReactElement {
     "@type": "Person",
     name: PERSONAL_INFO.fullName,
     alternateName: ["Akib", "Qureshee"],
-    jobTitle: "Front-End Developer",
+    jobTitle: "Full stack Developer",
     email: `mailto:${PERSONAL_INFO.email}`,
     url: "https://ishak-qureshee-akib.netlify.app",
     sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.facebook],

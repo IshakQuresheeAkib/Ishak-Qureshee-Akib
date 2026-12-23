@@ -439,10 +439,9 @@ export default function PortfolioSection(): React.ReactElement {
         </div>
       </div>
 
-      {/* Warm bottom ambient bleed into #070707 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none h-24 w-full bg-gradient-to-b from-[#E61416]/55 via-[#7A1C08]/25 to-[#070707] blur-xl"
+        className="pointer-events-none -mt-px h-[22vh] bg-gradient-to-r from-[#F16B0D] to-[#E61416] [mask-image:linear-gradient(black_45%,#000e_65%,#0008_77%,#0002_89%,transparent)] lg:h-[27vh] lg:[mask-image:linear-gradient(black,#000f_20%,#000d_40%,#0008_55%,#0003_70%,#0001_85%,transparent)]"
       />
 
       <ProjectCaseStudyModal

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import PillButton from "@/components/ui/PillButton";
 import { useContactModal } from "@/components/providers/ContactModalProvider";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
-import { PERSONAL_INFO } from "@/lib/constants";
 
 export default function Header(): React.ReactElement {
   const headerRef = useRef<HTMLElement>(null);
@@ -90,11 +90,18 @@ export default function Header(): React.ReactElement {
             e.preventDefault();
             scrollToTarget(0);
           }}
-          className="inline-flex shrink-0 items-baseline whitespace-nowrap text-[clamp(0.9rem,4vw,1.125rem)] font-semibold tracking-[0.06em] uppercase md:text-[clamp(1.15rem,2.6vw,1.4rem)] lg:text-[clamp(1.15rem,1.45vw,1.5rem)]"
+          className="inline-flex shrink-0 items-center"
           aria-label="Ishak Qureshee Akib — back to top"
         >
-          <span className="text-white">{PERSONAL_INFO.wordmarkFirst}</span>
-          <span className="ml-1 text-white/55">{PERSONAL_INFO.wordmarkSecond}</span>
+          <Image
+            src="/images/akib-logo.svg"
+            width={1862}
+            height={845}
+            alt="Akib"
+            sizes="(min-width: 768px) 112px, 96px"
+            loading="eager"
+            className="h-auto w-24 md:w-28"
+          />
         </a>
 
         <PillButton label="Get in Touch" variant="light" onClick={openModal} />
