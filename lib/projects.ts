@@ -34,7 +34,7 @@ export const PROJECTS_DATA: Project[] = [
     title: "MINAN",
     category: "Nationwide Apparel Commerce · Next.js 16 & PostgreSQL",
     shortDescription:
-      "Full-stack apparel storefront and staff operations dashboard shipping across all 64 districts of Bangladesh.",
+      "MINAN is a clothing retail brand with a physical store in Sylhet and ships orders to all 64 districts nationwide.",
     overview:
       "Built directly with the brand owner in Sylhet to convert a physical clothing retail concept into a live nationwide commerce platform—covering requirement analysis, user journey design, full-stack engineering, technical SEO, web performance, and Linux VPS deployment.",
     features: [
@@ -44,27 +44,36 @@ export const PROJECTS_DATA: Project[] = [
       "Implemented Schema.org JSON-LD, dynamic metadata, public llms.txt discovery, and server-side Meta Conversions API (CAPI) with event deduplication.",
       "Built an internal staff dashboard for real-time inventory management, order processing, and invoice printing.",
     ],
-    image: "/images/projects/minan-showcase.jpg",
+    image: "/images/projects/minan-showcase.png",
     gallery: [
       {
-        src: "/images/projects/minan-showcase.jpg",
+        src: "/images/projects/minan-showcase.png",
         alt: "MINAN multi-device showcase displaying storefront, admin dashboard, and mobile product view",
         label: "Multi-Device Overview",
       },
       {
-        src: "/images/projects/minan-dashboard.jpg",
+        src: "/images/projects/minan-dashboard.png",
         alt: "MINAN staff analytics dashboard showing order overview chart and sample test orders",
         label: "Staff Dashboard",
       },
       {
-        src: "/images/projects/minan-catalog.jpg",
+        src: "/images/projects/minan-catalog.png",
         alt: "MINAN featured categories storefront with apparel grid and pricing",
         label: "Storefront Catalog",
       },
     ],
-    statusNote: "Sanitized Case Study · Private Repository (Live storefront undergoing maintenance)",
+    liveUrl: "https://www.minanclothing.com/",
+    liveLabel: "Explore",
+    statusNote:
+      "Sanitized Case Study · Private Repository (Live storefront undergoing maintenance)",
     techStack: {
-      frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Zustand"],
+      frontend: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Zustand",
+      ],
       backend: ["Express.js", "Drizzle ORM", "bKash API", "Meta CAPI"],
       database: ["PostgreSQL"],
       infrastructure: ["Cloudinary", "Linux VPS"],
@@ -74,27 +83,27 @@ export const PROJECTS_DATA: Project[] = [
     id: 2,
     slug: "salt-and-ember",
     title: "Salt & Ember",
-    category: "Restaurant COD Ordering Platform · Next.js 16 & Docker",
+    category: "Restaurant COD Ordering Platform.",
     shortDescription:
-      "Dark-mode dining storefront, real-time menu management, and kitchen order operations platform in Sylhet.",
+      "A full-stack restaurant ordering platform, real-time menu management, and kitchen order operations platform in Sylhet.",
     overview:
-      "A full-stack Cash-on-Delivery restaurant ordering platform and dining showcase for Salt & Ember in Sylhet, Bangladesh. Pairs the custom 'Ember Seam' dark visual system in Next.js 16 with an Express.js, PostgreSQL 16, and Drizzle ORM backend packaged via Docker Compose behind Nginx and Certbot.",
+      "A full-stack restaurant ordering platform and dining showcase for Salt & Ember in Sylhet, Bangladesh. Pairs the custom Next.js 16 with an Express.js, PostgreSQL 16, and Drizzle ORM backend packaged via Docker Compose behind Nginx and Certbot.",
     features: [
       "Staff dashboard controls prices, portion sizes, availability, and signed Cloudinary dish uploads while refreshing storefront cache automatically.",
       "Server-enforced store hours, minimum order rules, authoritative fee calculations, Cloudflare Turnstile bot protection, and idempotent request keys preventing duplicate orders.",
       "Customer order tracking via order code and phone number, paired with instant Telegram alerts for kitchen staff and separate cash-collection logging.",
       "Dashboard analytics for revenue, Sylhet delivery zones, and top-selling dishes, backed by scheduled nightly PostgreSQL backups to Cloudflare R2.",
     ],
-    image: "/images/projects/salt-ember-showcase.jpg",
+    image: "/images/projects/salt-ember-showcase.png",
     gallery: [
       {
-        src: "/images/projects/salt-ember-showcase.jpg",
+        src: "/images/projects/salt-ember-showcase.png",
         alt: "Salt & Ember storefront, mobile menu, and tablet kitchen operations dashboard",
         label: "Platform Overview",
       },
       {
         src: "/images/projects/salt-ember-hero.jpg",
-        alt: "Salt & Ember dark Ember Seam homepage hero with category rail",
+        alt: "Salt & Ember dark homepage hero with category rail",
         label: "Storefront Hero",
       },
       {
@@ -109,13 +118,23 @@ export const PROJECTS_DATA: Project[] = [
       },
     ],
     liveUrl: "https://salt-ember.vercel.app/",
-    liveLabel: "Visit Storefront",
+    liveLabel: "Explore",
     statusNote: "Public Storefront Live · Dashboard shown with sample records",
     techStack: {
       frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
-      backend: ["Express.js", "Drizzle ORM", "Cloudflare Turnstile", "Telegram Alerts"],
+      backend: [
+        "Express.js",
+        "Drizzle ORM",
+        "Cloudflare Turnstile",
+        "Telegram Alerts",
+      ],
       database: ["PostgreSQL 16"],
-      infrastructure: ["Docker Compose", "Nginx", "Cloudinary", "Cloudflare R2"],
+      infrastructure: [
+        "Docker Compose",
+        "Nginx",
+        "Cloudinary",
+        "Cloudflare R2",
+      ],
     },
   },
   {
@@ -140,7 +159,7 @@ export const PROJECTS_DATA: Project[] = [
         label: "Platform Preview",
       },
     ],
-    liveUrl: "https://assignment-12-847d7.web.app/",
+    liveUrl: "https://concord-matrimony.web.app/",
     liveLabel: "Live Demo",
     clientRepo: "https://github.com/IshakQuresheeAkib/concord",
     serverRepo: "https://github.com/IshakQuresheeAkib/concord-server",
@@ -154,15 +173,39 @@ export const PROJECTS_DATA: Project[] = [
 
 export const HERO_MARQUEE_MEDIA = {
   columnOne: [
-    { src: "/images/projects/minan-showcase.jpg", alt: "MINAN commerce platform preview" },
-    { src: "/images/projects/salt-ember-hero.jpg", alt: "Salt & Ember storefront hero preview" },
-    { src: "/images/projects/minan-dashboard.jpg", alt: "MINAN admin analytics dashboard" },
-    { src: "/images/projects/salt-ember-flipbook.jpg", alt: "Salt & Ember interactive menu showcase" },
+    {
+      src: "/images/projects/minan-showcase.png",
+      alt: "MINAN commerce platform preview",
+    },
+    {
+      src: "/images/projects/salt-ember-hero.jpg",
+      alt: "Salt & Ember storefront hero preview",
+    },
+    {
+      src: "/images/projects/minan-dashboard.png",
+      alt: "MINAN admin analytics dashboard",
+    },
+    {
+      src: "/images/projects/salt-ember-flipbook.jpg",
+      alt: "Salt & Ember interactive menu showcase",
+    },
   ],
   columnTwo: [
-    { src: "/images/projects/salt-ember-showcase.jpg", alt: "Salt & Ember multi-device showcase" },
-    { src: "/images/projects/minan-catalog.jpg", alt: "MINAN apparel storefront catalog" },
-    { src: "/images/projects/salt-ember-menu.jpg", alt: "Salt & Ember dish catalog interface" },
-    { src: "/images/projects/concord-showcase.jpg", alt: "Concord MERN platform preview" },
+    {
+      src: "/images/projects/salt-ember-showcase.png",
+      alt: "Salt & Ember multi-device showcase",
+    },
+    {
+      src: "/images/projects/minan-catalog.png",
+      alt: "MINAN apparel storefront catalog",
+    },
+    {
+      src: "/images/projects/salt-ember-menu.jpg",
+      alt: "Salt & Ember dish catalog interface",
+    },
+    {
+      src: "/images/projects/concord-showcase.jpg",
+      alt: "Concord MERN platform preview",
+    },
   ],
 } as const;
