@@ -1,13 +1,11 @@
-export interface ExperienceOrEducationItem {
+export interface ExperienceItem {
   id: string;
-  kind: "experience" | "education";
   title: string;
   organization: string;
-  location: string;
+  location?: string;
   period: string;
-  summary: string;
+  summary?: string;
   highlights: string[];
-  badge: string;
 }
 
 export interface EngineeringHighlight {
@@ -31,7 +29,7 @@ export const PERSONAL_INFO = {
   wordmarkFirst: "ISHAK",
   wordmarkSecond: "QURESHEE",
   heroLines: ["Ishak", "Qureshee", "Akib"] as const,
-  heroSubtitles: ["Software Developer", "PERN & MERN stack developer"] as const,
+  heroSubtitles: ["", "Full stack Software Developer"] as const,
   email: "Akibqureshee11@gmail.com",
   location: "Sylhet, Bangladesh",
   availability: "Remote Worldwide",
@@ -58,15 +56,23 @@ export const getEmailJSConfig = () => ({
   publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "",
 });
 
-export const EXPERIENCE_AND_EDUCATION: ExperienceOrEducationItem[] = [
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    id: "freelance",
+    title: "Freelance Web Developer and Business Development",
+    organization: "Freelance",
+    period: "Jan 2026 – Present",
+    highlights: [
+      "Found web app leads through referrals, LinkedIn, and walk-ins, and gave demos to 5+ prospective clients.",
+      "Prepared 10+ proposals and negotiated scope, pricing, and terms. Four became paid projects, including MINAN and Salt & Ember.",
+    ],
+  },
   {
     id: "lexaeon",
-    kind: "experience",
     title: "Front-End Developer",
     organization: "Lexaeon",
     location: "NY, USA (Remote)",
     period: "June 2024 – Jan 2026",
-    badge: "AGENCY EXPERIENCE",
     summary:
       "Built responsive Next.js, TypeScript, and custom WordPress applications remotely with NY design and backend teams.",
     highlights: [
@@ -77,31 +83,17 @@ export const EXPERIENCE_AND_EDUCATION: ExperienceOrEducationItem[] = [
     ],
   },
   {
-    id: "programming-hero",
-    kind: "education",
-    title: "Complete Web Development Course",
-    organization: "Programming Hero",
-    location: "Remote · Bangladesh",
-    period: "Batch 8",
-    badge: "ENGINEERING TRACK",
-    summary:
-      "Intensive full-stack JavaScript curriculum covering React, Node.js, Express, MongoDB, authentication, and real-world deployments.",
+    id: "community-care-worker",
+    title: "Customer Service Advisor",
+    organization: "Community Care Worker Limited",
+    location: "Staffordshire, England (Remote, UK time zone)",
+    period: "Nov 2022 – Aug 2023",
     highlights: [
-      "Built and shipped multiple full-stack MERN applications including role-based dashboards and payment integrations.",
-      "Practiced component architecture, REST API design, JWT authentication, and responsive Tailwind CSS workflows.",
-    ],
-  },
-  {
-    id: "mc-college",
-    kind: "education",
-    title: "Bachelor (Honors) in Zoology",
-    organization: "MC College, Sylhet",
-    location: "Sylhet, Bangladesh",
-    period: "Session 2019 – 2020",
-    badge: "UNDERGRADUATE",
-    summary: "Honors degree building analytical rigor, structured research habits, and scientific documentation skills.",
-    highlights: [
-      "Developed disciplined research, analytical problem-solving, and structured systems thinking alongside self-directed software engineering.",
+      "Served as the main contact for UK clients, families, and care workers, handling service queries and missed visits.",
+      "Coordinated daily shifts and transport for about 15 care workers serving around 40 patients.",
+      "Monitored daily care and checked records of medication, bowel movements, and patient health in the internal care-chart system.",
+      "Escalated health concerns to the NHS and worked with pharmacies to arrange medication refills and deliveries.",
+      "Tracked visits, patient conditions, operational updates, and follow-ups in Google Sheets.",
     ],
   },
 ];
@@ -188,6 +180,6 @@ export const FAQ_DATA: FaqItem[] = [
     id: "faq-contact",
     question: "What is the fastest way to reach you?",
     answer:
-      "You can use the Get in Touch button anywhere on this page or email me directly at Akibqureshee11@gmail.com. I typically respond within 24 hours.",
+      "You can use the Get in Touch button at the top or bottom of this page or email me directly at Akibqureshee11@gmail.com. I typically respond within 24 hours.",
   },
 ];

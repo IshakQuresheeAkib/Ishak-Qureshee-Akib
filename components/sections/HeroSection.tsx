@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useContactModal } from "@/components/providers/ContactModalProvider";
+import PillButton from "@/components/ui/PillButton";
 import SocialLinks from "@/components/ui/SocialLinks";
-import HeroTreeNav from "@/components/ui/HeroTreeNav";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -29,6 +30,7 @@ export default function HeroSection(): React.ReactElement {
   const marqueeLayerRef = useRef<HTMLDivElement>(null);
 
   const [marqueePaused, setMarqueePaused] = useState(false);
+  const { openModal } = useContactModal();
 
   // Entrance + scroll-scrubbed scale choreography
   useGSAP(
@@ -312,15 +314,15 @@ export default function HeroSection(): React.ReactElement {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_78%_96%,rgba(12,5,4,0.82)_0%,transparent_70%)] max-xl:bg-[linear-gradient(125deg,rgba(12,5,4,0.28)_0%,transparent_52%,rgba(12,5,4,0.78)_100%)]"
         />
 
-        {/* Editorial text layer (z-20 on mobile/tablet over bottom-right portrait, z-10 behind center portrait on desktop) */}
+        {/* Editorial text layer */}
         <div
           ref={textLayerRef}
-          className="relative z-20 flex w-full flex-1 flex-col justify-start gap-[3svh] xl:gap-8 xl:z-10 xl:flex-row xl:items-stretch xl:justify-between xl:pb-14"
+          className="hero-copy relative z-20 flex w-full flex-1 flex-col justify-start gap-[3svh] xl:gap-8 xl:z-10 xl:flex-row xl:items-stretch xl:justify-between xl:pb-14"
         >
           <div className="flex w-full flex-col items-start gap-[2svh] xl:w-[46%] xl:justify-center xl:gap-6">
             <h1
               ref={headingRef}
-              className="text-[min(18vw,9.5svh)] max-xl:landscape:text-[min(10vw,11svh)] leading-[1.04] font-medium tracking-[-0.03em] text-white xl:text-[clamp(3.8rem,7.2vw,7.8rem)]"
+              className="text-[min(15vw,8.5svh)] leading-[1.04] font-medium tracking-[-0.03em] text-white max-lg:landscape:text-[min(8vw,9svh)] lg:text-[min(18vw,9.5svh)] lg:max-xl:landscape:text-[min(10vw,11svh)] xl:text-[clamp(3.8rem,7.2vw,7.8rem)]"
             >
               {PERSONAL_INFO.heroLines[0]}
               <br />
@@ -329,33 +331,38 @@ export default function HeroSection(): React.ReactElement {
               {PERSONAL_INFO.heroLines[2]}
             </h1>
             <SocialLinks hero />
+            <PillButton
+              label="Get in Touch"
+              variant="light"
+              onClick={openModal}
+              className="max-lg:min-h-11! max-lg:gap-2! max-lg:px-3! max-lg:py-2! max-lg:text-xs!"
+            />
           </div>
 
-          <div className="flex w-fit flex-col items-start gap-[2svh] [@media(max-height:32rem)_and_(orientation:landscape)]:flex-row [@media(max-height:32rem)_and_(orientation:landscape)]:gap-[4vw] text-left text-[clamp(1rem,min(4.8vw,2.7svh),2rem)] leading-[1.28] font-normal text-white/95 xl:relative xl:w-[15rem] xl:flex-col xl:items-end xl:justify-between xl:gap-6 xl:py-4 xl:text-right xl:text-[clamp(0.95rem,1.2vw,1.25rem)]">
+          <div className="flex w-fit flex-col items-start gap-2.5 lg:gap-[2svh] [@media(max-height:32rem)_and_(orientation:landscape)]:flex-row [@media(max-height:32rem)_and_(orientation:landscape)]:gap-[4vw] text-left text-[clamp(0.875rem,3.6vw,1.125rem)] leading-[1.28] font-normal text-white/95 lg:text-[clamp(1rem,min(4.8vw,2.7svh),2rem)] xl:relative xl:w-[15rem] xl:flex-col xl:items-end xl:justify-between xl:gap-6 xl:py-4 xl:text-right xl:text-[clamp(0.95rem,1.2vw,1.25rem)]">
             <p ref={subtitleTopRef} className="max-w-[12ch] max-xl:text-balance">
               {PERSONAL_INFO.heroSubtitles[0]}
             </p>
             <p ref={subtitleBottomRef} className="max-w-[12ch] max-xl:text-balance">
               {PERSONAL_INFO.heroSubtitles[1]}
             </p>
-            <HeroTreeNav />
           </div>
         </div>
 
         {/* Keep the lower quarter below the frame so parallax never exposes the image edge. */}
         <div
           ref={portraitWrapRef}
-          className="pointer-events-none absolute bottom-0 left-[69%] z-10 w-[min(107vw,60dvh)] -translate-x-1/2 translate-y-1/4 max-xl:landscape:left-[71%] max-xl:landscape:w-[82dvh] xl:left-[55%] xl:z-20 xl:w-[min(56vw,86dvh)]"
+          className="hero-portrait pointer-events-none absolute bottom-0 left-[69%] z-10 w-[min(84vw,48dvh)] -translate-x-1/2 translate-y-1/4 max-lg:landscape:w-[64dvh] max-xl:landscape:left-[71%] lg:w-[min(107vw,60dvh)] lg:max-xl:landscape:w-[82dvh] xl:left-[55%] xl:z-20 xl:w-[min(56vw,86dvh)]"
         >
           <div ref={portraitMaskRef} className="hero-mask-reveal">
             <Image
               src="/images/ishak-hero-charcoal.png"
               alt="Portrait of Ishak Qureshee Akib"
-              width={1086}
-              height={1448}
+              width={1051}
+              height={1466}
               quality={90}
               priority
-              sizes="(min-width: 1280px) min(56vw, 86vh), (orientation: landscape) 82vh, min(107vw, 60vh)"
+              sizes="(min-width: 1280px) min(56vw, 86dvh), (min-width: 1024px) and (orientation: landscape) 82dvh, (min-width: 1024px) min(107vw, 60dvh), (orientation: landscape) 64dvh, (max-width: 767px) min(75vw, 31dvh), min(84vw, 48dvh)"
               className="h-auto w-full"
             />
           </div>
