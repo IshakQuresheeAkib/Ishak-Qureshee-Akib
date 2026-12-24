@@ -5,7 +5,7 @@ export default function ExperienceSection(): React.ReactElement {
   return (
     <section
       id="experience"
-      className="relative w-full bg-surface-dark px-[5vw] py-20 sm:py-24 lg:px-[4vw] lg:py-32"
+      className="relative w-full bg-surface-dark px-[5vw] pt-10 pb-20 sm:py-24 lg:px-[4vw] lg:py-32"
       aria-labelledby="experience-heading"
     >
       <div className="mx-auto max-w-[1440px]">
@@ -15,7 +15,7 @@ export default function ExperienceSection(): React.ReactElement {
         >
           Experience
         </h2>
-        <div className="mt-8 sm:mt-12 lg:mt-16">
+        <div className="mt-5 sm:mt-12 lg:mt-16">
           <TimelineDial items={EXPERIENCE} />
         </div>
       </div>
