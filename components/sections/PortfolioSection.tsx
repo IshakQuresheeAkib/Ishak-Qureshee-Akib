@@ -194,7 +194,7 @@ export default function PortfolioSection(): React.ReactElement {
                   />
                 </div>
 
-                <div className="flex flex-col gap-2.5 sm:gap-4 lg:gap-5">
+                <div className="flex flex-col gap-2.5 sm:gap-4 lg:gap-8">
                   {PROJECTS_DATA.map((project, idx) => {
                     const isActive = idx === activeIndex;
                     return (
@@ -274,7 +274,7 @@ export default function PortfolioSection(): React.ReactElement {
             </div>
 
             {/* Stacked showcase deck (full-width below index on mobile/tablet, col-span-8 right on desktop) */}
-            <div className="relative aspect-[16/10] max-h-[34dvh] w-full overflow-hidden rounded-xl sm:max-h-[42dvh] sm:rounded-2xl lg:col-span-8 lg:max-h-[66dvh]">
+            <div className="relative aspect-[16/10] max-h-[34dvh] w-full overflow-hidden rounded-xl sm:max-h-[42dvh] sm:rounded-2xl lg:col-span-8 lg:max-h-[74dvh]">
               {PROJECTS_DATA.map((project, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -323,11 +323,11 @@ export default function PortfolioSection(): React.ReactElement {
                 {activeProject.shortDescription}
               </p>
 
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-3 flex flex-nowrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedProject(activeProject)}
-                  className="pressable inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111111] transition-colors hover:bg-white/90"
+                  className="pressable inline-flex min-h-[38px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 rounded-full bg-white px-1.5 py-1.5 text-xs font-semibold text-[#111111] transition-colors hover:bg-white/90"
                 >
                   <FolderOpen className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                   <span>Case Study</span>
@@ -338,7 +338,7 @@ export default function PortfolioSection(): React.ReactElement {
                     href={activeProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pressable inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/10"
+                    className="pressable inline-flex min-h-[38px] min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/25 px-2 py-1.5 text-xs font-medium text-white hover:bg-white/10"
                   >
                     <span>{activeProject.liveLabel ?? "Live Demo"}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -351,7 +351,7 @@ export default function PortfolioSection(): React.ReactElement {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${activeProject.title} GitHub repository`}
-                    className="pressable inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/10"
+                    className="pressable inline-flex min-h-[38px] min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/25 px-2 py-1.5 text-xs font-medium text-white hover:bg-white/10"
                   >
                     <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Code</span>
@@ -399,14 +399,14 @@ export default function PortfolioSection(): React.ReactElement {
                   {project.shortDescription}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-2.5">
+                <div className="mt-4 flex flex-nowrap gap-2">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="pressable inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#111111]"
+                    className="pressable inline-flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 rounded-full bg-white px-2 py-2 text-xs font-semibold text-[#111111]"
                   >
                     <FolderOpen className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                    <span>View Case Study</span>
+                    <span>Case Study</span>
                   </button>
 
                   {project.liveUrl && (
@@ -414,7 +414,7 @@ export default function PortfolioSection(): React.ReactElement {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white"
+                      className="pressable inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/25 px-2 py-2 text-xs font-medium text-white"
                     >
                       <span>{project.liveLabel ?? "Live Demo"}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -426,7 +426,7 @@ export default function PortfolioSection(): React.ReactElement {
                       href={project.clientRepo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white"
+                      className="pressable inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/25 px-2 py-2 text-xs font-medium text-white"
                     >
                       <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Code</span>
