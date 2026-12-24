@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 const STEP = 16;
 const TICKS = Array.from({ length: 41 }, (_, index) => (index - 16) * (STEP / 4));
 const SCROLL_PER_ROLE = 220;
+const ROLE_ALIGNMENT_TOLERANCE = 1 / 3;
 const MANUAL_TURN =
   "motion-safe:group-data-[turn=manual]/dial:transition-transform motion-safe:group-data-[turn=manual]/dial:duration-[240ms] motion-safe:group-data-[turn=manual]/dial:ease-(--ease-out-snappy)";
 const CONTROL =
@@ -26,6 +27,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
   const marker = useRef<HTMLSpanElement>(null);
   const labels = useRef<Array<HTMLDivElement | null>>([]);
   const angle = useRef(0);
+  const selectedIndex = useRef(0);
   const scrollTrigger = useRef<ScrollTrigger | null>(null);
   const roleStops = useRef<number[]>([]);
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -34,6 +36,12 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
   const [{ index: active, animate }, setSelection] = useState({ index: 0, animate: false });
   const tabId = (index: number) => `${id}-tab-${index}`;
   const panelId = (index: number) => `${id}-panel-${index}`;
+
+  function updateSelection(index: number, animate: boolean) {
+    if (index === selectedIndex.current) return;
+    selectedIndex.current = index;
+    setSelection({ index, animate });
+  }
 
   function turnTo(position: number, byPointer: boolean) {
     const degrees = Math.round(position * STEP * 100) / 100;
@@ -58,7 +66,8 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const header = document.getElementById("header");
-      const topInset = () => (header?.offsetHeight ?? 0) + 16;
+      const phone = window.matchMedia("(width < 40rem)");
+      const topInset = () => (header?.offsetHeight ?? 0) + (phone.matches ? 0 : 16);
 
       // Give each role enough page scroll to read its full text before turning.
       function measureTravel() {
@@ -79,10 +88,13 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
           const remaining = stops[i] - distance;
           position += Math.min(1, Math.max(0, 1 - remaining / SCROLL_PER_ROLE));
         }
-        const index = Math.round(position);
+        // Keep the current role until the marker is within a third of the incoming role's tick.
+        const minIndex = Math.floor(position + ROLE_ALIGNMENT_TOLERANCE);
+        const maxIndex = Math.ceil(position - ROLE_ALIGNMENT_TOLERANCE);
+        const index = Math.min(maxIndex, Math.max(minIndex, selectedIndex.current));
         panels[index].scrollTop = Math.max(0, distance - stops[index]);
         turnTo(position, false);
-        setSelection((current) => current.index === index ? current : { index, animate });
+        updateSelection(index, animate);
       }
 
       function unpin() {
@@ -91,7 +103,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
           panel.scrollTop = 0;
         }
         if (!scrollTrigger.current) return;
-        turnTo(Math.round(angle.current / STEP), false);
+        turnTo(selectedIndex.current, false);
         scrollTrigger.current.kill();
         scrollTrigger.current = null;
       }
@@ -143,9 +155,9 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
   }, { scope: stage, dependencies: [count], revertOnUpdate: true });
 
   function select(index: number, byPointer: boolean) {
-    if (index >= 0 && index < count && index !== active) {
+    if (index >= 0 && index < count && index !== selectedIndex.current) {
       turnTo(index, byPointer);
-      setSelection({ index, animate: byPointer });
+      updateSelection(index, byPointer);
       const trigger = scrollTrigger.current;
       if (trigger) {
         scrollToTarget(trigger.start + roleStops.current[index], { immediate: true });
@@ -178,7 +190,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
           aria-label="Choose an experience"
           aria-orientation="vertical"
           onKeyDown={moveFocus}
-          className="group/dial @container relative h-64 overflow-clip [--dial-focus:3.5rem] [--dial-radius:17rem] [--dial-shift:3.5rem] sm:[--dial-focus:clamp(4rem,20%,8rem)] lg:h-[26rem] lg:[--dial-focus:30%] lg:[--dial-radius:21rem] lg:[--dial-shift:0rem]"
+          className="group/dial @container relative h-44 overflow-clip [--dial-focus:2.75rem] [--dial-radius:13rem] [--dial-shift:3.5rem] sm:h-64 sm:[--dial-focus:clamp(4rem,20%,8rem)] sm:[--dial-radius:17rem] lg:h-[26rem] lg:[--dial-focus:30%] lg:[--dial-radius:21rem] lg:[--dial-shift:0rem]"
         >
           <div
             ref={rotor}
@@ -221,11 +233,11 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
                       aria-controls={panelId(index)}
                       onClick={(event) => select(index, event.detail > 0)}
                       className={cn(
-                        "pointer-events-auto flex min-h-12 w-max max-w-[calc(100cqw-4.25rem)] -translate-y-1/2 items-center gap-2.5 rounded-full border py-1.5 pr-3.5 pl-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange sm:max-w-72",
+                        "pointer-events-auto flex min-h-11 w-max max-w-[calc(100cqw-3.25rem)] -translate-y-1/2 items-center gap-2 rounded-full border py-1 pr-2.5 pl-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange sm:min-h-12 sm:max-w-72 sm:gap-2.5 sm:py-1.5 sm:pr-3.5",
                         current ? "border-brand-orange/65 bg-surface-dark shadow-lg" : "border-white/15 bg-surface-dark hover:border-white/55",
                       )}
                     >
-                      <span className={cn("grid size-8 shrink-0 place-items-center rounded-full", current ? "bg-brand-orange text-surface-dark" : "bg-white/10 text-white/70")}>
+                      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full sm:size-8", current ? "bg-brand-orange text-surface-dark" : "bg-white/10 text-white/70")}>
                         <BriefcaseBusiness aria-hidden="true" size={14} />
                       </span>
                       <span className="flex min-w-0 flex-col gap-0.5">
@@ -246,7 +258,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2 px-4 pb-4 sm:px-6">
+        <div className="hidden items-center justify-end gap-2 px-6 pb-4 sm:flex">
           <span className="mr-2 font-mono text-sm text-white/65" aria-hidden="true">{active + 1} / {items.length}</span>
           <button type="button" aria-label="Previous role" aria-disabled={active === 0} onClick={(event) => select(active - 1, event.detail > 0)} className={CONTROL}>
             <ChevronUp aria-hidden="true" size={18} />
@@ -254,10 +266,10 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
           <button type="button" aria-label="Next role" aria-disabled={active === items.length - 1} onClick={(event) => select(active + 1, event.detail > 0)} className={CONTROL}>
             <ChevronDown aria-hidden="true" size={18} />
           </button>
-          <span role="status" className="sr-only">
-            {items[active].title}, role {active + 1} of {items.length}
-          </span>
         </div>
+        <span role="status" className="sr-only">
+          {items[active].title}, role {active + 1} of {items.length}
+        </span>
       </div>
 
       <div className="grid p-4 sm:p-8 lg:col-start-1 lg:row-start-1 lg:p-12">
@@ -271,17 +283,17 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
             inert={index !== active}
             tabIndex={index === active ? 0 : -1}
             className={cn(
-              "col-start-1 row-start-1 self-center overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand-orange",
+              "col-start-1 row-start-1 self-start overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand-orange sm:self-center",
               animate && "motion-safe:transition-[opacity,visibility] motion-safe:duration-150 motion-safe:ease-(--ease-out-snappy)",
               index !== active && "invisible opacity-0",
             )}
           >
             <p className="font-mono text-xs font-semibold tracking-wide text-brand-orange">{item.period}</p>
-            <h3 className="mt-3 text-[clamp(1.75rem,3vw,3.25rem)] leading-[1.08] font-medium tracking-tight text-balance text-white">{item.title}</h3>
-            <p className="mt-3 text-base font-medium text-white/90">{item.organization}</p>
-            {item.location && <p className="mt-0.5 text-sm text-white/65">{item.location}</p>}
-            {item.summary && <p className="mt-4 text-sm leading-relaxed text-white/80">{item.summary}</p>}
-            <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-white/80 marker:text-brand-orange sm:text-base">
+            <h3 className="mt-2 text-[20px] leading-[1.15] font-medium tracking-tight text-balance text-white sm:mt-3 sm:text-[clamp(1.75rem,3vw,3.25rem)] sm:leading-[1.08]">{item.title}</h3>
+            <p className="mt-2 text-sm font-medium text-white/90 sm:mt-3 sm:text-base">{item.organization}</p>
+            {item.location && <p className="mt-0.5 text-xs text-white/65 sm:text-sm">{item.location}</p>}
+            {item.summary && <p className="mt-3 text-sm leading-relaxed text-white/80 sm:mt-4">{item.summary}</p>}
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-white/80 marker:text-brand-orange sm:mt-5 sm:text-base">
               {item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
             </ul>
           </div>

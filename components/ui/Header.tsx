@@ -74,7 +74,7 @@ export default function Header(): React.ReactElement {
       id="header"
       ref={headerRef}
       onFocusCapture={handleFocusCapture}
-      className={`fixed top-0 right-0 left-0 z-50 px-[4vw] py-[1.4vw] transition-[background-color,backdrop-filter,border-color] duration-500 ease-out max-lg:px-[5vw] max-lg:py-[2.6vw] max-md:py-4 ${
+      className={`fixed top-0 right-0 left-0 z-50 px-[4vw] py-[1.4vw] transition-[background-color,backdrop-filter,border-color] duration-500 ease-out max-lg:px-[5vw] max-lg:py-[2.6vw] max-md:py-2 ${
         isBlurred
           ? "border-b border-white/10 bg-[#070707]/60 backdrop-blur-lg"
           : "border-b border-transparent bg-transparent backdrop-blur-none"
