@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SocialLinks from "@/components/ui/SocialLinks";
+import HeroTreeNav from "@/components/ui/HeroTreeNav";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -330,14 +331,14 @@ export default function HeroSection(): React.ReactElement {
             <SocialLinks hero />
           </div>
 
-          {/* Split top-right & bottom-right on desktop; left-aligned stacked column on tablet & mobile (Elena Voss pattern) */}
-          <div className="flex w-fit flex-col items-start gap-[2svh] [@media(max-height:32rem)_and_(orientation:landscape)]:flex-row [@media(max-height:32rem)_and_(orientation:landscape)]:gap-[4vw] text-left text-[clamp(1rem,min(4.8vw,2.7svh),2rem)] leading-[1.28] font-normal text-white/95 xl:w-[15rem] xl:flex-col xl:items-end xl:justify-between xl:gap-6 xl:py-4 xl:text-right xl:text-[clamp(0.95rem,1.2vw,1.25rem)]">
+          <div className="flex w-fit flex-col items-start gap-[2svh] [@media(max-height:32rem)_and_(orientation:landscape)]:flex-row [@media(max-height:32rem)_and_(orientation:landscape)]:gap-[4vw] text-left text-[clamp(1rem,min(4.8vw,2.7svh),2rem)] leading-[1.28] font-normal text-white/95 xl:relative xl:w-[15rem] xl:flex-col xl:items-end xl:justify-between xl:gap-6 xl:py-4 xl:text-right xl:text-[clamp(0.95rem,1.2vw,1.25rem)]">
             <p ref={subtitleTopRef} className="max-w-[12ch] max-xl:text-balance">
               {PERSONAL_INFO.heroSubtitles[0]}
             </p>
             <p ref={subtitleBottomRef} className="max-w-[12ch] max-xl:text-balance">
               {PERSONAL_INFO.heroSubtitles[1]}
             </p>
+            <HeroTreeNav />
           </div>
         </div>
 
@@ -348,7 +349,7 @@ export default function HeroSection(): React.ReactElement {
         >
           <div ref={portraitMaskRef} className="hero-mask-reveal">
             <Image
-              src="/images/ishak-hero-charcoal.webp"
+              src="/images/ishak-hero-charcoal.png"
               alt="Portrait of Ishak Qureshee Akib"
               width={1086}
               height={1448}

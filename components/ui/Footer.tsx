@@ -82,9 +82,17 @@ export default function Footer(): React.ReactElement {
 
             <div className="flex flex-col items-center gap-6 lg:w-[70%] lg:items-end lg:gap-7">
               <h2 className="max-w-2xl text-[clamp(1.75rem,7.4vw,2.35rem)] leading-[1.15] font-medium tracking-tight text-white md:text-[clamp(2.25rem,5vw,3rem)] lg:text-[clamp(2.5rem,3.4vw,3.4rem)]">
-                Ready to Bring Your Next Product to Life?
+                Let's build something.
               </h2>
-              <PillButton label="Get in Touch" variant="light" onClick={openModal} />
+              <p>
+                Open for cool builds and interesting problems. The fastest way
+                to reach me is email, I answer all of them.
+              </p>
+              <PillButton
+                label="Get in Touch"
+                variant="light"
+                onClick={openModal}
+              />
             </div>
           </div>
 
@@ -92,7 +100,7 @@ export default function Footer(): React.ReactElement {
           <div className="mt-8 flex flex-col items-center justify-between gap-8 text-center sm:mt-10 sm:gap-10 lg:flex-row lg:items-end lg:text-left">
             <div className="space-y-3.5 sm:space-y-4">
               <p className="text-xs font-medium tracking-[0.18em] text-white/60 uppercase">
-                Reach Out
+                Thanks for scrolling all the way down :)
               </p>
               <div className="flex flex-col items-center gap-2.5 text-[clamp(1rem,4.1vw,1.15rem)] text-white sm:text-xl lg:items-start">
                 <a
@@ -107,8 +115,12 @@ export default function Footer(): React.ReactElement {
                   rel="noopener noreferrer"
                   className="under-multi inline-flex w-fit items-center gap-1.5 text-sm text-white/80 hover:text-white sm:text-base"
                 >
-                  <span>Download Résumé (PDF)</span>
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  <span>Résumé (PDF)</span>
+                  <ArrowUpRight
+                    className="h-4 w-4"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
                 </a>
                 <p className="text-xs text-white/60 sm:text-sm">
                   {PERSONAL_INFO.location} · {PERSONAL_INFO.availability}

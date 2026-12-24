@@ -93,6 +93,14 @@ html.lenis body {
     );
 }
 
+/* Short laptop/tablet viewports: tighten the hero's top inset so the compact
+   section rail still clears the headline and subtitle copy. */
+@media (max-width: 1279px) and (max-height: 699px) {
+  .hero-sticky-frame {
+    padding-top: 5rem;
+  }
+}
+
 /* Hero portrait diagonal mask reveal */
 .hero-mask-reveal {
   --reveal: 125%;
@@ -109,18 +117,35 @@ html.lenis body {
 }
 
 /* Skills card radial gradient mask flood (applied to leaf overlay only) */
+@property --skill-card-reveal {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -40%;
+}
+
 .skill-card-radial-mask {
-  --reveal: -40%;
+  --skill-card-reveal: -40%;
   -webkit-mask-image: radial-gradient(
     circle at center,
-    #000 var(--reveal, -40%),
-    transparent min(calc(var(--reveal, -40%) + 18%), 100%)
+    #000 var(--skill-card-reveal),
+    transparent min(calc(var(--skill-card-reveal) + 18%), 100%)
   );
   mask-image: radial-gradient(
     circle at center,
-    #000 var(--reveal, -40%),
-    transparent min(calc(var(--reveal, -40%) + 18%), 100%)
+    #000 var(--skill-card-reveal),
+    transparent min(calc(var(--skill-card-reveal) + 18%), 100%)
   );
+  transition: --skill-card-reveal 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.skill-card-radial-mask[data-active="true"] {
+  --skill-card-reveal: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card-radial-mask {
+    transition: none;
+  }
 }
 
 /* SplitText mask helpers */

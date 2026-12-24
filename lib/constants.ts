@@ -38,7 +38,7 @@ export const PERSONAL_INFO = {
   passion: "Traveling & Hiking",
   aboutHeadline: "Turning product concepts into fast, dependable web software.",
   aboutBio:
-    "I'm a Software Developer with 1.5+ years of remote agency experience at Lexaeon (NY, USA) and end-to-end ownership of live production platforms in Sylhet. I specialize in Next.js, React, TypeScript, Express, and PostgreSQL—pairing crisp UI engineering with clean backend architecture, technical SEO, and measurable web performance.",
+    "I am a full stack software engineer with 3+ years of experience building scalable applications and modern full-stack architectures. For around two years, I worked remotely with Lexaeon, a software agency of New York, shipping production web interfaces.",
 } as const;
 
 export const SOCIAL_LINKS = {
