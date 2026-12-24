@@ -23,9 +23,11 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const dial = useRef<HTMLDivElement>(null);
   const rotor = useRef<HTMLDivElement>(null);
+  const marker = useRef<HTMLSpanElement>(null);
   const labels = useRef<Array<HTMLDivElement | null>>([]);
   const angle = useRef(0);
   const scrollTrigger = useRef<ScrollTrigger | null>(null);
+  const roleStops = useRef<number[]>([]);
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   const { scrollToTarget } = useSmoothScroll();
   const count = items.length;
@@ -35,10 +37,13 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
 
   function turnTo(position: number, byPointer: boolean) {
     const degrees = Math.round(position * STEP * 100) / 100;
-    if (!dial.current || !rotor.current || degrees === angle.current) return;
+    if (!dial.current || !rotor.current || !marker.current || degrees === angle.current) return;
     angle.current = degrees;
     dial.current.dataset.turn = byPointer ? "manual" : "scroll";
-    rotor.current.style.transform = `rotate(${-degrees}deg)`;
+    // Shift the pivot on phones so the outer labels stay inside the dial.
+    const shift = `translateY(calc(${position - 1} * var(--dial-shift)))`;
+    rotor.current.style.transform = `${shift} rotate(${-degrees}deg)`;
+    marker.current.style.transform = shift;
     labels.current.forEach((label, index) => {
       if (label) label.style.transform = `translateX(var(--dial-radius)) rotate(${degrees - index * STEP}deg)`;
     });
@@ -46,21 +51,45 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
 
   useGSAP(() => {
     const card = stage.current;
-    if (!card || count < 2) return;
+    const picker = dial.current?.parentElement;
+    if (!card || !picker || count < 2) return;
+    const panels = Array.from(card.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
 
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const header = document.getElementById("header");
       const topInset = () => (header?.offsetHeight ?? 0) + 16;
 
-      function syncRole({ progress }: ScrollTrigger, animate: boolean) {
-        const position = Math.max(0, Math.min(count - 1, progress * count - 0.5));
+      // Give each role enough page scroll to read its full text before turning.
+      function measureTravel() {
+        let distance = 0;
+        roleStops.current = panels.map((panel) => {
+          const stop = distance + SCROLL_PER_ROLE / 2;
+          distance += SCROLL_PER_ROLE + panel.scrollHeight - panel.clientHeight;
+          return stop;
+        });
+        return `+=${distance}`;
+      }
+
+      function syncRole({ progress, start, end }: ScrollTrigger, animate: boolean) {
+        const distance = progress * (end - start);
+        const stops = roleStops.current;
+        let position = 0;
+        for (let i = 1; i < stops.length; i++) {
+          const remaining = stops[i] - distance;
+          position += Math.min(1, Math.max(0, 1 - remaining / SCROLL_PER_ROLE));
+        }
         const index = Math.round(position);
+        panels[index].scrollTop = Math.max(0, distance - stops[index]);
         turnTo(position, false);
         setSelection((current) => current.index === index ? current : { index, animate });
       }
 
       function unpin() {
+        for (const panel of panels) {
+          panel.style.removeProperty("max-height");
+          panel.scrollTop = 0;
+        }
         if (!scrollTrigger.current) return;
         turnTo(Math.round(angle.current / STEP), false);
         scrollTrigger.current.kill();
@@ -68,7 +97,17 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
       }
 
       const syncPin = () => {
-        const fits = card.offsetHeight + topInset() + 16 <= window.innerHeight;
+        const available = window.innerHeight - topInset() - 16;
+        const stacked = window.matchMedia("(width < 64rem)").matches;
+        const details = getComputedStyle(panels[0].parentElement!);
+        const padding = parseFloat(details.paddingTop) + parseFloat(details.paddingBottom);
+        const textHeight = available - picker.offsetHeight - padding - 2;
+        const fits = stacked ? textHeight >= 104 : card.offsetHeight <= available;
+        const maxHeight = fits && stacked ? `${textHeight}px` : "";
+        const changed = panels[0].style.maxHeight !== maxHeight;
+        if (changed) {
+          for (const panel of panels) panel.style.maxHeight = maxHeight;
+        }
         if (!fits && scrollTrigger.current) {
           unpin();
           ScrollTrigger.refresh();
@@ -77,11 +116,13 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
             trigger: card,
             pin: true,
             start: () => `top ${topInset()}px`,
-            end: `+=${count * SCROLL_PER_ROLE}`,
+            end: measureTravel,
             onUpdate: (trigger) => syncRole(trigger, true),
             onRefresh: (trigger) => syncRole(trigger, false),
           });
           ScrollTrigger.refresh();
+        } else if (changed && scrollTrigger.current) {
+          scrollTrigger.current.refresh();
         }
       };
 
@@ -107,8 +148,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
       setSelection({ index, animate: byPointer });
       const trigger = scrollTrigger.current;
       if (trigger) {
-        const progress = (index + 0.5) / count;
-        scrollToTarget(trigger.start + (trigger.end - trigger.start) * progress, { immediate: true });
+        scrollToTarget(trigger.start + roleStops.current[index], { immediate: true });
       }
     }
   }
@@ -130,7 +170,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
   if (!items.length) return null;
 
   return (
-    <div ref={stage} className="grid overflow-hidden rounded-3xl border border-white/12 bg-surface-card lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div ref={stage} className="grid overflow-hidden rounded-3xl border border-white/12 bg-surface-card max-lg:content-start lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="relative grid content-center border-b border-white/10 bg-[radial-gradient(ellipse_at_32%_48%,color-mix(in_srgb,var(--brand-orange)_11%,transparent),transparent_68%)] lg:col-start-2 lg:row-start-1 lg:border-b-0 lg:border-l">
         <div
           ref={dial}
@@ -138,12 +178,12 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
           aria-label="Choose an experience"
           aria-orientation="vertical"
           onKeyDown={moveFocus}
-          className="group/dial @container relative h-64 overflow-clip [--dial-focus:3.5rem] [--dial-radius:11.5rem] sm:[--dial-focus:clamp(4rem,20%,8rem)] lg:h-[26rem] lg:[--dial-focus:30%] lg:[--dial-radius:21rem]"
+          className="group/dial @container relative h-64 overflow-clip [--dial-focus:3.5rem] [--dial-radius:17rem] [--dial-shift:3.5rem] sm:[--dial-focus:clamp(4rem,20%,8rem)] lg:h-[26rem] lg:[--dial-focus:30%] lg:[--dial-radius:21rem] lg:[--dial-shift:0rem]"
         >
           <div
             ref={rotor}
             className={cn("absolute top-1/2 size-0", MANUAL_TURN)}
-            style={{ left: "calc(var(--dial-focus) - var(--dial-radius))" }}
+            style={{ left: "calc(var(--dial-focus) - var(--dial-radius))", transform: "translateY(calc(-1 * var(--dial-shift))) rotate(0deg)" }}
           >
             {TICKS.map((tick) => (
               <span
@@ -199,9 +239,10 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
             })}
           </div>
           <span
+            ref={marker}
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 h-0.5 w-5 rounded-full bg-brand-orange shadow-[0_0_12px_var(--brand-orange)]"
-            style={{ left: "calc(var(--dial-focus) - 1.8rem)" }}
+            className={cn("pointer-events-none absolute top-1/2 h-0.5 w-5 rounded-full bg-brand-orange shadow-[0_0_12px_var(--brand-orange)]", MANUAL_TURN)}
+            style={{ left: "calc(var(--dial-focus) - 1.8rem)", transform: "translateY(calc(-1 * var(--dial-shift)))" }}
           />
         </div>
 
@@ -219,7 +260,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
         </div>
       </div>
 
-      <div className="grid p-5 sm:p-8 lg:col-start-1 lg:row-start-1 lg:p-12">
+      <div className="grid p-4 sm:p-8 lg:col-start-1 lg:row-start-1 lg:p-12">
         {items.map((item, index) => (
           <div
             key={item.id}
@@ -230,7 +271,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
             inert={index !== active}
             tabIndex={index === active ? 0 : -1}
             className={cn(
-              "col-start-1 row-start-1 self-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand-orange",
+              "col-start-1 row-start-1 self-center overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand-orange",
               animate && "motion-safe:transition-[opacity,visibility] motion-safe:duration-150 motion-safe:ease-(--ease-out-snappy)",
               index !== active && "invisible opacity-0",
             )}

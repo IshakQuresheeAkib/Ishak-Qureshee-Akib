@@ -101,74 +101,38 @@ html.lenis body {
   }
 }
 
-@media (width < 48rem), (max-width: 63.999rem) and (max-height: 32rem) and (orientation: landscape) and (pointer: coarse) {
-  .hero-copy {
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .hero-copy > div {
-    align-items: center;
-    text-align: inherit;
-  }
-
-  .hero-social-links {
-    position: absolute;
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    left: env(safe-area-inset-left, 0px);
-    grid-template-columns: 1fr;
-  }
-
-  .hero-social-links a {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-
-  .hero-portrait {
-    right: 0;
-    left: auto;
-    translate: 0 25%;
-  }
-
+@media (width < 48rem) {
   @media (orientation: portrait) {
     .hero-sticky-frame {
-      --hero-portrait-width: min(75vw, 31dvh);
+      padding-top: max(5rem, 16svh);
     }
 
-    .hero-copy {
-      /* Reserve the visible three quarters of the portrait, plus a gap. */
-      padding-bottom: calc(var(--hero-portrait-width) * 1466 / 1051 * 0.75 + 0.75rem);
+    .hero-social-links {
+      position: absolute;
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      left: env(safe-area-inset-left, 0px);
+      grid-template-columns: 1fr;
     }
 
-    .hero-portrait {
-      width: var(--hero-portrait-width);
+    .hero-social-links a {
+      width: 2.75rem;
+      height: 2.75rem;
     }
 
-    .hero-copy h1 {
-      font-size: min(15vw, 7.5svh);
-    }
-
-    @media (height < 34rem) {
-      .hero-copy {
-        gap: 0.5rem;
-      }
-
-      .hero-copy > div:last-child {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: max-content;
+    @media (max-height: 42rem) {
+      .hero-social-links {
+        gap: 0.125rem;
       }
     }
-  }
 
-  @media (orientation: landscape) {
-    .hero-copy {
-      padding-inline: 3.25rem min(64dvh, 36vw);
-    }
+    @media (max-height: 39rem) {
+      .hero-portrait {
+        left: 78%;
+      }
 
-    .hero-portrait {
-      width: min(64dvh, 36vw);
+      .hero-social-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
   }
 }

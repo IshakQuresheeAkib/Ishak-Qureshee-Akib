@@ -64,7 +64,7 @@ export default function LiquidMorphFloatingMenu(): React.ReactElement {
   return (
     <div
       ref={rootRef}
-      className="relative h-(--trigger-height) w-11 [--menu-height:16.25rem] [--menu-width:min(17.5rem,90vw)] [--trigger-height:2.75rem] min-[400px]:w-26 md:[--trigger-height:3rem]"
+      className="relative h-(--trigger-height) w-11 [--menu-height:12.5rem] [--menu-width:min(13rem,90vw)] [--trigger-height:2.75rem] min-[400px]:w-26 md:[--menu-height:16.25rem] md:[--menu-width:17.5rem] md:[--trigger-height:3rem]"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
       }}
@@ -142,7 +142,7 @@ export default function LiquidMorphFloatingMenu(): React.ReactElement {
               href={href}
               aria-label={label}
               onClick={(event) => selectSection(event, href)}
-              className="flex min-h-11 items-center rounded-md px-3 text-2xl font-medium uppercase tracking-tight focus-visible:opacity-100! focus-visible:outline-white!"
+              className="flex min-h-11 items-center rounded-md px-3 text-lg font-medium uppercase tracking-tight focus-visible:opacity-100! focus-visible:outline-white! md:text-2xl"
               onPointerEnter={(event) => {
                 if (!reducedMotion && event.pointerType !== "touch") rollLabel(event.currentTarget);
               }}
