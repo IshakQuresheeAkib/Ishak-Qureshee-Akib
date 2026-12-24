@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
-import PillButton from "@/components/ui/PillButton";
-import { useContactModal } from "@/components/providers/ContactModalProvider";
+import LiquidMorphFloatingMenu from "@/components/ui/liquid-morph-floating-menu";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 
 export default function Header(): React.ReactElement {
@@ -12,7 +11,6 @@ export default function Header(): React.ReactElement {
   const lastScrollY = useRef(0);
   const isHiddenRef = useRef(false);
   const [isBlurred, setIsBlurred] = useState(false);
-  const { openModal } = useContactModal();
   const { scrollToTarget, reducedMotion } = useSmoothScroll();
 
   useEffect(() => {
@@ -104,7 +102,7 @@ export default function Header(): React.ReactElement {
           />
         </a>
 
-        <PillButton label="Get in Touch" variant="light" onClick={openModal} />
+        <LiquidMorphFloatingMenu />
       </div>
     </header>
   );

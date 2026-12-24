@@ -101,6 +101,42 @@ html.lenis body {
   }
 }
 
+@media (width < 48rem) {
+  @media (orientation: portrait) {
+    .hero-sticky-frame {
+      padding-top: max(5rem, 16svh);
+    }
+
+    .hero-social-links {
+      position: absolute;
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      left: env(safe-area-inset-left, 0px);
+      grid-template-columns: 1fr;
+    }
+
+    .hero-social-links a {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    @media (max-height: 42rem) {
+      .hero-social-links {
+        gap: 0.125rem;
+      }
+    }
+
+    @media (max-height: 39rem) {
+      .hero-portrait {
+        left: 78%;
+      }
+
+      .hero-social-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+}
+
 /* Hero portrait diagonal mask reveal */
 .hero-mask-reveal {
   --reveal: 125%;
