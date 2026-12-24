@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, type UIEvent } from "react";
+import { useRef, useState, type UIEvent } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -30,53 +30,13 @@ function SkillIcons({ skills }: { skills: SkillEntry[] }): React.ReactElement {
 export default function SkillsSection(): React.ReactElement {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const maskRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const activeCardRef = useRef(0);
   const [activeCard, setActiveCard] = useState(0);
-
-  const activateCard = useCallback((nextIdx: number): void => {
-    const prevIdx = activeCardRef.current;
-    if (nextIdx === prevIdx) return;
-    activeCardRef.current = nextIdx;
-    setActiveCard(nextIdx);
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const prevMask = maskRefs.current[prevIdx];
-    const nextMask = maskRefs.current[nextIdx];
-
-    if (prefersReduced) {
-      if (prevMask) prevMask.style.setProperty("--reveal", "-40%");
-      if (nextMask) nextMask.style.setProperty("--reveal", "100%");
-      return;
-    }
-
-    if (prevMask) {
-      const prevProxy = { value: 100 };
-      gsap.to(prevProxy, {
-        value: -40,
-        duration: 0.45,
-        ease: "power2.out",
-        onUpdate: () => prevMask.style.setProperty("--reveal", `${prevProxy.value}%`),
-      });
-    }
-
-    if (nextMask) {
-      const nextProxy = { value: -40 };
-      gsap.to(nextProxy, {
-        value: 100,
-        duration: 0.45,
-        ease: "power2.out",
-        onUpdate: () => nextMask.style.setProperty("--reveal", `${nextProxy.value}%`),
-      });
-    }
-  }, []);
 
   useGSAP(
     () => {
-      maskRefs.current[0]?.style.setProperty("--reveal", "100%");
-
+      const section = sectionRef.current;
       const track = trackRef.current;
-      if (!track) return;
+      if (!section || !track) return;
 
       const media = gsap.matchMedia();
       media.add("(min-height: 540px) and (prefers-reduced-motion: no-preference)", () => {
@@ -87,13 +47,14 @@ export default function SkillsSection(): React.ReactElement {
 
         ScrollTrigger.create({
           trigger: track,
-          start: "center 66%",
-          end: "center 34%",
-          onUpdate: updateTrack,
-          onRefresh: (trigger) => {
+          pin: section,
+          start: "center center",
+          end: () => {
             travel = computeHorizontalTravel(track.scrollWidth, track.clientWidth);
-            updateTrack(trigger);
+            return `+=${travel}`;
           },
+          onUpdate: updateTrack,
+          onRefresh: updateTrack,
         });
       });
 
@@ -103,19 +64,11 @@ export default function SkillsSection(): React.ReactElement {
   );
 
   const handleScroll = ({ currentTarget: track }: UIEvent<HTMLDivElement>): void => {
-    const [first, second] = track.children as HTMLCollectionOf<HTMLElement>;
-    if (!first || !second) return;
-
     const travel = computeHorizontalTravel(track.scrollWidth, track.clientWidth);
     if (travel === 0) return;
 
-    const cardStep = second.offsetLeft - first.offsetLeft;
-    const lastIndex = SKILL_CAPABILITIES.length - 1;
-    const nextIndex = track.scrollLeft >= travel - 1
-      ? lastIndex
-      : Math.min(lastIndex, Math.round(Math.max(0, track.scrollLeft) / cardStep));
-
-    activateCard(nextIndex);
+    const progress = Math.min(1, Math.max(0, track.scrollLeft / travel));
+    setActiveCard(Math.round(progress * (SKILL_CAPABILITIES.length - 1)));
   };
 
   return (
@@ -138,7 +91,7 @@ export default function SkillsSection(): React.ReactElement {
         ref={trackRef}
         data-lenis-prevent-horizontal
         onScroll={handleScroll}
-        className="mt-3 flex items-stretch gap-[5vw] overflow-x-auto px-[5vw] pt-1 [scrollbar-width:none] md:gap-[3vw] lg:mt-5 lg:gap-[2vw] lg:px-[4vw]"
+        className="mt-4 flex items-stretch gap-[5vw] overflow-x-auto px-[5vw] [scrollbar-width:none] md:gap-[3vw] lg:mt-6 lg:gap-[2vw] lg:pl-[8vw] lg:pr-[18vw]"
       >
         {SKILL_CAPABILITIES.map((card, idx) => {
           const isActive = idx === activeCard;
@@ -146,16 +99,15 @@ export default function SkillsSection(): React.ReactElement {
             <article
               key={card.id}
               tabIndex={0}
-              onClick={() => activateCard(idx)}
-              onMouseEnter={() => activateCard(idx)}
-              onFocus={() => activateCard(idx)}
+              onClick={() => setActiveCard(idx)}
+              onPointerMove={(event) => {
+                if (event.pointerType === "mouse") setActiveCard(idx);
+              }}
+              onFocus={() => setActiveCard(idx)}
               className="relative flex w-[78vw] min-w-[272px] max-w-[340px] shrink-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/20 bg-[#161616] p-4 transition-colors duration-300 focus-visible:-outline-offset-4 motion-reduce:transition-none sm:p-5 md:w-[56vw] md:min-w-[380px] md:max-w-[440px] md:p-7 lg:w-[29vw] lg:min-w-[350px] lg:max-w-[460px] lg:p-8"
             >
-              {/* Radial gradient mask overlay (leaf element only) */}
               <div
-                ref={(el) => {
-                  maskRefs.current[idx] = el;
-                }}
+                data-active={isActive}
                 aria-hidden="true"
                 className="skill-card-radial-mask pointer-events-none absolute inset-0 bg-gradient-to-br from-[#F16B0D] to-[#E61416] brightness-70"
               />
@@ -195,7 +147,6 @@ export default function SkillsSection(): React.ReactElement {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 px-[5vw] text-xs font-medium tracking-[0.12em] text-white/60 uppercase lg:hidden">
-        <span>Scroll to explore capabilities</span>
         <span className="text-white">
           0{activeCard + 1} / 0{SKILL_CAPABILITIES.length}
         </span>

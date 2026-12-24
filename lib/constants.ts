@@ -31,14 +31,14 @@ export const PERSONAL_INFO = {
   wordmarkFirst: "ISHAK",
   wordmarkSecond: "QURESHEE",
   heroLines: ["Ishak", "Qureshee", "Akib"] as const,
-  heroSubtitles: ["Front-End Developer", "Next.js & Full-Stack"] as const,
+  heroSubtitles: ["Software Developer", "PERN & MERN stack developer"] as const,
   email: "Akibqureshee11@gmail.com",
   location: "Sylhet, Bangladesh",
   availability: "Remote Worldwide",
   passion: "Traveling & Hiking",
   aboutHeadline: "Turning product concepts into fast, dependable web software.",
   aboutBio:
-    "I'm a Software Developer with 1.5+ years of remote agency experience at Lexaeon (NY, USA) and end-to-end ownership of live production platforms in Sylhet. I specialize in Next.js, React, TypeScript, Express, and PostgreSQL—pairing crisp UI engineering with clean backend architecture, technical SEO, and measurable web performance.",
+    "I am a full stack software engineer with 3+ years of experience building scalable applications and modern full-stack architectures. For around two years, I worked remotely with Lexaeon, a software agency of New York, shipping production web interfaces.",
 } as const;
 
 export const SOCIAL_LINKS = {
@@ -164,7 +164,7 @@ export const FAQ_DATA: FaqItem[] = [
     id: "faq-roles",
     question: "What kind of roles or projects are you currently open to?",
     answer:
-      "I am open to remote Front-End and Full-Stack Software Developer roles (Next.js, React, TypeScript, Node.js/Express, PostgreSQL) as well as end-to-end freelance commerce and web application builds.",
+      "I am open to onsite/remote for roles where i can provide technical solution and provide business solution with my expertise (Next.js, React, TypeScript, Node.js/Express, PostgreSQL) as well as end-to-end freelance commerce and web application builds.",
   },
   {
     id: "faq-remote",

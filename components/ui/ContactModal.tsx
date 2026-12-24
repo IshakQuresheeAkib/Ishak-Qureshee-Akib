@@ -252,7 +252,7 @@ export default function ContactModal(): React.ReactElement | null {
                 id="contact-subject"
                 name="subject"
                 type="text"
-                placeholder="Front-End / Full-Stack Opportunity"
+                placeholder=""
                 className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#FF5F00] focus:outline-none sm:text-sm"
               />
             </div>
