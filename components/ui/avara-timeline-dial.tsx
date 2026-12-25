@@ -10,21 +10,22 @@ import type { ExperienceItem } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 // Arc and counter-rotation adapted from the Avara Timeline Dial by @algorizetech.
-const STEP = 16;
+const STEP = 22;
 const TICKS = Array.from({ length: 41 }, (_, index) => (index - 16) * (STEP / 4));
-const SCROLL_PER_ROLE = 220;
+const SCROLL_PER_ROLE = 540;
+// Counter Lenis touchMultiplier (1.5) so mobile finger drag matches desktop pacing.
+const MOBILE_SCROLL_PER_ROLE = 720;
 const ROLE_ALIGNMENT_TOLERANCE = 1 / 3;
 const MANUAL_TURN =
   "motion-safe:group-data-[turn=manual]/dial:transition-transform motion-safe:group-data-[turn=manual]/dial:duration-[240ms] motion-safe:group-data-[turn=manual]/dial:ease-(--ease-out-snappy)";
 const CONTROL =
-  "grid size-11 place-items-center rounded-full border border-white/20 text-white aria-disabled:opacity-40 aria-disabled:hover:bg-transparent hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
+  "grid size-11 cursor-pointer place-items-center rounded-full border border-white/20 text-white aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-transparent hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 export function TimelineDial({ items }: { items: ExperienceItem[] }) {
   const id = useId();
   const stage = useRef<HTMLDivElement>(null);
   const dial = useRef<HTMLDivElement>(null);
   const rotor = useRef<HTMLDivElement>(null);
-  const marker = useRef<HTMLSpanElement>(null);
   const labels = useRef<Array<HTMLDivElement | null>>([]);
   const angle = useRef(0);
   const selectedIndex = useRef(0);
@@ -45,13 +46,10 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
 
   function turnTo(position: number, byPointer: boolean) {
     const degrees = Math.round(position * STEP * 100) / 100;
-    if (!dial.current || !rotor.current || !marker.current || degrees === angle.current) return;
+    if (!dial.current || !rotor.current || degrees === angle.current) return;
     angle.current = degrees;
     dial.current.dataset.turn = byPointer ? "manual" : "scroll";
-    // Shift the pivot on phones so the outer labels stay inside the dial.
-    const shift = `translateY(calc(${position - 1} * var(--dial-shift)))`;
-    rotor.current.style.transform = `${shift} rotate(${-degrees}deg)`;
-    marker.current.style.transform = shift;
+    rotor.current.style.transform = `rotate(${-degrees}deg)`;
     labels.current.forEach((label, index) => {
       if (label) label.style.transform = `translateX(var(--dial-radius)) rotate(${degrees - index * STEP}deg)`;
     });
@@ -68,25 +66,29 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
       const header = document.getElementById("header");
       const phone = window.matchMedia("(width < 40rem)");
       const topInset = () => (header?.offsetHeight ?? 0) + (phone.matches ? 0 : 16);
+      const scrollPerRole = () => (phone.matches ? MOBILE_SCROLL_PER_ROLE : SCROLL_PER_ROLE);
+      let lastPhone = phone.matches;
 
       // Give each role enough page scroll to read its full text before turning.
       function measureTravel() {
+        const step = scrollPerRole();
         let distance = 0;
         roleStops.current = panels.map((panel) => {
-          const stop = distance + SCROLL_PER_ROLE / 2;
-          distance += SCROLL_PER_ROLE + panel.scrollHeight - panel.clientHeight;
+          const stop = distance + step / 2;
+          distance += step + panel.scrollHeight - panel.clientHeight;
           return stop;
         });
         return `+=${distance}`;
       }
 
       function syncRole({ progress, start, end }: ScrollTrigger, animate: boolean) {
+        const step = scrollPerRole();
         const distance = progress * (end - start);
         const stops = roleStops.current;
         let position = 0;
         for (let i = 1; i < stops.length; i++) {
           const remaining = stops[i] - distance;
-          position += Math.min(1, Math.max(0, 1 - remaining / SCROLL_PER_ROLE));
+          position += Math.min(1, Math.max(0, 1 - remaining / step));
         }
         // Keep the current role until the marker is within a third of the incoming role's tick.
         const minIndex = Math.floor(position + ROLE_ALIGNMENT_TOLERANCE);
@@ -111,6 +113,8 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
       const syncPin = () => {
         const available = window.innerHeight - topInset() - 16;
         const stacked = window.matchMedia("(width < 64rem)").matches;
+        const phoneChanged = phone.matches !== lastPhone;
+        lastPhone = phone.matches;
         const details = getComputedStyle(panels[0].parentElement!);
         const padding = parseFloat(details.paddingTop) + parseFloat(details.paddingBottom);
         const textHeight = available - picker.offsetHeight - padding - 2;
@@ -133,7 +137,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
             onRefresh: (trigger) => syncRole(trigger, false),
           });
           ScrollTrigger.refresh();
-        } else if (changed && scrollTrigger.current) {
+        } else if ((changed || phoneChanged) && scrollTrigger.current) {
           scrollTrigger.current.refresh();
         }
       };
@@ -190,12 +194,12 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
           aria-label="Choose an experience"
           aria-orientation="vertical"
           onKeyDown={moveFocus}
-          className="group/dial @container relative h-44 overflow-clip [--dial-focus:2.75rem] [--dial-radius:13rem] [--dial-shift:3.5rem] sm:h-64 sm:[--dial-focus:clamp(4rem,20%,8rem)] sm:[--dial-radius:17rem] lg:h-[26rem] lg:[--dial-focus:30%] lg:[--dial-radius:21rem] lg:[--dial-shift:0rem]"
+          className="group/dial @container relative h-60 overflow-clip [--dial-focus:2.75rem] [--dial-radius:13rem] sm:h-72 sm:[--dial-focus:clamp(4rem,20%,8rem)] sm:[--dial-radius:17rem] lg:h-[26rem] lg:[--dial-focus:30%] lg:[--dial-radius:21rem]"
         >
           <div
             ref={rotor}
             className={cn("absolute top-1/2 size-0", MANUAL_TURN)}
-            style={{ left: "calc(var(--dial-focus) - var(--dial-radius))", transform: "translateY(calc(-1 * var(--dial-shift))) rotate(0deg)" }}
+            style={{ left: "calc(var(--dial-focus) - var(--dial-radius))", transform: "rotate(0deg)" }}
           >
             {TICKS.map((tick) => (
               <span
@@ -233,7 +237,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
                       aria-controls={panelId(index)}
                       onClick={(event) => select(index, event.detail > 0)}
                       className={cn(
-                        "pointer-events-auto flex min-h-11 w-max max-w-[calc(100cqw-3.25rem)] -translate-y-1/2 items-center gap-2 rounded-full border py-1 pr-2.5 pl-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange sm:min-h-12 sm:max-w-72 sm:gap-2.5 sm:py-1.5 sm:pr-3.5",
+                        "pointer-events-auto flex min-h-11 w-max max-w-[calc(100cqw-3.25rem)] -translate-y-1/2 cursor-pointer items-center gap-2 rounded-full border py-1 pr-2.5 pl-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange sm:min-h-12 sm:max-w-72 sm:gap-2.5 sm:py-1.5 sm:pr-3.5",
                         current ? "border-brand-orange/65 bg-surface-dark shadow-lg" : "border-white/15 bg-surface-dark hover:border-white/55",
                       )}
                     >
@@ -251,10 +255,9 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
             })}
           </div>
           <span
-            ref={marker}
             aria-hidden="true"
-            className={cn("pointer-events-none absolute top-1/2 h-0.5 w-5 rounded-full bg-brand-orange shadow-[0_0_12px_var(--brand-orange)]", MANUAL_TURN)}
-            style={{ left: "calc(var(--dial-focus) - 1.8rem)", transform: "translateY(calc(-1 * var(--dial-shift)))" }}
+            className="pointer-events-none absolute top-1/2 h-0.5 w-5 -translate-y-1/2 rounded-full bg-brand-orange shadow-[0_0_12px_var(--brand-orange)]"
+            style={{ left: "calc(var(--dial-focus) - 1.8rem)" }}
           />
         </div>
 
