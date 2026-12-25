@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import Image from "next/image";
 import {
   SiCloudinary,
   SiDocker,
@@ -69,7 +70,19 @@ export const SKILL_CAPABILITIES: SkillCapabilityCard[] = [
     id: "commerce-auth",
     title: "Payments, Auth & Security",
     skills: [
-      { name: "bKash payment", icon: <FaUserShield color="#E2136E" aria-hidden="true" /> },
+      {
+        name: "bKash payment",
+        icon: (
+          <Image
+            src="/images/bkash-logo.png"
+            alt=""
+            width={36}
+            height={36}
+            aria-hidden="true"
+            className="size-7 object-contain sm:size-9"
+          />
+        ),
+      },
       { name: "JWT & RBAC", icon: <FaUserShield color="#FFFFFF" aria-hidden="true" /> },
       { name: "NextAuth", icon: <FaUserShield color="#8B5CF6" aria-hidden="true" /> },
       { name: "Firebase", icon: <SiFirebase color="#FFCA28" aria-hidden="true" /> },
