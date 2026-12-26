@@ -13,7 +13,7 @@ function SkillIcons({ skills }: { skills: SkillEntry[] }): React.ReactElement {
     <ul className="relative z-10 mt-6 grid list-none grid-cols-4 gap-x-1 gap-y-4 sm:gap-x-2">
       {skills.map((skill) => (
         <li key={skill.name} className="flex min-w-0 flex-col items-center gap-2 text-center">
-          <span className="grid size-12 place-items-center rounded-full bg-[#102b3d] text-2xl text-white shadow-[-3px_-3px_8px_rgba(255,255,255,0.08),4px_4px_12px_rgba(0,0,0,0.45)] sm:size-16 sm:text-3xl">
+          <span className="grid size-12 place-items-center rounded-full bg-[#0A1914] text-2xl text-white shadow-[-3px_-3px_8px_rgba(255,255,255,0.08),4px_4px_12px_rgba(0,0,0,0.45)] sm:size-16 sm:text-3xl">
             <span className="grid size-[84%] place-items-center rounded-full shadow-[inset_-3px_-3px_8px_rgba(255,255,255,0.06),inset_4px_4px_12px_rgba(0,0,0,0.5)]">
               {skill.icon}
             </span>
@@ -104,12 +104,12 @@ export default function SkillsSection(): React.ReactElement {
                 if (event.pointerType === "mouse") setActiveCard(idx);
               }}
               onFocus={() => setActiveCard(idx)}
-              className="relative flex w-[78vw] min-w-[272px] max-w-[340px] shrink-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/20 bg-[#161616] p-4 transition-colors duration-300 focus-visible:-outline-offset-4 motion-reduce:transition-none sm:p-5 md:w-[56vw] md:min-w-[380px] md:max-w-[440px] md:p-7 lg:w-[29vw] lg:min-w-[350px] lg:max-w-[460px] lg:p-8"
+              className="relative flex w-[78vw] min-w-[272px] max-w-[340px] shrink-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#101513] p-4 transition-colors duration-300 focus-visible:-outline-offset-4 motion-reduce:transition-none sm:p-5 md:w-[56vw] md:min-w-[380px] md:max-w-[440px] md:p-7 lg:w-[29vw] lg:min-w-[350px] lg:max-w-[460px] lg:p-8"
             >
               <div
                 data-active={isActive}
                 aria-hidden="true"
-                className="skill-card-radial-mask pointer-events-none absolute inset-0 bg-gradient-to-br from-[#F16B0D] to-[#E61416] brightness-70"
+                className="skill-card-radial-mask pointer-events-none absolute inset-0 bg-gradient-to-br from-[#10B981] via-[#059669] to-[#1B4A49] brightness-75"
               />
 
               <div className="relative z-10 flex flex-1 items-start justify-between gap-3 sm:gap-4">
@@ -121,7 +121,7 @@ export default function SkillsSection(): React.ReactElement {
                   aria-hidden="true"
                   className={`relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border transition-colors duration-300 motion-reduce:transition-none sm:h-11 sm:w-11 ${
                     isActive
-                      ? "border-white bg-white text-[#111111]"
+                      ? "border-[#34D399] bg-[#10B981] text-[#060807]"
                       : "border-white/25 bg-white/5 text-white"
                   }`}
                 >

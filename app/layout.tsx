@@ -100,11 +100,11 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${hostGrotesk.className} antialiased bg-[#070707] text-white`}>
+      <body className={`${hostGrotesk.className} antialiased bg-[#060807] text-white`}>
         <SmoothScrollProvider>
           <ContactModalProvider>
             <Header />
-            <main className="w-full overflow-x-clip bg-[#070707]">{children}</main>
+            <main className="w-full overflow-x-clip bg-[#060807]">{children}</main>
             <Footer />
             <ContactModal />
           </ContactModalProvider>

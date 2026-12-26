@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useContactModal } from "@/components/providers/ContactModalProvider";
 import PillButton from "@/components/ui/PillButton";
 import SocialLinks from "@/components/ui/SocialLinks";
+import { ShaderBackground } from "@/components/ui/waves-shader";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -228,7 +229,7 @@ export default function HeroSection(): React.ReactElement {
     <section
       id="banner"
       ref={sectionRef}
-      className="hero-scroll-track relative w-full bg-[#070707]"
+      className="hero-scroll-track relative w-full bg-[#060807]"
       aria-label="Introduction"
     >
       {/* Behind-hero 2-column vertical marquee (scroll reveal) */}
@@ -247,7 +248,7 @@ export default function HeroSection(): React.ReactElement {
                 {colOneItems.map((item, idx) => (
                   <div
                     key={`col1-${item.src}-${idx}`}
-                    className="relative h-[54vw] w-full overflow-hidden rounded-lg border border-white/10 bg-[#141414] md:h-[42vw] lg:aspect-[16/10] lg:h-auto"
+                    className="relative h-[54vw] w-full overflow-hidden rounded-lg border border-white/10 bg-[#101513] md:h-[42vw] lg:aspect-[16/10] lg:h-auto"
                   >
                     <Image
                       src={item.src}
@@ -266,7 +267,7 @@ export default function HeroSection(): React.ReactElement {
                 {colTwoItems.map((item, idx) => (
                   <div
                     key={`col2-${item.src}-${idx}`}
-                    className="relative h-[54vw] w-full overflow-hidden rounded-lg border border-white/10 bg-[#141414] md:h-[42vw] lg:aspect-[16/10] lg:h-auto"
+                    className="relative h-[54vw] w-full overflow-hidden rounded-lg border border-white/10 bg-[#101513] md:h-[42vw] lg:aspect-[16/10] lg:h-auto"
                   >
                     <Image
                       src={item.src}
@@ -286,7 +287,7 @@ export default function HeroSection(): React.ReactElement {
             type="button"
             onClick={() => setMarqueePaused((prev) => !prev)}
             aria-label={marqueePaused ? "Resume background marquee" : "Pause background marquee"}
-            className="pressable pointer-events-auto absolute right-[5vw] bottom-5 z-30 inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#070707]/85 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition-colors hover:border-white/40 lg:right-[2.5vw] lg:bottom-6"
+            className="pressable pointer-events-auto absolute right-[5vw] bottom-5 z-30 inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[#10B981]/35 bg-[#060807]/85 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition-colors hover:border-[#34D399]/60 lg:right-[2.5vw] lg:bottom-6"
           >
             {marqueePaused ? (
               <>
@@ -303,15 +304,17 @@ export default function HeroSection(): React.ReactElement {
         </div>
       </div>
 
-      {/* Foreground sticky Hero composition matching Elena Voss reference */}
+      {/* Foreground sticky Hero composition with live Waves WebGL shader background */}
       <div
         ref={heroCardRef}
         className="hero-mesh-bg hero-sticky-frame relative z-20 flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden px-[4vw] pt-[max(5rem,12svh)] pb-0 shadow-[0_30px_90px_rgba(0,0,0,0.65)] md:pt-[max(6.5rem,12svh)] [@media(max-height:32rem)_and_(orientation:landscape)]:pt-20 xl:pt-28 max-xl:px-[5vw]"
       >
+        <ShaderBackground className="pointer-events-none absolute inset-0 h-full w-full" />
+
         {/* Subtle bottom atmospheric vignette + mobile left-edge text legibility wash */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_78%_96%,rgba(12,5,4,0.82)_0%,transparent_70%)] max-xl:bg-[linear-gradient(125deg,rgba(12,5,4,0.28)_0%,transparent_52%,rgba(12,5,4,0.78)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_78%_96%,rgba(4,9,7,0.8)_0%,transparent_70%)] max-xl:bg-[linear-gradient(125deg,rgba(4,9,7,0.34)_0%,transparent_52%,rgba(4,9,7,0.8)_100%)]"
         />
 
         {/* Editorial text layer (z-20 on mobile/tablet over bottom-right portrait, z-10 behind center portrait on desktop) */}
@@ -333,7 +336,7 @@ export default function HeroSection(): React.ReactElement {
             <SocialLinks hero />
             <PillButton
               label="Get in Touch"
-              variant="light"
+              variant="gradient"
               onClick={openModal}
               className="max-lg:min-h-11! max-lg:gap-2! max-lg:px-3! max-lg:py-2! max-lg:text-xs! max-md:portrait:min-h-[clamp(2.75rem,6svh,3.25rem)]! max-md:portrait:px-4! max-md:portrait:text-[clamp(0.875rem,4vw,1rem)]!"
             />
@@ -363,7 +366,7 @@ export default function HeroSection(): React.ReactElement {
               quality={90}
               priority
               sizes="(min-width: 1280px) min(56vw, 86dvh), (min-width: 1024px) and (orientation: landscape) 82dvh, (min-width: 1024px) min(107vw, 60dvh), (orientation: landscape) 64dvh, (max-width: 47.99rem) min(105vw, 52dvh), min(84vw, 48dvh)"
-              className="h-auto w-full"
+              className="h-auto w-full grayscale contrast-[1.06]"
             />
           </div>
         </div>

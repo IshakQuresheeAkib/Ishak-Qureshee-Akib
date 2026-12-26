@@ -143,7 +143,7 @@ export default function HighlightsSection(): React.ReactElement {
     <section
       id="highlights"
       ref={sectionRef}
-      className="relative w-full bg-[#070707] px-[4vw] py-20 sm:py-24 lg:py-[7vw] max-lg:px-[5vw]"
+      className="relative w-full bg-[#060807] px-[4vw] py-20 sm:py-24 lg:py-[7vw] max-lg:px-[5vw]"
       aria-labelledby="highlights-heading"
     >
       <div className="mx-auto max-w-[1440px]">
@@ -185,8 +185,8 @@ export default function HighlightsSection(): React.ReactElement {
                   style={{ order, zIndex: isActive ? 10 : 5 - Math.abs(order) }}
                   className={`flip-badge pressable flex h-[11vw] w-[11vw] min-h-[42px] min-w-[42px] max-h-[56px] max-w-[56px] cursor-pointer items-center justify-center rounded-full border transition-colors duration-300 ${
                     isActive
-                      ? "scale-[1.24] border-white/50 bg-gradient-to-br from-[#F16B0D] to-[#E61416] text-white shadow-[0_8px_28px_rgba(241,107,13,0.45)] sm:scale-[1.32]"
-                      : "scale-100 border-white/20 bg-[#161616] text-white/70 hover:border-white/40 hover:text-white"
+                      ? "scale-[1.24] border-[#34D399]/60 bg-gradient-to-br from-[#10B981] to-[#059669] text-[#060807] shadow-[0_8px_28px_rgba(16,185,129,0.45)] sm:scale-[1.32]"
+                      : "scale-100 border-white/20 bg-[#101513] text-white/70 hover:border-[#10B981]/50 hover:text-white"
                   }`}
                 >
                   <Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.6} aria-hidden="true" />
@@ -208,7 +208,7 @@ export default function HighlightsSection(): React.ReactElement {
             className="relative flex min-h-[340px] cursor-grab touch-pan-y flex-col justify-center rounded-[1.75rem] border border-white/10 bg-white/[0.04] px-5 pt-14 pb-8 text-center backdrop-blur-md active:cursor-grabbing sm:min-h-[360px] sm:rounded-[2.25rem] sm:px-10 sm:pt-20 sm:pb-12 lg:rounded-[2rem] lg:px-14"
           >
             <div ref={quoteCardRef} className="mx-auto w-full lg:w-[86%]">
-              <span className="inline-block rounded-full border border-[#F16B0D]/35 bg-[#F16B0D]/15 px-3.5 py-1 text-[11px] font-medium tracking-[0.1em] text-[#FF8C42] uppercase sm:text-xs">
+              <span className="inline-block rounded-full border border-[#10B981]/35 bg-[#10B981]/15 px-3.5 py-1 text-[11px] font-medium tracking-[0.1em] text-[#34D399] uppercase sm:text-xs">
                 {activeItem.metricBadge}
               </span>
 
@@ -221,7 +221,7 @@ export default function HighlightsSection(): React.ReactElement {
               </p>
 
               <div className="mt-6 space-y-1 sm:mt-7">
-                <p className="text-sm font-medium text-[#FF6B00] sm:text-base">
+                <p className="text-sm font-medium text-[#34D399] sm:text-base">
                   {activeItem.projectAttribution}
                 </p>
                 <p className="text-xs text-white/60 sm:text-sm">{activeItem.roleContext}</p>
@@ -239,7 +239,7 @@ export default function HighlightsSection(): React.ReactElement {
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 scale-0 rounded-full bg-gradient-to-r from-[#F16B0D] to-[#E61416] transition-transform duration-300 ease-in-out group-hover:scale-100"
+                className="pointer-events-none absolute inset-0 scale-0 rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] transition-transform duration-300 ease-in-out group-hover:scale-100"
               />
               <ChevronLeft className="relative z-10 h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -256,7 +256,7 @@ export default function HighlightsSection(): React.ReactElement {
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 scale-0 rounded-full bg-gradient-to-r from-[#F16B0D] to-[#E61416] transition-transform duration-300 ease-in-out group-hover:scale-100"
+                className="pointer-events-none absolute inset-0 scale-0 rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] transition-transform duration-300 ease-in-out group-hover:scale-100"
               />
               <ChevronRight className="relative z-10 h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>

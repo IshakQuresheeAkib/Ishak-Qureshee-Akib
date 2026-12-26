@@ -48,7 +48,7 @@ export default function AboutSection(): React.ReactElement {
     <section
       id="about"
       ref={sectionRef}
-      className="relative w-full bg-[#070707] pt-24 sm:pt-32 lg:pt-36"
+      className="relative w-full bg-[#060807] pt-24 sm:pt-32 lg:pt-36"
       aria-labelledby="about-heading"
     >
       <div className="mx-auto max-w-[1440px] px-[5vw] lg:px-[4vw]">
@@ -59,7 +59,7 @@ export default function AboutSection(): React.ReactElement {
           >
             About Me
           </h2>
-          <p className="mt-3 text-[clamp(1rem,4.2vw,1.2rem)] text-[#F16B0D] md:mt-4 md:text-[clamp(1.15rem,2.4vw,1.35rem)]">
+          <p className="mt-3 text-[clamp(1rem,4.2vw,1.2rem)] text-[#34D399] md:mt-4 md:text-[clamp(1.15rem,2.4vw,1.35rem)]">
             {PERSONAL_INFO.aboutHeadline}
           </p>
         </div>

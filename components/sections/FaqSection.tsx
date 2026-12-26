@@ -39,7 +39,7 @@ export default function FaqSection(): React.ReactElement {
     <section
       id="faq"
       ref={sectionRef}
-      className="relative w-full bg-[#070707] px-[10vw] py-16 sm:py-20 lg:py-[6vw] max-lg:px-[5vw]"
+      className="relative w-full bg-[#060807] px-[10vw] py-16 sm:py-20 lg:py-[6vw] max-lg:px-[5vw]"
       aria-labelledby="faq-heading"
     >
       <div className="mx-auto max-w-5xl">
@@ -71,7 +71,7 @@ export default function FaqSection(): React.ReactElement {
                     className="pressable relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 text-white sm:h-11 sm:w-11 lg:h-13 lg:w-13"
                   >
                     <span
-                      className={`pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-[#F16B0D] to-[#E61416] transition-transform duration-300 ease-in-out ${
+                      className={`pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] transition-transform duration-300 ease-in-out ${
                         isOpen ? "scale-100" : "scale-0 group-hover:scale-100"
                       }`}
                     />

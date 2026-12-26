@@ -3,11 +3,12 @@
 @theme {
   --font-sans: var(--font-host-grotesk), "Host Grotesk", system-ui, -apple-system, sans-serif;
   --font-host-grotesk: var(--font-host-grotesk), "Host Grotesk", system-ui, sans-serif;
-  --color-brand-orange: #f16b0d;
-  --color-brand-red: #e61416;
-  --color-surface-dark: #070707;
-  --color-surface-card: #161616;
-  --color-surface-cream: #f4efe9;
+  --color-brand-primary: #10b981;
+  --color-brand-accent: #34d399;
+  --color-brand-deep: #1b4a49;
+  --color-surface-dark: #060807;
+  --color-surface-card: #101513;
+  --color-surface-elevated: #0c100e;
   --breakpoint-3xl: 121rem;
 }
 
@@ -16,14 +17,15 @@
   --ease-out-snappy: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-pill-fill: cubic-bezier(0.785, 0.135, 0.15, 0.86);
   --ease-pill-text: cubic-bezier(0.625, 0.05, 0, 1);
-  --brand-orange: #f16b0d;
-  --brand-red: #e61416;
-  --brand-gradient: linear-gradient(90deg, #f16b0d 0%, #e61416 100%);
+  --brand-primary: #10b981;
+  --brand-accent: #34d399;
+  --brand-deep: #1b4a49;
+  --brand-gradient: linear-gradient(90deg, #10b981 0%, #059669 100%);
 }
 
 html {
   width: 100%;
-  background-color: #070707;
+  background-color: #060807;
   color: #ffffff;
   scroll-behavior: auto;
 }
@@ -31,7 +33,7 @@ html {
 body {
   width: 100%;
   overflow-x: clip;
-  background-color: #070707;
+  background-color: #060807;
   color: #ffffff;
   font-family: var(--font-host-grotesk), "Host Grotesk", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -39,21 +41,21 @@ body {
 }
 
 ::selection {
-  background-color: #f16b0d;
-  color: #070707;
+  background-color: #10b981;
+  color: #060807;
 }
 
-/* Custom Elena Voss gradient scrollbar */
+/* Custom Emerald gradient scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #070707;
+  background: #060807;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #f16b0d 0%, #e61416 100%);
+  background: linear-gradient(180deg, #34d399 0%, #1b4a49 100%);
   border-radius: 9999px;
 }
 
@@ -75,21 +77,18 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
-/* Signature warm orange-crimson mesh gradient */
+/* Deep emerald-teal fallback behind live Waves WebGL shader */
 .hero-mesh-bg {
-  background-color: #180d08;
+  background-color: #000403;
   background-image:
-    radial-gradient(65% 55% at 92% 6%, #f0640d 0%, transparent 65%),
-    radial-gradient(60% 55% at 4% 82%, #ec690f 0%, transparent 65%),
-    radial-gradient(75% 80% at 48% 42%, #b01205 0%, transparent 70%),
+    radial-gradient(65% 55% at 78% 28%, rgba(27, 74, 73, 0.72) 0%, transparent 65%),
+    radial-gradient(60% 55% at 10% 84%, rgba(0, 18, 8, 0.92) 0%, transparent 65%),
     linear-gradient(
-      180deg,
-      #d8470a 0%,
-      #c0300a 28%,
-      #b01205 46%,
-      #7a1c08 68%,
-      #2a1108 88%,
-      #180d08 100%
+      145deg,
+      #000403 0%,
+      #001208 40%,
+      #1b4a49 78%,
+      #060807 100%
     );
 }
 
@@ -305,7 +304,7 @@ html.lenis body {
 
 /* Accessible focus outlines */
 :focus-visible {
-  outline: 2px solid #f16b0d;
+  outline: 2px solid #10b981;
   outline-offset: 3px;
 }
 

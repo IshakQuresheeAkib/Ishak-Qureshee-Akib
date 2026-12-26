@@ -129,7 +129,7 @@ export default function ContactModal(): React.ReactElement | null {
       <div
         aria-hidden="true"
         onClick={closeModal}
-        className="absolute inset-0 bg-[#070707]/75 backdrop-blur-xl"
+        className="absolute inset-0 bg-[#060807]/75 backdrop-blur-xl"
       />
 
       {/* Dialog surface matching Elena Voss responsive modal */}
@@ -138,7 +138,7 @@ export default function ContactModal(): React.ReactElement | null {
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
-        className={`relative z-10 max-h-[92dvh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-white/15 bg-[#121212]/90 p-5 backdrop-blur-xl sm:rounded-[2rem] sm:p-8 lg:p-12 transition-[transform,opacity] ${
+        className={`relative z-10 max-h-[92dvh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0F1412]/92 p-5 backdrop-blur-xl sm:rounded-[2rem] sm:p-8 lg:p-12 transition-[transform,opacity] ${
           isVisible
             ? "scale-100 opacity-100 duration-[360ms]"
             : "scale-[0.95] opacity-0 duration-[190ms]"
@@ -150,15 +150,15 @@ export default function ContactModal(): React.ReactElement | null {
           type="button"
           onClick={closeModal}
           aria-label="Close contact dialog"
-          className="pressable group absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#F16B0D] to-[#E61416] text-white sm:top-6 sm:right-6 sm:h-11 sm:w-11 lg:h-12 lg:w-12"
+          className="pressable group absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] text-[#060807] sm:top-6 sm:right-6 sm:h-11 sm:w-11 lg:h-12 lg:w-12"
         >
           <span
             aria-hidden="true"
-            className="absolute h-[1.5px] w-4 rotate-45 bg-white transition-transform duration-500 ease-in-out group-hover:rotate-[225deg] sm:w-5"
+            className="absolute h-[1.5px] w-4 rotate-45 bg-[#060807] transition-transform duration-500 ease-in-out group-hover:rotate-[225deg] sm:w-5"
           />
           <span
             aria-hidden="true"
-            className="absolute h-[1.5px] w-4 -rotate-45 bg-white transition-transform duration-500 ease-in-out group-hover:rotate-[135deg] sm:w-5"
+            className="absolute h-[1.5px] w-4 -rotate-45 bg-[#060807] transition-transform duration-500 ease-in-out group-hover:rotate-[135deg] sm:w-5"
           />
         </button>
 
@@ -186,7 +186,7 @@ export default function ContactModal(): React.ReactElement | null {
                 href={`mailto:${PERSONAL_INFO.email}`}
                 className="under-multi mt-2 inline-flex items-center gap-2 break-all text-sm font-medium text-white sm:break-normal sm:text-base"
               >
-                <Mail className="h-4 w-4 shrink-0 text-[#F16B0D]" strokeWidth={1.5} aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-[#34D399]" strokeWidth={1.5} aria-hidden="true" />
                 <span>{PERSONAL_INFO.email}</span>
               </a>
               <p className="mt-2 text-xs text-white/55">
@@ -218,7 +218,7 @@ export default function ContactModal(): React.ReactElement | null {
                   autoComplete="name"
                   required
                   placeholder="Jane Doe"
-                  className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#FF5F00] focus:outline-none sm:text-sm"
+                  className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#10B981] focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -236,7 +236,7 @@ export default function ContactModal(): React.ReactElement | null {
                   autoComplete="email"
                   required
                   placeholder="jane@company.com"
-                  className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#FF5F00] focus:outline-none sm:text-sm"
+                  className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#10B981] focus:outline-none sm:text-sm"
                 />
               </div>
             </div>
@@ -253,7 +253,7 @@ export default function ContactModal(): React.ReactElement | null {
                 name="subject"
                 type="text"
                 placeholder=""
-                className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#FF5F00] focus:outline-none sm:text-sm"
+                className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#10B981] focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -270,7 +270,7 @@ export default function ContactModal(): React.ReactElement | null {
                 rows={4}
                 required
                 placeholder="Tell me about the project, timeline, or role..."
-                className="w-full resize-y rounded-3xl border border-white/15 bg-white/10 px-5 py-3.5 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#FF5F00] focus:outline-none sm:text-sm"
+                className="w-full resize-y rounded-3xl border border-white/15 bg-white/10 px-5 py-3.5 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#10B981] focus:outline-none sm:text-sm"
               />
             </div>
 

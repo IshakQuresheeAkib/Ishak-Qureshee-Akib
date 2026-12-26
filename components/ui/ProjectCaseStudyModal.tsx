@@ -94,7 +94,7 @@ export default function ProjectCaseStudyModal({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="absolute inset-0 bg-[#070707]/80 backdrop-blur-xl"
+        className="absolute inset-0 bg-[#060807]/80 backdrop-blur-xl"
       />
 
       <div
@@ -102,7 +102,7 @@ export default function ProjectCaseStudyModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="case-study-title"
-        className="relative z-10 max-h-[92dvh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-white/15 bg-[#111111]/95 p-5 sm:rounded-[2rem] sm:p-8 lg:p-10"
+        className="relative z-10 max-h-[92dvh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0F1412]/95 p-5 sm:rounded-[2rem] sm:p-8 lg:p-10"
       >
         {/* Close button */}
         <button
@@ -110,21 +110,21 @@ export default function ProjectCaseStudyModal({
           type="button"
           onClick={onClose}
           aria-label={`Close ${project.title} case study`}
-          className="pressable group absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#F16B0D] to-[#E61416] text-white sm:top-6 sm:right-6 sm:h-11 sm:w-11"
+          className="pressable group absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] text-[#060807] sm:top-6 sm:right-6 sm:h-11 sm:w-11"
         >
           <span
             aria-hidden="true"
-            className="absolute h-[1.5px] w-4 rotate-45 bg-white transition-transform duration-500 ease-in-out group-hover:rotate-[225deg] sm:w-5"
+            className="absolute h-[1.5px] w-4 rotate-45 bg-[#060807] transition-transform duration-500 ease-in-out group-hover:rotate-[225deg] sm:w-5"
           />
           <span
             aria-hidden="true"
-            className="absolute h-[1.5px] w-4 -rotate-45 bg-white transition-transform duration-500 ease-in-out group-hover:rotate-[135deg] sm:w-5"
+            className="absolute h-[1.5px] w-4 -rotate-45 bg-[#060807] transition-transform duration-500 ease-in-out group-hover:rotate-[135deg] sm:w-5"
           />
         </button>
 
         {/* Header */}
         <div className="pr-12 sm:pr-14">
-          <p className="text-[11px] font-medium tracking-[0.14em] text-[#F16B0D] uppercase sm:text-xs">
+          <p className="text-[11px] font-medium tracking-[0.14em] text-[#34D399] uppercase sm:text-xs">
             {project.category}
           </p>
           <h3
@@ -168,7 +168,7 @@ export default function ProjectCaseStudyModal({
                     onClick={() => setActiveSlide(idx)}
                     className={`pressable min-h-[38px] cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 sm:px-4 sm:py-2 ${
                       isSelected
-                        ? "border-[#F16B0D] bg-[#F16B0D]/20 text-white"
+                        ? "border-[#10B981] bg-[#10B981]/20 text-white"
                         : "border-white/15 bg-white/5 text-white/70 hover:border-white/30 hover:text-white"
                     }`}
                   >
@@ -188,7 +188,7 @@ export default function ProjectCaseStudyModal({
               {project.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-2.5 text-sm text-white/75">
                   <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#F16B0D]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
@@ -222,7 +222,7 @@ export default function ProjectCaseStudyModal({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pressable inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F16B0D] to-[#E61416] px-5 py-2.5 text-sm font-medium text-white"
+                    className="pressable inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] px-5 py-2.5 text-sm font-semibold text-[#060807]"
                   >
                     <span>{project.liveLabel ?? "Live Demo"}</span>
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />

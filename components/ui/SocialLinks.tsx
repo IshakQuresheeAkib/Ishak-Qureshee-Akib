@@ -28,10 +28,10 @@ export default function SocialLinks({ hero = false }: { hero?: boolean }) {
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 scale-0 rounded-full bg-white transition-transform duration-300 ease-in-out group-hover:scale-100"
+            className="pointer-events-none absolute inset-0 scale-0 rounded-full bg-[#10B981] transition-transform duration-300 ease-in-out group-hover:scale-100"
           />
           <Icon
-            className={`relative z-10 transition-colors duration-300 group-hover:text-[#070707] ${hero ? "size-3.5 lg:size-4" : "size-4"}`}
+            className={`relative z-10 transition-colors duration-300 group-hover:text-[#060807] ${hero ? "size-3.5 lg:size-4" : "size-4"}`}
             aria-hidden="true"
           />
         </a>
