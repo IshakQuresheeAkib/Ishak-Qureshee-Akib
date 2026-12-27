@@ -52,14 +52,14 @@ export default function Footer(): React.ReactElement {
       ref={footerRef}
       className="relative overflow-hidden bg-[#060807] px-[4vw] pt-20 pb-8 sm:pt-24 lg:pt-[8vw] lg:pb-10 max-lg:px-[5vw]"
     >
-      {/* Glowing emerald-teal wave backdrop */}
+      {/* Glowing teal-cyan wave backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] w-full bg-[url('/images/footer-wave.svg')] bg-cover bg-bottom bg-no-repeat opacity-95 sm:h-[70%] lg:h-[75%]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] w-full bg-[radial-gradient(95%_58%_at_50%_100%,rgba(16,185,129,0.42)_0%,rgba(27,74,73,0.24)_42%,transparent_76%)] lg:hidden"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] w-full bg-[radial-gradient(95%_58%_at_50%_100%,rgba(13,198,197,0.34)_0%,rgba(13,135,134,0.28)_42%,transparent_76%)] lg:hidden"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px]">

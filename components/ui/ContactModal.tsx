@@ -150,7 +150,7 @@ export default function ContactModal(): React.ReactElement | null {
           type="button"
           onClick={closeModal}
           aria-label="Close contact dialog"
-          className="pressable group absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] text-[#060807] sm:top-6 sm:right-6 sm:h-11 sm:w-11 lg:h-12 lg:w-12"
+          className="pressable group absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-brand-gradient text-[#060807] sm:top-6 sm:right-6 sm:h-11 sm:w-11 lg:h-12 lg:w-12"
         >
           <span
             aria-hidden="true"
@@ -186,7 +186,7 @@ export default function ContactModal(): React.ReactElement | null {
                 href={`mailto:${PERSONAL_INFO.email}`}
                 className="under-multi mt-2 inline-flex items-center gap-2 break-all text-sm font-medium text-white sm:break-normal sm:text-base"
               >
-                <Mail className="h-4 w-4 shrink-0 text-[#34D399]" strokeWidth={1.5} aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-brand-accent" strokeWidth={1.5} aria-hidden="true" />
                 <span>{PERSONAL_INFO.email}</span>
               </a>
               <p className="mt-2 text-xs text-white/55">
@@ -218,7 +218,7 @@ export default function ContactModal(): React.ReactElement | null {
                   autoComplete="name"
                   required
                   placeholder="Jane Doe"
-                  className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#10B981] focus:outline-none sm:text-sm"
+                  className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-brand-accent focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -236,7 +236,7 @@ export default function ContactModal(): React.ReactElement | null {
                   autoComplete="email"
                   required
                   placeholder="jane@company.com"
-                  className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#10B981] focus:outline-none sm:text-sm"
+                  className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-brand-accent focus:outline-none sm:text-sm"
                 />
               </div>
             </div>
@@ -253,7 +253,7 @@ export default function ContactModal(): React.ReactElement | null {
                 name="subject"
                 type="text"
                 placeholder=""
-                className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#10B981] focus:outline-none sm:text-sm"
+                className="min-h-[48px] w-full rounded-full border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-brand-accent focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -270,7 +270,7 @@ export default function ContactModal(): React.ReactElement | null {
                 rows={4}
                 required
                 placeholder="Tell me about the project, timeline, or role..."
-                className="w-full resize-y rounded-3xl border border-white/15 bg-white/10 px-5 py-3.5 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-[#10B981] focus:outline-none sm:text-sm"
+                className="w-full resize-y rounded-3xl border border-white/15 bg-white/10 px-5 py-3.5 text-base text-white placeholder:text-white/45 transition-colors duration-200 focus:border-brand-accent focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -281,7 +281,7 @@ export default function ContactModal(): React.ReactElement | null {
                 aria-live="polite"
                 className={`status-banner rounded-2xl border px-4 py-3 text-sm ${
                   status.tone === "success"
-                    ? "border-emerald-400/30 bg-emerald-500/15 text-emerald-200"
+                    ? "border-brand-accent/35 bg-brand-primary/20 text-[#A8F5F4]"
                     : "border-amber-400/30 bg-amber-500/15 text-amber-200"
                 }`}
               >

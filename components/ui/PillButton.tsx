@@ -28,8 +28,8 @@ export default function PillButton(props: PillButtonProps): React.ReactElement {
   const baseStyles = [
     "pill-btn pressable group relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full min-h-[44px] px-4 py-2.5 text-[clamp(0.84rem,3.6vw,0.95rem)] font-medium tracking-tight transition-colors duration-300 select-none disabled:cursor-not-allowed disabled:opacity-60 md:min-h-[48px] md:gap-3 md:px-6 md:py-3 md:text-[clamp(0.95rem,2.2vw,1.1rem)] lg:min-h-[46px] lg:px-[1.85vw] lg:py-[0.78vw] lg:text-[clamp(0.875rem,1.08vw,1.02rem)]",
     isGradient
-      ? "bg-gradient-to-r from-[#10B981] to-[#059669] text-[#04140D] font-semibold border border-[#34D399]/35 hover:text-white"
-      : "bg-white text-[#060807] border border-white/25 hover:text-white",
+      ? "bg-brand-gradient text-[#041414] font-semibold border border-brand-accent/40 hover:text-white"
+      : "bg-white text-[#060807] border border-white/25 hover:text-[#060807]",
     className,
   ].join(" ");
 
@@ -38,7 +38,7 @@ export default function PillButton(props: PillButtonProps): React.ReactElement {
       <span
         aria-hidden="true"
         className={`pill-btn-dot pointer-events-none h-2 w-2 shrink-0 rounded-full ${
-          isGradient ? "bg-[#060807]" : "bg-[#10B981]"
+          isGradient ? "bg-[#060807]" : "bg-brand-gradient"
         }`}
       />
       <span aria-hidden="true" className="relative z-10 inline-flex overflow-hidden leading-[1.3em]">

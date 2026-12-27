@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
-import { Host_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Mono, Host_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { IntroPreloaderProvider } from "@/components/providers/IntroPreloaderProvider";
 import { ContactModalProvider } from "@/components/providers/ContactModalProvider";
+import PreloaderCurtain from "@/components/ui/PreloaderCurtain";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
 import ContactModal from "@/components/ui/ContactModal";
@@ -14,8 +16,23 @@ const hostGrotesk = Host_Grotesk({
   variable: "--font-host-grotesk",
 });
 
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["300", "400"],
+  variable: "--font-dm-mono",
+});
+
+const POSTER_READY_BOOTSTRAP = `(function(){var r;window.posterReady=new Promise(function(resolve){r=resolve;});window.__resolvePosterReady=function(){if(r){r();r=null;}};var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;var hasHash=Boolean(window.location.hash&&window.location.hash.length>1);if(reduce||hasHash){document.documentElement.dataset.skipIntro="true";}})();`;
+
+const SITE_URL = "https://ishak-qureshee-akib.netlify.app";
+
+export const viewport: Viewport = {
+  themeColor: "#060807",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ishak-qureshee-akib.netlify.app"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
   },
@@ -45,12 +62,18 @@ export const metadata: Metadata = {
     title: "Ishak Qureshee Akib — Software Developer",
     description:
       "Personal portfolio showcasing production commerce platforms, web applications, and front-end engineering.",
-    url: "https://ishak-qureshee-akib.netlify.app",
+    url: SITE_URL,
     images: [
       {
-        url: "https://ishak-qureshee-akib.netlify.app/profile_small.png",
-        width: 600,
-        height: 600,
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Ishak Qureshee Akib — Full-Stack Software Developer",
+      },
+      {
+        url: `${SITE_URL}/images/ishak-profile.png`,
+        width: 1024,
+        height: 1024,
         alt: "Ishak Qureshee Akib portrait",
       },
     ],
@@ -59,11 +82,18 @@ export const metadata: Metadata = {
     siteName: "Ishak Qureshee Akib Portfolio",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Ishak Qureshee Akib — Software Developer",
     description:
       "Portfolio of Ishak Qureshee Akib showcasing Next.js, React, TypeScript, Express, and PostgreSQL projects.",
-    images: ["https://ishak-qureshee-akib.netlify.app/profile_small.png"],
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Ishak Qureshee Akib — Full-Stack Software Developer",
+      },
+    ],
   },
   verification: {
     google: "snP4pG79eonl3CdiMVHwQnz0XJTlnruJIghnbHAgkno",
@@ -76,8 +106,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>): React.ReactElement {
   return (
-    <html lang="en" className={hostGrotesk.variable}>
+    <html
+      lang="en"
+      className={`${hostGrotesk.variable} ${dmMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: POSTER_READY_BOOTSTRAP,
+          }}
+        />
+        <link rel="preload" href="/images/akib-logo.svg" as="image" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -87,13 +127,20 @@ export default function RootLayout({
                 {
                   "@type": "Organization",
                   name: "Ishak Qureshee Akib",
-                  url: "https://ishak-qureshee-akib.netlify.app",
-                  logo: "https://ishak-qureshee-akib.netlify.app/profile_small.png",
+                  url: SITE_URL,
+                  logo: {
+                    "@type": "ImageObject",
+                    url: `${SITE_URL}/images/ishak-profile.png`,
+                    width: 1024,
+                    height: 1024,
+                  },
+                  image: `${SITE_URL}/images/ishak-profile.png`,
                 },
                 {
                   "@type": "WebSite",
                   name: "Ishak Qureshee Akib Portfolio",
-                  url: "https://ishak-qureshee-akib.netlify.app",
+                  url: SITE_URL,
+                  image: `${SITE_URL}/og-image.png`,
                 },
               ],
             }),
@@ -102,12 +149,15 @@ export default function RootLayout({
       </head>
       <body className={`${hostGrotesk.className} antialiased bg-[#060807] text-white`}>
         <SmoothScrollProvider>
-          <ContactModalProvider>
-            <Header />
-            <main className="w-full overflow-x-clip bg-[#060807]">{children}</main>
-            <Footer />
-            <ContactModal />
-          </ContactModalProvider>
+          <IntroPreloaderProvider>
+            <ContactModalProvider>
+              <PreloaderCurtain />
+              <Header />
+              <main className="w-full overflow-x-clip bg-[#060807]">{children}</main>
+              <Footer />
+              <ContactModal />
+            </ContactModalProvider>
+          </IntroPreloaderProvider>
         </SmoothScrollProvider>
       </body>
     </html>

@@ -34,7 +34,7 @@ export const PROJECTS_DATA: Project[] = [
     title: "MINAN",
     category: "Nationwide Apparel Commerce · Next.js 16 & PostgreSQL",
     shortDescription:
-      "MINAN is a clothing retail brand with a physical store in Sylhet and ships orders to all 64 districts nationwide.",
+      "Built directly with the brand owner in Sylhet to convert a physical clothing retail store into a live nationwide platform shipping to all 64 districts. Covering requirement analysis, user journey design, full-stack engineering, technical SEO, web performance, and Linux VPS deployment.",
     overview:
       "Built directly with the brand owner in Sylhet to convert a physical clothing retail concept into a live nationwide commerce platform—covering requirement analysis, user journey design, full-stack engineering, technical SEO, web performance, and Linux VPS deployment.",
     features: [

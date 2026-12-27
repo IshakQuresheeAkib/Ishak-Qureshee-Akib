@@ -241,7 +241,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
                         current ? "border-brand-primary/65 bg-surface-dark shadow-lg" : "border-white/15 bg-surface-dark hover:border-white/55",
                       )}
                     >
-                      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full sm:size-8", current ? "bg-brand-primary text-surface-dark" : "bg-white/10 text-white/70")}>
+                      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full sm:size-8", current ? "bg-brand-gradient text-surface-dark" : "bg-white/10 text-white/70")}>
                         <BriefcaseBusiness aria-hidden="true" size={14} />
                       </span>
                       <span className="flex min-w-0 flex-col gap-0.5">
@@ -256,7 +256,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
           </div>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 h-0.5 w-5 -translate-y-1/2 rounded-full bg-brand-primary shadow-[0_0_12px_var(--brand-primary)]"
+            className="pointer-events-none absolute top-1/2 h-0.5 w-5 -translate-y-1/2 rounded-full bg-brand-gradient shadow-[0_0_12px_var(--brand-accent)]"
             style={{ left: "calc(var(--dial-focus) - 1.8rem)" }}
           />
         </div>

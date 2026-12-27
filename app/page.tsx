@@ -15,6 +15,12 @@ export default function HomePage(): React.ReactElement {
     jobTitle: "Full stack Developer",
     email: `mailto:${PERSONAL_INFO.email}`,
     url: "https://ishak-qureshee-akib.netlify.app",
+    image: {
+      "@type": "ImageObject",
+      url: "https://ishak-qureshee-akib.netlify.app/images/ishak-profile.png",
+      width: 1024,
+      height: 1024,
+    },
     sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.facebook],
     knowsAbout: [
       "Next.js",

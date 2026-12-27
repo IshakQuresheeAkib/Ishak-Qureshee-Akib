@@ -110,7 +110,7 @@ export default function ProjectCaseStudyModal({
           type="button"
           onClick={onClose}
           aria-label={`Close ${project.title} case study`}
-          className="pressable group absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] text-[#060807] sm:top-6 sm:right-6 sm:h-11 sm:w-11"
+          className="pressable group absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-brand-gradient text-[#060807] sm:top-6 sm:right-6 sm:h-11 sm:w-11"
         >
           <span
             aria-hidden="true"
@@ -124,7 +124,7 @@ export default function ProjectCaseStudyModal({
 
         {/* Header */}
         <div className="pr-12 sm:pr-14">
-          <p className="text-[11px] font-medium tracking-[0.14em] text-[#34D399] uppercase sm:text-xs">
+          <p className="text-[11px] font-medium tracking-[0.14em] text-brand-accent uppercase sm:text-xs">
             {project.category}
           </p>
           <h3
@@ -168,7 +168,7 @@ export default function ProjectCaseStudyModal({
                     onClick={() => setActiveSlide(idx)}
                     className={`pressable min-h-[38px] cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 sm:px-4 sm:py-2 ${
                       isSelected
-                        ? "border-[#10B981] bg-[#10B981]/20 text-white"
+                        ? "border-brand-accent/55 bg-brand-gradient font-semibold text-[#060807]"
                         : "border-white/15 bg-white/5 text-white/70 hover:border-white/30 hover:text-white"
                     }`}
                   >
@@ -188,7 +188,7 @@ export default function ProjectCaseStudyModal({
               {project.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-2.5 text-sm text-white/75">
                   <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#34D399]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
@@ -222,7 +222,7 @@ export default function ProjectCaseStudyModal({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pressable inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] px-5 py-2.5 text-sm font-semibold text-[#060807]"
+                    className="pressable inline-flex items-center gap-2 rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-[#060807]"
                   >
                     <span>{project.liveLabel ?? "Live Demo"}</span>
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />

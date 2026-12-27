@@ -109,7 +109,7 @@ export default function SkillsSection(): React.ReactElement {
               <div
                 data-active={isActive}
                 aria-hidden="true"
-                className="skill-card-radial-mask pointer-events-none absolute inset-0 bg-gradient-to-br from-[#10B981] via-[#059669] to-[#1B4A49] brightness-75"
+                className="skill-card-radial-mask pointer-events-none absolute inset-0 bg-brand-gradient-br brightness-[0.55]"
               />
 
               <div className="relative z-10 flex flex-1 items-start justify-between gap-3 sm:gap-4">
@@ -121,7 +121,7 @@ export default function SkillsSection(): React.ReactElement {
                   aria-hidden="true"
                   className={`relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border transition-colors duration-300 motion-reduce:transition-none sm:h-11 sm:w-11 ${
                     isActive
-                      ? "border-[#34D399] bg-[#10B981] text-[#060807]"
+                      ? "border-brand-accent bg-brand-gradient text-[#060807]"
                       : "border-white/25 bg-white/5 text-white"
                   }`}
                 >

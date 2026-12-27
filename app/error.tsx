@@ -16,7 +16,7 @@ export default function Error({ error, reset }: ErrorProps): React.ReactElement 
   return (
     <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#060807] px-6 text-center text-white">
       <div className="max-w-md space-y-5">
-        <p className="text-xs font-medium tracking-[0.18em] text-[#34D399] uppercase">Error</p>
+        <p className="text-xs font-medium tracking-[0.18em] text-brand-accent uppercase">Error</p>
         <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">Something went wrong</h1>
         <p className="text-base text-white/70">
           An unexpected error occurred while rendering this view.

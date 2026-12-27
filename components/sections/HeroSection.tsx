@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useContactModal } from "@/components/providers/ContactModalProvider";
+import { useIntroPreloader } from "@/components/providers/IntroPreloaderProvider";
 import PillButton from "@/components/ui/PillButton";
 import SocialLinks from "@/components/ui/SocialLinks";
 import { ShaderBackground } from "@/components/ui/waves-shader";
@@ -32,48 +33,56 @@ export default function HeroSection(): React.ReactElement {
 
   const [marqueePaused, setMarqueePaused] = useState(false);
   const { openModal } = useContactModal();
+  const { isIntroRevealing, skipIntro } = useIntroPreloader();
 
-  // Entrance + scroll-scrubbed scale choreography
+  // Entrance choreography synchronized with the preloader logo Flip reveal
   useGSAP(
     () => {
-      const section = sectionRef.current;
-      const heroCard = heroCardRef.current;
       const heading = headingRef.current;
       const subTop = subtitleTopRef.current;
       const subBottom = subtitleBottomRef.current;
       const portraitMask = portraitMaskRef.current;
-      const marqueeLayer = marqueeLayerRef.current;
-      if (!section || !heroCard || !heading || !subTop || !subBottom || !portraitMask || !marqueeLayer) {
+      if (!heading || !subTop || !subBottom || !portraitMask) {
         return;
       }
 
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const header = document.getElementById("header");
 
       if (prefersReduced) {
         gsap.set(portraitMask, { "--reveal": "125%", opacity: 1 });
-        if (header) gsap.set(header, { opacity: 1, yPercent: 0 });
+        gsap.set([heading, subTop, subBottom], { opacity: 1 });
         return;
       }
+
+      if (!isIntroRevealing) {
+        gsap.set(portraitMask, { "--reveal": "-40%", opacity: 0 });
+        gsap.set([heading, subTop, subBottom], { opacity: 0 });
+        return;
+      }
+
+      const baseDelay = skipIntro ? 0.08 : 0.24;
 
       // 1. Portrait diagonal mask sweep + fade
       const maskProxy = { reveal: -40 };
       gsap.set(portraitMask, { "--reveal": "-40%", opacity: 0 });
       gsap.to(maskProxy, {
         reveal: 125,
-        duration: 2.2,
+        duration: 2.1,
         ease: "power2.out",
+        delay: baseDelay,
         onUpdate: () => {
           portraitMask.style.setProperty("--reveal", `${maskProxy.reveal}%`);
         },
       });
       gsap.to(portraitMask, {
         opacity: 1,
-        duration: 1.1,
+        duration: 1.05,
         ease: "power2.out",
+        delay: baseDelay,
       });
 
       // 2. Hero H1 SplitText chars with smartWrap & autoSplit
+      gsap.set(heading, { opacity: 1 });
       const splitHeading = SplitText.create(heading, {
         type: "chars",
         mask: "chars",
@@ -85,12 +94,13 @@ export default function HeroSection(): React.ReactElement {
             stagger: 0.016,
             duration: 0.85,
             ease: "power3.out",
-            delay: 0.3,
+            delay: baseDelay + 0.14,
           });
         },
       });
 
       // 3. Split-corner subtitles SplitText lines
+      gsap.set([subTop, subBottom], { opacity: 1 });
       const splitSubs = SplitText.create([subTop, subBottom], {
         type: "lines",
         mask: "lines",
@@ -102,21 +112,29 @@ export default function HeroSection(): React.ReactElement {
             stagger: 0.08,
             duration: 0.7,
             ease: "power3.out",
-            delay: 0.65,
+            delay: baseDelay + 0.42,
           });
         },
       });
 
-      // 4. Header drop-in entrance
-      if (header) {
-        gsap.fromTo(
-          header,
-          { yPercent: -45, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.75, ease: "power3.out", delay: 0.8 },
-        );
+      return () => {
+        splitHeading.revert();
+        splitSubs.revert();
+      };
+    },
+    { scope: sectionRef, dependencies: [isIntroRevealing, skipIntro] },
+  );
+
+  // Scroll-scrubbed shrink exposing 2-column project marquee across mobile, tablet, and desktop
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      const heroCard = heroCardRef.current;
+      const marqueeLayer = marqueeLayerRef.current;
+      if (!section || !heroCard || !marqueeLayer) {
+        return;
       }
 
-      // 5. Scroll-scrubbed shrink exposing 2-column project marquee across mobile, tablet, and desktop
       const mm = gsap.matchMedia();
       mm.add(
         "(min-width: 320px) and (min-height: 540px) and (prefers-reduced-motion: no-preference)",
@@ -169,8 +187,6 @@ export default function HeroSection(): React.ReactElement {
 
       return () => {
         mm.revert();
-        splitHeading.revert();
-        splitSubs.revert();
       };
     },
     { scope: sectionRef },
@@ -287,7 +303,7 @@ export default function HeroSection(): React.ReactElement {
             type="button"
             onClick={() => setMarqueePaused((prev) => !prev)}
             aria-label={marqueePaused ? "Resume background marquee" : "Pause background marquee"}
-            className="pressable pointer-events-auto absolute right-[5vw] bottom-5 z-30 inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-[#10B981]/35 bg-[#060807]/85 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition-colors hover:border-[#34D399]/60 lg:right-[2.5vw] lg:bottom-6"
+            className="pressable pointer-events-auto absolute right-[5vw] bottom-5 z-30 inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-brand-primary/45 bg-[#060807]/85 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition-colors hover:border-brand-accent/70 hover:bg-brand-gradient hover:text-[#060807] lg:right-[2.5vw] lg:bottom-6"
           >
             {marqueePaused ? (
               <>
@@ -359,14 +375,14 @@ export default function HeroSection(): React.ReactElement {
         >
           <div ref={portraitMaskRef} className="hero-mask-reveal">
             <Image
-              src="/images/ishak-hero-charcoal.png"
+              src="/images/ishak-hero-teal.png"
               alt="Portrait of Ishak Qureshee Akib"
-              width={1086}
-              height={1448}
+              width={1062}
+              height={1481}
               quality={90}
               priority
               sizes="(min-width: 1280px) min(56vw, 86dvh), (min-width: 1024px) and (orientation: landscape) 82dvh, (min-width: 1024px) min(107vw, 60dvh), (orientation: landscape) 64dvh, (max-width: 47.99rem) min(105vw, 52dvh), min(84vw, 48dvh)"
-              className="h-auto w-full grayscale contrast-[1.06]"
+              className="h-auto w-full"
             />
           </div>
         </div>

@@ -76,7 +76,7 @@ export default function LiquidMorphFloatingMenu(): React.ReactElement {
       }}
     >
       <motion.div
-        className={`absolute top-0 right-0 isolate overflow-hidden bg-[#10B981] transition-[width,height,border-radius] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`absolute top-0 right-0 isolate overflow-hidden bg-brand-gradient transition-[width,height,border-radius] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           isOpen
             ? "h-(--menu-height) w-(--menu-width) rounded-4xl shadow-lg duration-800"
             : "h-full w-full rounded-[4.5rem] [transition-duration:800ms,150ms,800ms]"
