@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useContactModal } from "@/components/providers/ContactModalProvider";
+import { useIntroPreloader } from "@/components/providers/IntroPreloaderProvider";
 import PillButton from "@/components/ui/PillButton";
 import SocialLinks from "@/components/ui/SocialLinks";
+import { ShaderBackground } from "@/components/ui/waves-shader";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -25,54 +27,68 @@ export default function HeroSection(): React.ReactElement {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const subtitleTopRef = useRef<HTMLParagraphElement>(null);
   const subtitleBottomRef = useRef<HTMLParagraphElement>(null);
+  const actionsWrapRef = useRef<HTMLDivElement>(null);
   const portraitWrapRef = useRef<HTMLDivElement>(null);
   const portraitMaskRef = useRef<HTMLDivElement>(null);
   const marqueeLayerRef = useRef<HTMLDivElement>(null);
 
   const [marqueePaused, setMarqueePaused] = useState(false);
   const { openModal } = useContactModal();
+  const { isIntroRevealing, skipIntro } = useIntroPreloader();
 
-  // Entrance + scroll-scrubbed scale choreography
+  // Entrance choreography synchronized with the preloader logo Flip reveal
   useGSAP(
     () => {
-      const section = sectionRef.current;
-      const heroCard = heroCardRef.current;
       const heading = headingRef.current;
       const subTop = subtitleTopRef.current;
       const subBottom = subtitleBottomRef.current;
+      const actionsWrap = actionsWrapRef.current;
+      const socialEl = sectionRef.current?.querySelector<HTMLElement>(".hero-social-links") ?? null;
       const portraitMask = portraitMaskRef.current;
-      const marqueeLayer = marqueeLayerRef.current;
-      if (!section || !heroCard || !heading || !subTop || !subBottom || !portraitMask || !marqueeLayer) {
+      if (!heading || !subTop || !subBottom || !portraitMask) {
         return;
       }
 
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const header = document.getElementById("header");
+      const revealNodes = [heading, subTop, subBottom, actionsWrap, socialEl].filter(
+        (node): node is HTMLElement => Boolean(node),
+      );
 
       if (prefersReduced) {
         gsap.set(portraitMask, { "--reveal": "125%", opacity: 1 });
-        if (header) gsap.set(header, { opacity: 1, yPercent: 0 });
+        gsap.set(revealNodes, { opacity: 1 });
         return;
       }
+
+      if (!isIntroRevealing) {
+        gsap.set(portraitMask, { "--reveal": "-40%", opacity: 0 });
+        gsap.set(revealNodes, { opacity: 0 });
+        return;
+      }
+
+      const baseDelay = skipIntro ? 0.08 : 0.22;
 
       // 1. Portrait diagonal mask sweep + fade
       const maskProxy = { reveal: -40 };
       gsap.set(portraitMask, { "--reveal": "-40%", opacity: 0 });
       gsap.to(maskProxy, {
         reveal: 125,
-        duration: 2.2,
+        duration: 2.1,
         ease: "power2.out",
+        delay: baseDelay,
         onUpdate: () => {
           portraitMask.style.setProperty("--reveal", `${maskProxy.reveal}%`);
         },
       });
       gsap.to(portraitMask, {
         opacity: 1,
-        duration: 1.1,
+        duration: 1.05,
         ease: "power2.out",
+        delay: baseDelay,
       });
 
       // 2. Hero H1 SplitText chars with smartWrap & autoSplit
+      gsap.set(heading, { opacity: 1 });
       const splitHeading = SplitText.create(heading, {
         type: "chars",
         mask: "chars",
@@ -84,12 +100,44 @@ export default function HeroSection(): React.ReactElement {
             stagger: 0.016,
             duration: 0.85,
             ease: "power3.out",
-            delay: 0.3,
+            delay: baseDelay + 0.14,
           });
         },
       });
 
+      // 3. Social links + CTA fade-up synced with headline (without altering mobile portrait positioning)
+      if (socialEl) {
+        gsap.fromTo(
+          socialEl,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power3.out",
+            delay: baseDelay + 0.28,
+            clearProps: "transform",
+          },
+        );
+      }
+
+      if (actionsWrap) {
+        gsap.fromTo(
+          actionsWrap,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power3.out",
+            delay: baseDelay + 0.34,
+            clearProps: "transform",
+          },
+        );
+      }
+
       // 3. Split-corner subtitles SplitText lines
+      gsap.set([subTop, subBottom], { opacity: 1 });
       const splitSubs = SplitText.create([subTop, subBottom], {
         type: "lines",
         mask: "lines",
@@ -101,21 +149,29 @@ export default function HeroSection(): React.ReactElement {
             stagger: 0.08,
             duration: 0.7,
             ease: "power3.out",
-            delay: 0.65,
+            delay: baseDelay + 0.42,
           });
         },
       });
 
-      // 4. Header drop-in entrance
-      if (header) {
-        gsap.fromTo(
-          header,
-          { yPercent: -45, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.75, ease: "power3.out", delay: 0.8 },
-        );
+      return () => {
+        splitHeading.revert();
+        splitSubs.revert();
+      };
+    },
+    { scope: sectionRef, dependencies: [isIntroRevealing, skipIntro] },
+  );
+
+  // Scroll-scrubbed shrink exposing 2-column project marquee across mobile, tablet, and desktop
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      const heroCard = heroCardRef.current;
+      const marqueeLayer = marqueeLayerRef.current;
+      if (!section || !heroCard || !marqueeLayer) {
+        return;
       }
 
-      // 5. Scroll-scrubbed shrink exposing 2-column project marquee across mobile, tablet, and desktop
       const mm = gsap.matchMedia();
       mm.add(
         "(min-width: 320px) and (min-height: 540px) and (prefers-reduced-motion: no-preference)",
@@ -168,8 +224,6 @@ export default function HeroSection(): React.ReactElement {
 
       return () => {
         mm.revert();
-        splitHeading.revert();
-        splitSubs.revert();
       };
     },
     { scope: sectionRef },
@@ -228,7 +282,7 @@ export default function HeroSection(): React.ReactElement {
     <section
       id="banner"
       ref={sectionRef}
-      className="hero-scroll-track relative w-full bg-[#070707]"
+      className="hero-scroll-track relative w-full bg-[#060807]"
       aria-label="Introduction"
     >
       {/* Behind-hero 2-column vertical marquee (scroll reveal) */}
@@ -247,7 +301,7 @@ export default function HeroSection(): React.ReactElement {
                 {colOneItems.map((item, idx) => (
                   <div
                     key={`col1-${item.src}-${idx}`}
-                    className="relative h-[54vw] w-full overflow-hidden rounded-lg border border-white/10 bg-[#141414] md:h-[42vw] lg:aspect-[16/10] lg:h-auto"
+                    className="relative h-[54vw] w-full overflow-hidden rounded-lg border border-white/10 bg-[#101513] md:h-[42vw] lg:aspect-[16/10] lg:h-auto"
                   >
                     <Image
                       src={item.src}
@@ -266,7 +320,7 @@ export default function HeroSection(): React.ReactElement {
                 {colTwoItems.map((item, idx) => (
                   <div
                     key={`col2-${item.src}-${idx}`}
-                    className="relative h-[54vw] w-full overflow-hidden rounded-lg border border-white/10 bg-[#141414] md:h-[42vw] lg:aspect-[16/10] lg:h-auto"
+                    className="relative h-[54vw] w-full overflow-hidden rounded-lg border border-white/10 bg-[#101513] md:h-[42vw] lg:aspect-[16/10] lg:h-auto"
                   >
                     <Image
                       src={item.src}
@@ -286,7 +340,7 @@ export default function HeroSection(): React.ReactElement {
             type="button"
             onClick={() => setMarqueePaused((prev) => !prev)}
             aria-label={marqueePaused ? "Resume background marquee" : "Pause background marquee"}
-            className="pressable pointer-events-auto absolute right-[5vw] bottom-5 z-30 inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[#070707]/85 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition-colors hover:border-white/40 lg:right-[2.5vw] lg:bottom-6"
+            className="pressable pointer-events-auto absolute right-[5vw] bottom-5 z-30 inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border border-brand-primary/45 bg-[#060807]/85 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition-colors hover:border-brand-accent/70 hover:bg-brand-gradient hover:text-[#060807] lg:right-[2.5vw] lg:bottom-6"
           >
             {marqueePaused ? (
               <>
@@ -303,15 +357,17 @@ export default function HeroSection(): React.ReactElement {
         </div>
       </div>
 
-      {/* Foreground sticky Hero composition matching Elena Voss reference */}
+      {/* Foreground sticky Hero composition with live Waves WebGL shader background */}
       <div
         ref={heroCardRef}
         className="hero-mesh-bg hero-sticky-frame relative z-20 flex min-h-[100dvh] w-full flex-col justify-between overflow-hidden px-[4vw] pt-[max(5rem,12svh)] pb-0 shadow-[0_30px_90px_rgba(0,0,0,0.65)] md:pt-[max(6.5rem,12svh)] [@media(max-height:32rem)_and_(orientation:landscape)]:pt-20 xl:pt-28 max-xl:px-[5vw]"
       >
+        <ShaderBackground className="pointer-events-none absolute inset-0 h-full w-full" />
+
         {/* Subtle bottom atmospheric vignette + mobile left-edge text legibility wash */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_78%_96%,rgba(12,5,4,0.82)_0%,transparent_70%)] max-xl:bg-[linear-gradient(125deg,rgba(12,5,4,0.28)_0%,transparent_52%,rgba(12,5,4,0.78)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_78%_96%,rgba(4,9,7,0.8)_0%,transparent_70%)] max-xl:bg-[linear-gradient(125deg,rgba(4,9,7,0.34)_0%,transparent_52%,rgba(4,9,7,0.8)_100%)]"
         />
 
         {/* Editorial text layer (z-20 on mobile/tablet over bottom-right portrait, z-10 behind center portrait on desktop) */}
@@ -331,12 +387,14 @@ export default function HeroSection(): React.ReactElement {
               {PERSONAL_INFO.heroLines[2]}
             </h1>
             <SocialLinks hero />
-            <PillButton
-              label="Get in Touch"
-              variant="light"
-              onClick={openModal}
-              className="max-lg:min-h-11! max-lg:gap-2! max-lg:px-3! max-lg:py-2! max-lg:text-xs! max-md:portrait:min-h-[clamp(2.75rem,6svh,3.25rem)]! max-md:portrait:px-4! max-md:portrait:text-[clamp(0.875rem,4vw,1rem)]!"
-            />
+            <div ref={actionsWrapRef}>
+              <PillButton
+                label="Get in Touch"
+                variant="gradient"
+                onClick={openModal}
+                className="max-lg:min-h-11! max-lg:gap-2! max-lg:px-3! max-lg:py-2! max-lg:text-xs! max-md:portrait:min-h-[clamp(2.75rem,6svh,3.25rem)]! max-md:portrait:px-4! max-md:portrait:text-[clamp(0.875rem,4vw,1rem)]!"
+              />
+            </div>
           </div>
 
           <div className="flex w-fit flex-col items-start gap-2.5 lg:gap-[2svh] [@media(max-height:32rem)_and_(orientation:landscape)]:flex-row [@media(max-height:32rem)_and_(orientation:landscape)]:gap-[4vw] text-left text-[clamp(0.875rem,3.6vw,1.125rem)] max-md:portrait:text-[clamp(0.875rem,min(4.5vw,2.2svh),1.375rem)] leading-[1.28] font-normal text-white/95 lg:text-[clamp(1rem,min(4.8vw,2.7svh),2rem)] xl:relative xl:w-[15rem] xl:flex-col xl:items-end xl:justify-between xl:gap-6 xl:py-4 xl:text-right xl:text-[clamp(0.95rem,1.2vw,1.25rem)]">
@@ -356,10 +414,10 @@ export default function HeroSection(): React.ReactElement {
         >
           <div ref={portraitMaskRef} className="hero-mask-reveal">
             <Image
-              src="/images/ishak-hero-charcoal.png"
+              src="/images/ishak-hero-teal.png"
               alt="Portrait of Ishak Qureshee Akib"
-              width={1086}
-              height={1448}
+              width={1062}
+              height={1481}
               quality={90}
               priority
               sizes="(min-width: 1280px) min(56vw, 86dvh), (min-width: 1024px) and (orientation: landscape) 82dvh, (min-width: 1024px) min(107vw, 60dvh), (orientation: landscape) 64dvh, (max-width: 47.99rem) min(105vw, 52dvh), min(84vw, 48dvh)"

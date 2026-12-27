@@ -19,7 +19,7 @@ const ROLE_ALIGNMENT_TOLERANCE = 1 / 3;
 const MANUAL_TURN =
   "motion-safe:group-data-[turn=manual]/dial:transition-transform motion-safe:group-data-[turn=manual]/dial:duration-[240ms] motion-safe:group-data-[turn=manual]/dial:ease-(--ease-out-snappy)";
 const CONTROL =
-  "grid size-11 cursor-pointer place-items-center rounded-full border border-white/20 text-white aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-transparent hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
+  "grid size-11 cursor-pointer place-items-center rounded-full border border-white/20 text-white aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-transparent hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
 
 export function TimelineDial({ items }: { items: ExperienceItem[] }) {
   const id = useId();
@@ -187,7 +187,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
 
   return (
     <div ref={stage} className="grid overflow-hidden rounded-3xl border border-white/12 bg-surface-card max-lg:content-start lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <div className="relative grid content-center border-b border-white/10 bg-[radial-gradient(ellipse_at_32%_48%,color-mix(in_srgb,var(--brand-orange)_11%,transparent),transparent_68%)] lg:col-start-2 lg:row-start-1 lg:border-b-0 lg:border-l">
+      <div className="relative grid content-center border-b border-white/10 bg-[radial-gradient(ellipse_at_32%_48%,color-mix(in_srgb,var(--brand-primary)_14%,transparent),transparent_68%)] lg:col-start-2 lg:row-start-1 lg:border-b-0 lg:border-l">
         <div
           ref={dial}
           role="tablist"
@@ -237,15 +237,15 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
                       aria-controls={panelId(index)}
                       onClick={(event) => select(index, event.detail > 0)}
                       className={cn(
-                        "pointer-events-auto flex min-h-11 w-max max-w-[calc(100cqw-3.25rem)] -translate-y-1/2 cursor-pointer items-center gap-2 rounded-full border py-1 pr-2.5 pl-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange sm:min-h-12 sm:max-w-72 sm:gap-2.5 sm:py-1.5 sm:pr-3.5",
-                        current ? "border-brand-orange/65 bg-surface-dark shadow-lg" : "border-white/15 bg-surface-dark hover:border-white/55",
+                        "pointer-events-auto flex min-h-11 w-max max-w-[calc(100cqw-3.25rem)] -translate-y-1/2 cursor-pointer items-center gap-2 rounded-full border py-1 pr-2.5 pl-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:min-h-12 sm:max-w-72 sm:gap-2.5 sm:py-1.5 sm:pr-3.5",
+                        current ? "border-brand-primary/65 bg-surface-dark shadow-lg" : "border-white/15 bg-surface-dark hover:border-white/55",
                       )}
                     >
-                      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full sm:size-8", current ? "bg-brand-orange text-surface-dark" : "bg-white/10 text-white/70")}>
+                      <span className={cn("grid size-6 shrink-0 place-items-center rounded-full sm:size-8", current ? "bg-brand-gradient text-surface-dark" : "bg-white/10 text-white/70")}>
                         <BriefcaseBusiness aria-hidden="true" size={14} />
                       </span>
                       <span className="flex min-w-0 flex-col gap-0.5">
-                        <span className={cn("font-mono text-xs leading-tight", current ? "text-brand-orange" : "text-white/65")}>{item.period}</span>
+                        <span className={cn("font-mono text-xs leading-tight", current ? "text-brand-accent" : "text-white/65")}>{item.period}</span>
                         <span className="text-xs leading-tight font-medium text-white">{item.organization}</span>
                       </span>
                     </button>
@@ -256,7 +256,7 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
           </div>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 h-0.5 w-5 -translate-y-1/2 rounded-full bg-brand-orange shadow-[0_0_12px_var(--brand-orange)]"
+            className="pointer-events-none absolute top-1/2 h-0.5 w-5 -translate-y-1/2 rounded-full bg-brand-gradient shadow-[0_0_12px_var(--brand-accent)]"
             style={{ left: "calc(var(--dial-focus) - 1.8rem)" }}
           />
         </div>
@@ -286,17 +286,17 @@ export function TimelineDial({ items }: { items: ExperienceItem[] }) {
             inert={index !== active}
             tabIndex={index === active ? 0 : -1}
             className={cn(
-              "col-start-1 row-start-1 self-start overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand-orange sm:self-center",
+              "col-start-1 row-start-1 self-start overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand-primary sm:self-center",
               animate && "motion-safe:transition-[opacity,visibility] motion-safe:duration-150 motion-safe:ease-(--ease-out-snappy)",
               index !== active && "invisible opacity-0",
             )}
           >
-            <p className="font-mono text-xs font-semibold tracking-wide text-brand-orange">{item.period}</p>
+            <p className="font-mono text-xs font-semibold tracking-wide text-brand-accent">{item.period}</p>
             <h3 className="mt-2 text-[20px] leading-[1.15] font-medium tracking-tight text-balance text-white sm:mt-3 sm:text-[clamp(1.75rem,3vw,3.25rem)] sm:leading-[1.08]">{item.title}</h3>
             <p className="mt-2 text-sm font-medium text-white/90 sm:mt-3 sm:text-base">{item.organization}</p>
             {item.location && <p className="mt-0.5 text-xs text-white/65 sm:text-sm">{item.location}</p>}
             {item.summary && <p className="mt-3 text-sm leading-relaxed text-white/80 sm:mt-4">{item.summary}</p>}
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-white/80 marker:text-brand-orange sm:mt-5 sm:text-base">
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-white/80 marker:text-brand-primary sm:mt-5 sm:text-base">
               {item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
             </ul>
           </div>

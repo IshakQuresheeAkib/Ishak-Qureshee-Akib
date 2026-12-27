@@ -76,7 +76,7 @@ export default function LiquidMorphFloatingMenu(): React.ReactElement {
       }}
     >
       <motion.div
-        className={`absolute top-0 right-0 isolate overflow-hidden bg-[#ffe862] transition-[width,height,border-radius] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`absolute top-0 right-0 isolate overflow-hidden bg-brand-gradient transition-[width,height,border-radius] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           isOpen
             ? "h-(--menu-height) w-(--menu-width) rounded-4xl shadow-lg duration-800"
             : "h-full w-full rounded-[4.5rem] [transition-duration:800ms,150ms,800ms]"
@@ -86,7 +86,7 @@ export default function LiquidMorphFloatingMenu(): React.ReactElement {
       >
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 h-[200%] w-[200%] -translate-x-1/2 rounded-[50%] bg-[#242424]"
+          className="pointer-events-none absolute left-1/2 h-[200%] w-[200%] -translate-x-1/2 rounded-[50%] bg-[#0F1412]"
           initial={false}
           animate={{ top: isOpen ? "-20%" : "-200%" }}
           transition={{
@@ -104,7 +104,7 @@ export default function LiquidMorphFloatingMenu(): React.ReactElement {
           onClick={() => setIsOpen((open) => !open)}
           className="relative flex h-(--trigger-height) w-full cursor-pointer items-center rounded-[inherit] text-sm font-medium focus-visible:-outline-offset-4! focus-visible:outline-current!"
           initial={false}
-          animate={{ color: isOpen ? "#f7f1ed" : "#242424" }}
+          animate={{ color: isOpen ? "#F4F7F5" : "#060807" }}
           transition={{ duration: reducedMotion ? 0 : 0.3, ease }}
         >
           <span className="pl-5 max-[399px]:hidden">Menu</span>
@@ -134,7 +134,7 @@ export default function LiquidMorphFloatingMenu(): React.ReactElement {
           aria-label="Explore portfolio sections"
           aria-hidden={!isOpen}
           inert={!isOpen}
-          className="absolute top-(--trigger-height) right-0 flex h-[calc(var(--menu-height)-var(--trigger-height))] w-(--menu-width) flex-col items-center justify-center gap-1 text-[#f7f1ed]"
+          className="absolute top-(--trigger-height) right-0 flex h-[calc(var(--menu-height)-var(--trigger-height))] w-(--menu-width) flex-col items-center justify-center gap-1 text-[#F4F7F5]"
         >
           {items.map(({ label, href }, index) => (
             <motion.a

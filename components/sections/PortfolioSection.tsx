@@ -11,6 +11,7 @@ import { PROJECTS_DATA, type Project } from "@/lib/projects";
 import { getPortfolioSnapStep } from "@/lib/motionConfig";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import ProjectCaseStudyModal from "@/components/ui/ProjectCaseStudyModal";
+import PillButton from "@/components/ui/PillButton";
 
 export default function PortfolioSection(): React.ReactElement {
   const sectionRef = useRef<HTMLElement>(null);
@@ -149,43 +150,43 @@ export default function PortfolioSection(): React.ReactElement {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative w-full bg-[#070707]"
+      className="relative w-full bg-[#060807]"
       aria-labelledby="projects-heading"
     >
-      {/* Curved horizon wipe into orange-red showcase */}
+      {/* Curved horizon wipe into primary teal showcase */}
       <div
         ref={clipRef}
         aria-hidden="true"
-        className="pointer-events-none relative z-10 -mb-px h-[14vh] w-full bg-gradient-to-r from-[#F16B0D] to-[#E61416] sm:h-[20vh] lg:h-[30vh]"
+        className="pointer-events-none relative z-10 -mb-px h-[14vh] w-full bg-brand-primary sm:h-[20vh] lg:h-[30vh]"
         style={{ clipPath: "ellipse(150% 100% at 50% 100%)" }}
       />
 
-      {/* Responsive Sticky Pinned Showcase across Mobile, Tablet, and Desktop (Elena Voss pattern) */}
+      {/* Responsive Sticky Pinned Showcase across Mobile, Tablet, and Desktop */}
       <div
         ref={deckStageRef}
-        className="sticky-stage-active relative h-[260vh] bg-gradient-to-r from-[#F16B0D] to-[#E61416] lg:h-[250vh]"
+        className="sticky-stage-active relative h-[260vh] bg-brand-primary lg:h-[250vh]"
       >
         <div className="sticky top-0 flex h-[100dvh] w-full flex-col justify-between px-[5vw] pt-16 pb-5 sm:pt-20 sm:pb-8 lg:px-[4vw] lg:py-10">
           <div className="flex items-end justify-between gap-4">
             <h2
               id="projects-heading"
-              className="text-[clamp(1.85rem,8vw,2.65rem)] leading-[1.06] font-medium tracking-[-0.03em] text-white md:text-[clamp(2.5rem,6vw,3.8rem)] lg:text-[clamp(2.8rem,4.8vw,5.2rem)]"
+              className="text-[clamp(1.85rem,8vw,2.65rem)] leading-[1.06] font-semibold tracking-[-0.03em] text-white md:text-[clamp(2.5rem,6vw,3.8rem)] lg:text-[clamp(2.8rem,4.8vw,5.2rem)]"
             >
               Selected Work
             </h2>
-            <p className="shrink-0 rounded-full bg-[#070707]/80 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.12em] text-white uppercase sm:px-4 sm:text-xs">
+            <p className="shrink-0 rounded-full border border-white/25 bg-brand-deep/75 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.12em] text-[#E6FAF9] uppercase shadow-sm backdrop-blur-md sm:px-4 sm:text-xs">
               0{activeIndex + 1} / 0{PROJECTS_DATA.length}
             </p>
           </div>
 
           <div className="my-auto flex w-full flex-col gap-4 sm:gap-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-[3.5vw]">
-            {/* Compact Elena Voss Project Index (stacked above preview on mobile/tablet, left rail on desktop) */}
+            {/* Compact Project Index (stacked above preview on mobile/tablet, left rail on desktop) */}
             <div className="flex flex-col gap-4 lg:col-span-4 lg:gap-6">
               <div className="relative pl-6 sm:pl-7">
                 {/* Vertical progress rail */}
                 <div
                   aria-hidden="true"
-                  className="absolute top-2 bottom-2 left-[4px] w-[2px] rounded-full bg-white/30"
+                  className="absolute top-2 bottom-2 left-[4px] w-[2px] rounded-full bg-white/25"
                 >
                   <div
                     ref={progressLineRef}
@@ -203,24 +204,32 @@ export default function PortfolioSection(): React.ReactElement {
                         type="button"
                         onClick={() => jumpToProject(idx)}
                         aria-current={isActive ? "step" : undefined}
-                        className="group relative flex cursor-pointer flex-col items-start text-left focus-visible:outline-white"
+                        className="group relative flex cursor-pointer flex-col items-start rounded-lg text-left transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                       >
                         <span
                           aria-hidden="true"
-                          className={`absolute top-1.5 -left-6 h-2.5 w-2.5 rounded-full border transition-all duration-200 sm:top-2 sm:-left-7 ${
+                          className={`absolute top-1.5 -left-6 h-2.5 w-2.5 rounded-full border-2 transition-all duration-200 sm:top-2 sm:-left-7 ${
                             isActive
-                              ? "scale-110 border-white bg-white"
-                              : "border-white/70 bg-[#F06A0E]"
+                              ? "scale-125 border-white bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.24)]"
+                              : "border-white/60 bg-brand-primary group-hover:border-white"
                           }`}
                         />
                         <span
-                          className={`text-[clamp(1.05rem,4.6vw,1.35rem)] leading-tight font-medium tracking-tight transition-opacity duration-200 md:text-[clamp(1.35rem,3.2vw,1.75rem)] lg:text-2xl xl:text-[1.9vw] ${
-                            isActive ? "text-white opacity-100" : "text-white/70 hover:text-white"
+                          className={`text-[clamp(1.05rem,4.6vw,1.35rem)] leading-tight tracking-tight transition-all duration-200 md:text-[clamp(1.35rem,3.2vw,1.75rem)] lg:text-2xl xl:text-[1.9vw] ${
+                            isActive
+                              ? "font-semibold text-white"
+                              : "font-normal text-white/75 group-hover:translate-x-0.5 group-hover:text-white group-hover:underline group-hover:decoration-white/55 group-hover:underline-offset-4"
                           }`}
                         >
                           {project.title}
                         </span>
-                        <span className="mt-0.5 text-[11px] leading-tight text-white/90 sm:text-xs">
+                        <span
+                          className={`mt-1 text-[11px] leading-tight transition-colors duration-200 sm:text-xs ${
+                            isActive
+                              ? "rounded-full bg-white/95 px-2.5 py-0.5 font-semibold text-brand-deep shadow-xs"
+                              : "font-medium text-[#D8FAF9]/85"
+                          }`}
+                        >
                           {project.category}
                         </span>
                       </button>
@@ -230,27 +239,25 @@ export default function PortfolioSection(): React.ReactElement {
               </div>
 
               {/* Desktop high-contrast dark info dock */}
-              <div className="hidden rounded-2xl border border-white/15 bg-[#070707]/85 p-5 backdrop-blur-md lg:block">
-                <p className="text-sm leading-relaxed text-white/85">
+              <div className="hidden rounded-2xl border border-white/12 bg-[#060807]/92 p-5 shadow-[0_18px_45px_rgba(0,0,0,0.32)] backdrop-blur-md lg:block">
+                <p className="text-sm leading-relaxed text-white/90">
                   {activeProject.shortDescription}
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="button"
+                  <PillButton
+                    label="View Case Study"
+                    variant="gradient"
                     onClick={() => setSelectedProject(activeProject)}
-                    className="pressable inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#111111] transition-colors hover:bg-white/90"
-                  >
-                    <FolderOpen className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                    <span>View Case Study</span>
-                  </button>
+                    className="min-h-0! gap-2! px-4! py-2! text-xs!"
+                  />
 
                   {activeProject.liveUrl && (
                     <a
                       href={activeProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white hover:bg-white/10"
+                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:border-brand-accent hover:text-brand-accent"
                     >
                       <span>{activeProject.liveLabel ?? "Live Demo"}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -263,7 +270,7 @@ export default function PortfolioSection(): React.ReactElement {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${activeProject.title} GitHub repository`}
-                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white hover:bg-white/10"
+                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:border-brand-accent hover:text-brand-accent"
                     >
                       <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Code</span>
@@ -285,7 +292,7 @@ export default function PortfolioSection(): React.ReactElement {
                     }}
                     aria-hidden={!isActive}
                     style={{ zIndex: idx + 1 }}
-                    className={`absolute inset-0 overflow-hidden rounded-xl bg-[#F4EFE9] p-1.5 shadow-2xl sm:rounded-2xl sm:p-2.5 ${
+                    className={`absolute inset-0 overflow-hidden rounded-xl border border-white/12 bg-[#060807] p-1.5 shadow-[0_24px_70px_rgba(0,0,0,0.48)] sm:rounded-2xl sm:p-2.5 ${
                       isActive ? "pointer-events-auto" : "pointer-events-none"
                     }`}
                   >
@@ -294,7 +301,7 @@ export default function PortfolioSection(): React.ReactElement {
                       tabIndex={isActive ? 0 : -1}
                       onClick={() => setSelectedProject(project)}
                       aria-label={`Open ${project.title} case study and screenshots`}
-                      className="group relative block h-full w-full cursor-pointer overflow-hidden rounded-lg bg-[#111111] text-left sm:rounded-xl"
+                      className="group relative block h-full w-full cursor-pointer overflow-hidden rounded-lg bg-[#060807] text-left sm:rounded-xl"
                     >
                       <Image
                         src={project.image}
@@ -304,7 +311,7 @@ export default function PortfolioSection(): React.ReactElement {
                         priority={idx === 0}
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
-                      <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-[#070707]/85 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur-md sm:right-4 sm:bottom-4 sm:px-4 sm:py-2 sm:text-xs">
+                      <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#060807]/90 px-3 py-1.5 text-[11px] font-medium text-brand-accent backdrop-blur-md sm:right-4 sm:bottom-4 sm:px-4 sm:py-2 sm:text-xs">
                         <span>
                           Explore {project.gallery.length}{" "}
                           {project.gallery.length === 1 ? "view" : "screens"}
@@ -318,8 +325,8 @@ export default function PortfolioSection(): React.ReactElement {
             </div>
 
             {/* Mobile & Tablet compact high-contrast action dock directly under preview */}
-            <div className="rounded-2xl border border-white/15 bg-[#070707]/85 p-3.5 backdrop-blur-md sm:p-4 lg:hidden">
-              <p className="line-clamp-2 text-xs leading-relaxed text-white/85 sm:text-sm">
+            <div className="rounded-2xl border border-white/12 bg-[#060807]/92 p-3.5 shadow-[0_18px_45px_rgba(0,0,0,0.32)] backdrop-blur-md sm:p-4 lg:hidden">
+              <p className="line-clamp-2 text-xs leading-relaxed text-white/90 sm:text-sm">
                 {activeProject.shortDescription}
               </p>
 
@@ -327,7 +334,7 @@ export default function PortfolioSection(): React.ReactElement {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(activeProject)}
-                  className="pressable inline-flex min-h-[38px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 rounded-full bg-white px-1.5 py-1.5 text-xs font-semibold text-[#111111] transition-colors hover:bg-white/90"
+                  className="pressable inline-flex min-h-[38px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 rounded-full bg-brand-gradient px-1.5 py-1.5 text-xs font-semibold text-[#060807] transition-[filter] hover:brightness-110"
                 >
                   <FolderOpen className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                   <span>Case Study</span>
@@ -338,7 +345,7 @@ export default function PortfolioSection(): React.ReactElement {
                     href={activeProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pressable inline-flex min-h-[38px] min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/25 px-2 py-1.5 text-xs font-medium text-white hover:bg-white/10"
+                    className="pressable inline-flex min-h-[38px] min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/25 px-2 py-1.5 text-xs font-medium text-white transition-colors hover:border-brand-accent hover:text-brand-accent"
                   >
                     <span>{activeProject.liveLabel ?? "Live Demo"}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -351,7 +358,7 @@ export default function PortfolioSection(): React.ReactElement {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${activeProject.title} GitHub repository`}
-                    className="pressable inline-flex min-h-[38px] min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/25 px-2 py-1.5 text-xs font-medium text-white hover:bg-white/10"
+                    className="pressable inline-flex min-h-[38px] min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/25 px-2 py-1.5 text-xs font-medium text-white transition-colors hover:border-brand-accent hover:text-brand-accent"
                   >
                     <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Code</span>
@@ -364,8 +371,8 @@ export default function PortfolioSection(): React.ReactElement {
       </div>
 
       {/* Mobile / Tablet / Short-Viewport / Reduced-Motion Clean Flowing Layout */}
-      <div className="flow-fallback-only bg-gradient-to-r from-[#F16B0D] to-[#E61416] px-[5vw] py-14">
-        <h2 className="text-4xl leading-[1.1] font-medium tracking-[-0.03em] text-white sm:text-5xl">
+      <div className="flow-fallback-only bg-brand-primary px-[5vw] py-14">
+        <h2 className="text-4xl leading-[1.1] font-semibold tracking-[-0.03em] text-white sm:text-5xl">
           Selected Work
         </h2>
 
@@ -373,12 +380,12 @@ export default function PortfolioSection(): React.ReactElement {
           {PROJECTS_DATA.map((project, idx) => (
             <article
               key={project.slug}
-              className="overflow-hidden rounded-3xl border border-white/15 bg-[#070707]/85 p-4 backdrop-blur-md"
+              className="overflow-hidden rounded-3xl border border-white/12 bg-[#060807]/95 p-4 shadow-[0_18px_45px_rgba(0,0,0,0.32)] backdrop-blur-md"
             >
               <button
                 type="button"
                 onClick={() => setSelectedProject(project)}
-                className="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-2xl bg-[#F4EFE9]"
+                className="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-2xl bg-[#0C1211]"
                 aria-label={`Open ${project.title} case study`}
               >
                 <Image
@@ -391,7 +398,7 @@ export default function PortfolioSection(): React.ReactElement {
               </button>
 
               <div className="mt-5 px-1">
-                <p className="text-xs font-medium tracking-[0.12em] text-[#F16B0D] uppercase">
+                <p className="text-xs font-medium tracking-[0.12em] text-brand-accent uppercase">
                   0{idx + 1} · {project.category}
                 </p>
                 <h3 className="mt-1.5 text-2xl font-medium text-white">{project.title}</h3>
@@ -403,7 +410,7 @@ export default function PortfolioSection(): React.ReactElement {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="pressable inline-flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 rounded-full bg-white px-2 py-2 text-xs font-semibold text-[#111111]"
+                    className="pressable inline-flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 rounded-full bg-brand-gradient px-2 py-2 text-xs font-semibold text-[#060807] transition-[filter] hover:brightness-110"
                   >
                     <FolderOpen className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                     <span>Case Study</span>
@@ -414,7 +421,7 @@ export default function PortfolioSection(): React.ReactElement {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="pressable inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/25 px-2 py-2 text-xs font-medium text-white"
+                      className="pressable inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/20 px-2 py-2 text-xs font-medium text-white"
                     >
                       <span>{project.liveLabel ?? "Live Demo"}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -426,7 +433,7 @@ export default function PortfolioSection(): React.ReactElement {
                       href={project.clientRepo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="pressable inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/25 px-2 py-2 text-xs font-medium text-white"
+                      className="pressable inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-full border border-white/20 px-2 py-2 text-xs font-medium text-white"
                     >
                       <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Code</span>
@@ -441,7 +448,7 @@ export default function PortfolioSection(): React.ReactElement {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none -mt-px h-[22vh] bg-gradient-to-r from-[#F16B0D] to-[#E61416] [mask-image:linear-gradient(black_45%,#000e_65%,#0008_77%,#0002_89%,transparent)] lg:h-[27vh] lg:[mask-image:linear-gradient(black,#000f_20%,#000d_40%,#0008_55%,#0003_70%,#0001_85%,transparent)]"
+        className="pointer-events-none -mt-px h-[22vh] bg-brand-primary [mask-image:linear-gradient(black_45%,#000e_65%,#0008_77%,#0002_89%,transparent)] lg:h-[27vh] lg:[mask-image:linear-gradient(black,#000f_20%,#000d_40%,#0008_55%,#0003_70%,#0001_85%,transparent)]"
       />
 
       <ProjectCaseStudyModal

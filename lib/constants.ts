@@ -24,6 +24,8 @@ export interface FaqItem {
   answer: string;
 }
 
+export const INTRO_SEEN_STORAGE_KEY = "akib_intro_seen_v1";
+
 export const PERSONAL_INFO = {
   fullName: "Ishak Qureshee Akib",
   wordmarkFirst: "ISHAK",

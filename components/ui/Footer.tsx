@@ -50,22 +50,22 @@ export default function Footer(): React.ReactElement {
     <footer
       id="contactUs"
       ref={footerRef}
-      className="relative overflow-hidden bg-[#070707] px-[4vw] pt-20 pb-8 sm:pt-24 lg:pt-[8vw] lg:pb-10 max-lg:px-[5vw]"
+      className="relative overflow-hidden bg-[#060807] px-[4vw] pt-20 pb-8 sm:pt-24 lg:pt-[8vw] lg:pb-10 max-lg:px-[5vw]"
     >
-      {/* Glowing warm orange wave backdrop (amplified on mobile to match Elena Voss bottom glow) */}
+      {/* Glowing teal-cyan wave backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] w-full bg-[url('/images/footer-wave.svg')] bg-cover bg-bottom bg-no-repeat opacity-95 sm:h-[70%] lg:h-[75%]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] w-full bg-[radial-gradient(95%_58%_at_50%_100%,rgba(241,107,13,0.45)_0%,rgba(230,20,22,0.22)_42%,transparent_76%)] lg:hidden"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] w-full bg-[radial-gradient(95%_58%_at_50%_100%,rgba(13,198,197,0.34)_0%,rgba(13,135,134,0.28)_42%,transparent_76%)] lg:hidden"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px]">
         <div
           ref={cardRef}
-          className="rounded-[1.75rem] border border-white/25 bg-[#070707]/60 px-6 py-10 backdrop-blur-2xl sm:rounded-[2rem] sm:px-8 sm:py-12 lg:p-16"
+          className="rounded-[1.75rem] border border-white/20 bg-[#060807]/65 px-6 py-10 backdrop-blur-2xl sm:rounded-[2rem] sm:px-8 sm:py-12 lg:p-16"
         >
           {/* Top CTA row — Elena Voss pattern: CTA & button above centered logo on mobile/tablet; logo left & right-aligned CTA on desktop */}
           <div className="flex flex-col-reverse items-center justify-between gap-8 border-b border-white/15 pb-8 text-center sm:gap-10 sm:pb-10 lg:flex-row lg:items-start lg:text-right">
@@ -90,7 +90,7 @@ export default function Footer(): React.ReactElement {
               </p>
               <PillButton
                 label="Get in Touch"
-                variant="light"
+                variant="gradient"
                 onClick={openModal}
               />
             </div>

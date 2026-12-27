@@ -39,7 +39,7 @@ export default function FaqSection(): React.ReactElement {
     <section
       id="faq"
       ref={sectionRef}
-      className="relative w-full bg-[#070707] px-[10vw] py-16 sm:py-20 lg:py-[6vw] max-lg:px-[5vw]"
+      className="relative w-full bg-[#060807] px-[10vw] py-16 sm:py-20 lg:py-[6vw] max-lg:px-[5vw]"
       aria-labelledby="faq-heading"
     >
       <div className="mx-auto max-w-5xl">
@@ -71,16 +71,20 @@ export default function FaqSection(): React.ReactElement {
                     className="pressable relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/20 text-white sm:h-11 sm:w-11 lg:h-13 lg:w-13"
                   >
                     <span
-                      className={`pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-[#F16B0D] to-[#E61416] transition-transform duration-300 ease-in-out ${
+                      className={`pointer-events-none absolute inset-0 rounded-full bg-brand-gradient transition-transform duration-300 ease-in-out ${
                         isOpen ? "scale-100" : "scale-0 group-hover:scale-100"
                       }`}
                     />
                     {/* Horizontal bar */}
-                    <span className="relative z-10 h-[1.5px] w-3.5 bg-white sm:w-4" />
+                    <span
+                      className={`relative z-10 h-[1.5px] w-3.5 transition-colors duration-300 sm:w-4 ${
+                        isOpen ? "bg-[#060807]" : "bg-white group-hover:bg-[#060807]"
+                      }`}
+                    />
                     {/* Vertical bar rotating flat when open */}
                     <span
-                      className={`absolute z-10 h-[1.5px] w-3.5 bg-white transition-transform duration-300 ease-out sm:w-4 ${
-                        isOpen ? "rotate-0" : "rotate-90"
+                      className={`absolute z-10 h-[1.5px] w-3.5 transition-[transform,background-color] duration-300 ease-out sm:w-4 ${
+                        isOpen ? "rotate-0 bg-[#060807]" : "rotate-90 bg-white group-hover:bg-[#060807]"
                       }`}
                     />
                   </span>
