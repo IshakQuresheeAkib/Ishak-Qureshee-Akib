@@ -10,6 +10,25 @@ import {
   type ReactNode,
 } from "react";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { INTRO_SEEN_STORAGE_KEY } from "@/lib/constants";
+
+function hasSeenIntroInStorage(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(INTRO_SEEN_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markIntroSeenInStorage(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(INTRO_SEEN_STORAGE_KEY, "1");
+  } catch {
+    // Ignore storage write errors in restricted privacy contexts
+  }
+}
 
 export type IntroPhase = "staging" | "flipping" | "complete";
 
@@ -57,14 +76,15 @@ export function IntroPreloaderProvider({
   const [introPhase, setIntroPhase] = useState<IntroPhase>("staging");
   const [skipIntro, setSkipIntro] = useState(false);
 
-  // Sync skip-intro flag immediately on client mount (reduced motion or deep hash navigation).
+  // Sync skip-intro flag immediately on client mount (repeat visit, reduced motion, or deep hash navigation).
   useEffect(() => {
     const htmlFlag = document.documentElement.dataset.skipIntro === "true";
     const prefersReduced =
       reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hasHash = Boolean(window.location.hash && window.location.hash.length > 1);
+    const hasSeen = hasSeenIntroInStorage();
 
-    if (htmlFlag || prefersReduced || hasHash) {
+    if (htmlFlag || prefersReduced || hasHash || hasSeen) {
       document.documentElement.dataset.skipIntro = "true";
       setSkipIntro(true);
       setIntroPhase("complete");
@@ -86,10 +106,15 @@ export function IntroPreloaderProvider({
   }, [introPhase, skipIntro, startScroll, stopScroll]);
 
   const markFlipping = useCallback(() => {
+    markIntroSeenInStorage();
     setIntroPhase((prev) => (prev === "complete" ? prev : "flipping"));
   }, []);
 
   const markComplete = useCallback(() => {
+    markIntroSeenInStorage();
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.skipIntro = "true";
+    }
     setIntroPhase("complete");
   }, []);
 

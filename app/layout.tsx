@@ -8,6 +8,7 @@ import PreloaderCurtain from "@/components/ui/PreloaderCurtain";
 import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
 import ContactModal from "@/components/ui/ContactModal";
+import { INTRO_SEEN_STORAGE_KEY } from "@/lib/constants";
 
 const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
@@ -23,7 +24,7 @@ const dmMono = DM_Mono({
   variable: "--font-dm-mono",
 });
 
-const POSTER_READY_BOOTSTRAP = `(function(){var r;window.posterReady=new Promise(function(resolve){r=resolve;});window.__resolvePosterReady=function(){if(r){r();r=null;}};var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;var hasHash=Boolean(window.location.hash&&window.location.hash.length>1);if(reduce||hasHash){document.documentElement.dataset.skipIntro="true";}})();`;
+const POSTER_READY_BOOTSTRAP = `(function(){var r;window.posterReady=new Promise(function(resolve){r=resolve;});window.__resolvePosterReady=function(){if(r){r();r=null;}};var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;var hasHash=Boolean(window.location.hash&&window.location.hash.length>1);var seen=false;try{seen=window.localStorage.getItem(${JSON.stringify(INTRO_SEEN_STORAGE_KEY)})==="1";}catch(e){}if(reduce||hasHash||seen){document.documentElement.dataset.skipIntro="true";}})();`;
 
 const SITE_URL = "https://ishak-qureshee-akib.netlify.app";
 
