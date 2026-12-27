@@ -82,7 +82,7 @@ export default function PreloaderCurtain(): React.ReactElement | null {
         gsap.fromTo(
           progress,
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.94, ease: "akibOut", delay: 0.04 },
+          { scaleX: 1, duration: 1.02, ease: "akibOut", delay: 0.04 },
         );
       });
     };
@@ -96,7 +96,7 @@ export default function PreloaderCurtain(): React.ReactElement | null {
     };
   }, [introPhase, skipIntro]);
 
-  // Upward editorial clip-path veil lift synchronized with the upward logo Flip glide
+  // Smooth atmospheric dissolve synchronized with the upward logo Flip glide
   useEffect(() => {
     if (skipIntro || introPhase !== "flipping") return;
     const curtain = curtainRef.current;
@@ -105,7 +105,6 @@ export default function PreloaderCurtain(): React.ReactElement | null {
     if (!curtain) return;
 
     CustomEase.create("akibOut", "0.23, 1, 0.32, 1");
-    CustomEase.create("akibCurtain", "0.32, 0.72, 0, 1");
 
     const tl = gsap.timeline();
 
@@ -114,19 +113,18 @@ export default function PreloaderCurtain(): React.ReactElement | null {
     }
 
     if (bloom) {
-      tl.to(bloom, { opacity: 0, scale: 1.12, duration: 0.42, ease: "akibOut" }, 0);
+      tl.to(bloom, { opacity: 0, scale: 1.08, duration: 0.45, ease: "akibOut" }, 0.04);
     }
 
-    // Lift the obsidian veil smoothly upward alongside the rising & shrinking logo
-    tl.fromTo(
+    // Dissolve smoothly so no hard horizontal edge cuts across the gliding white wordmark
+    tl.to(
       curtain,
-      { clipPath: "inset(0% 0% 0% 0%)" },
       {
-        clipPath: "inset(0% 0% 100% 0%)",
-        duration: 0.82,
-        ease: "akibCurtain",
+        opacity: 0,
+        duration: 0.7,
+        ease: "akibOut",
       },
-      0.08,
+      0.14,
     );
 
     return () => {

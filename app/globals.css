@@ -391,14 +391,8 @@ html.lenis body {
 
 .akib-glyph-inner {
   opacity: 0;
-  transform: translate3d(0, 108%, 0) scale(0.96);
+  transform: translate3d(0, 108%, 0);
   will-change: transform, opacity;
-}
-
-.akib-apex-inner {
-  opacity: 0;
-  transform: translate3d(0, -48%, 0) scale(0.94);
-  will-change: transform, opacity, filter;
 }
 
 .akib-word-img {
@@ -434,8 +428,7 @@ html[data-skip-intro="true"] .akib-word--stage {
   pointer-events: auto !important;
 }
 
-html[data-skip-intro="true"] .akib-glyph-inner,
-html[data-skip-intro="true"] .akib-apex-inner {
+html[data-skip-intro="true"] .akib-glyph-inner {
   opacity: 1 !important;
   transform: none !important;
 }
@@ -465,8 +458,7 @@ html[data-skip-intro="true"] .akib-header-rule {
     pointer-events: auto !important;
   }
 
-  .akib-glyph-inner,
-  .akib-apex-inner {
+  .akib-glyph-inner {
     opacity: 1 !important;
     transform: none !important;
   }

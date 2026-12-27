@@ -16,7 +16,7 @@ interface GlyphSlice {
 
 /**
  * Exact non-overlapping pixel bounding boxes measured from public/images/akib-logo.svg (1862×845).
- * Letters rise cleanly from their upright baseline masks; the #00dada apex triangle lands as the signature accent.
+ * Every slice rises upward from its bottom baseline so no pointed tip is ever clipped at the top edge.
  */
 const AKIB_GLYPH_SLICES: readonly GlyphSlice[] = [
   { id: "a", role: "letter", x: 0, y: 320, w: 570, h: 525 },
@@ -97,11 +97,7 @@ export default function AkibWordmark({
                 <span
                   data-akib-glyph={slice.id}
                   data-akib-role={slice.role}
-                  className={
-                    slice.role === "apex"
-                      ? "akib-apex-inner relative block h-full w-full overflow-hidden"
-                      : "akib-glyph-inner relative block h-full w-full overflow-hidden"
-                  }
+                  className="akib-glyph-inner relative block h-full w-full overflow-hidden"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

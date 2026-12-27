@@ -105,43 +105,42 @@ export default function Header(): React.ReactElement {
 
       masterTl = gsap.timeline();
 
-      // 1a. Upright geometric letters (a, k, i, b) rise cleanly out of masked baselines
+      // 1a. Upright geometric letters (a, k, i, b) rise cleanly out of masked baselines.
+      // Only clear willChange — never clear transform/opacity since the CSS class starts hidden.
       if (letterGlyphs.length > 0) {
         masterTl.fromTo(
           letterGlyphs,
-          { yPercent: 108, opacity: 0, scale: 0.96 },
+          { yPercent: 108, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
-            scale: 1,
             duration: 0.62,
             ease: "akibOut",
             stagger: 0.055,
-            clearProps: "willChange,transform,opacity",
+            clearProps: "willChange",
           },
           0.04,
         );
       }
 
-      // 1b. Signature #00dada apex triangle drops cleanly into lock with subtle focus resolve
+      // 1b. Signature #00dada apex triangle rises upward from its flat bottom baseline
+      // so the sharp cyan tip emerges cleanly first without ever being clipped at the top edge.
       if (apexGlyph) {
         masterTl.fromTo(
           apexGlyph,
-          { yPercent: -48, opacity: 0, scale: 0.94, filter: "blur(4px)" },
+          { yPercent: 108, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
-            scale: 1,
-            filter: "blur(0px)",
             duration: 0.56,
             ease: "akibOut",
-            clearProps: "willChange,transform,opacity,filter",
+            clearProps: "willChange",
           },
           0.26,
         );
       }
 
-      // 2. Seamless 1:1 swap to unified full-res SVG once all glyphs settle (zero seam risk during Flip)
+      // 2. Seamless 1:1 swap to unified full-res SVG once all 5 glyphs are settled at yPercent: 0
       masterTl.call(
         () => {
           if (cancelled) return;
@@ -149,7 +148,7 @@ export default function Header(): React.ReactElement {
           if (slicesWrap) slicesWrap.style.opacity = "0";
         },
         [],
-        0.86,
+        0.9,
       );
 
       // 3. Magnetic GSAP Flip glide from centered stage into #header-logo .logo-slot
@@ -163,7 +162,7 @@ export default function Header(): React.ReactElement {
           markFlipping();
 
           flipTween = Flip.from(state, {
-            duration: 0.86,
+            duration: 0.88,
             ease: "akibGlide",
             scale: true,
             clearProps: "transform",
@@ -183,7 +182,7 @@ export default function Header(): React.ReactElement {
                 opacity: 0.22,
                 duration: 0.64,
                 ease: "akibOut",
-                delay: 0.26,
+                delay: 0.28,
               },
             );
           }
@@ -199,14 +198,14 @@ export default function Header(): React.ReactElement {
                 scale: 1,
                 duration: 0.44,
                 ease: "akibOut",
-                delay: 0.34,
+                delay: 0.36,
                 clearProps: "transform,opacity",
               },
             );
           }
         },
         [],
-        0.98,
+        1.06,
       );
     });
 

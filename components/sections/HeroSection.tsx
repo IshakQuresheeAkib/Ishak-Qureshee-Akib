@@ -27,6 +27,7 @@ export default function HeroSection(): React.ReactElement {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const subtitleTopRef = useRef<HTMLParagraphElement>(null);
   const subtitleBottomRef = useRef<HTMLParagraphElement>(null);
+  const actionsWrapRef = useRef<HTMLDivElement>(null);
   const portraitWrapRef = useRef<HTMLDivElement>(null);
   const portraitMaskRef = useRef<HTMLDivElement>(null);
   const marqueeLayerRef = useRef<HTMLDivElement>(null);
@@ -41,26 +42,31 @@ export default function HeroSection(): React.ReactElement {
       const heading = headingRef.current;
       const subTop = subtitleTopRef.current;
       const subBottom = subtitleBottomRef.current;
+      const actionsWrap = actionsWrapRef.current;
+      const socialEl = sectionRef.current?.querySelector<HTMLElement>(".hero-social-links") ?? null;
       const portraitMask = portraitMaskRef.current;
       if (!heading || !subTop || !subBottom || !portraitMask) {
         return;
       }
 
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealNodes = [heading, subTop, subBottom, actionsWrap, socialEl].filter(
+        (node): node is HTMLElement => Boolean(node),
+      );
 
       if (prefersReduced) {
         gsap.set(portraitMask, { "--reveal": "125%", opacity: 1 });
-        gsap.set([heading, subTop, subBottom], { opacity: 1 });
+        gsap.set(revealNodes, { opacity: 1 });
         return;
       }
 
       if (!isIntroRevealing) {
         gsap.set(portraitMask, { "--reveal": "-40%", opacity: 0 });
-        gsap.set([heading, subTop, subBottom], { opacity: 0 });
+        gsap.set(revealNodes, { opacity: 0 });
         return;
       }
 
-      const baseDelay = skipIntro ? 0.08 : 0.24;
+      const baseDelay = skipIntro ? 0.08 : 0.22;
 
       // 1. Portrait diagonal mask sweep + fade
       const maskProxy = { reveal: -40 };
@@ -98,6 +104,37 @@ export default function HeroSection(): React.ReactElement {
           });
         },
       });
+
+      // 3. Social links + CTA fade-up synced with headline (without altering mobile portrait positioning)
+      if (socialEl) {
+        gsap.fromTo(
+          socialEl,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power3.out",
+            delay: baseDelay + 0.28,
+            clearProps: "transform",
+          },
+        );
+      }
+
+      if (actionsWrap) {
+        gsap.fromTo(
+          actionsWrap,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power3.out",
+            delay: baseDelay + 0.34,
+            clearProps: "transform",
+          },
+        );
+      }
 
       // 3. Split-corner subtitles SplitText lines
       gsap.set([subTop, subBottom], { opacity: 1 });
@@ -350,12 +387,14 @@ export default function HeroSection(): React.ReactElement {
               {PERSONAL_INFO.heroLines[2]}
             </h1>
             <SocialLinks hero />
-            <PillButton
-              label="Get in Touch"
-              variant="gradient"
-              onClick={openModal}
-              className="max-lg:min-h-11! max-lg:gap-2! max-lg:px-3! max-lg:py-2! max-lg:text-xs! max-md:portrait:min-h-[clamp(2.75rem,6svh,3.25rem)]! max-md:portrait:px-4! max-md:portrait:text-[clamp(0.875rem,4vw,1rem)]!"
-            />
+            <div ref={actionsWrapRef}>
+              <PillButton
+                label="Get in Touch"
+                variant="gradient"
+                onClick={openModal}
+                className="max-lg:min-h-11! max-lg:gap-2! max-lg:px-3! max-lg:py-2! max-lg:text-xs! max-md:portrait:min-h-[clamp(2.75rem,6svh,3.25rem)]! max-md:portrait:px-4! max-md:portrait:text-[clamp(0.875rem,4vw,1rem)]!"
+              />
+            </div>
           </div>
 
           <div className="flex w-fit flex-col items-start gap-2.5 lg:gap-[2svh] [@media(max-height:32rem)_and_(orientation:landscape)]:flex-row [@media(max-height:32rem)_and_(orientation:landscape)]:gap-[4vw] text-left text-[clamp(0.875rem,3.6vw,1.125rem)] max-md:portrait:text-[clamp(0.875rem,min(4.5vw,2.2svh),1.375rem)] leading-[1.28] font-normal text-white/95 lg:text-[clamp(1rem,min(4.8vw,2.7svh),2rem)] xl:relative xl:w-[15rem] xl:flex-col xl:items-end xl:justify-between xl:gap-6 xl:py-4 xl:text-right xl:text-[clamp(0.95rem,1.2vw,1.25rem)]">
