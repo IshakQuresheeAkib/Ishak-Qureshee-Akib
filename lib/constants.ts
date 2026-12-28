@@ -56,7 +56,7 @@ export const INTRO_VIDEO = {
   title: "Quick Intro — Ishak Qureshee Akib",
   badge: "INTRO",
   caption: "Watch intro",
-  posterSrc: "/images/ishak-hero-teal.png",
+  posterSrc: "/images/intro-video-poster.jpg",
   driveUrl:
     "https://drive.google.com/file/d/1eGGuQ9661jpD8x-7YZ-ZsP9JEddmcKRM/view?usp=drivesdk",
   embedUrl:

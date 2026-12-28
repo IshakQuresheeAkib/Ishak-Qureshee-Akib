@@ -25,32 +25,31 @@ export default function IntroVideoPreview(): React.ReactElement {
           alt=""
           fill
           sizes="260px"
-          className="object-cover object-top transition-opacity duration-200 group-hover:opacity-90 motion-reduce:transition-none"
+          className="object-cover object-center transition-opacity duration-200 group-hover:opacity-95 motion-reduce:transition-none"
         />
 
-        {/* Dark bottom scrim for crisp badge and label contrast */}
+        {/* Subtle bottom scrim keeps portrait unobstructed while ensuring crisp bar contrast */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060807]/90 via-[#060807]/35 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060807]/85 via-[#060807]/15 to-transparent"
         />
 
-        {/* Centered frosted play trigger */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#060807]/65 text-white backdrop-blur-md transition-colors duration-200 group-hover:border-brand-accent/70 group-hover:bg-brand-primary/80">
-            <Play className="ml-0.5 h-4 w-4 fill-current" strokeWidth={1.75} aria-hidden="true" />
+        {/* Bottom metadata + off-portrait play trigger */}
+        <span className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2">
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 rounded-full border border-brand-accent/40 bg-[#060807]/80 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-brand-accent uppercase backdrop-blur-sm">
+              {INTRO_VIDEO.badge}
+            </span>
+            <span className="truncate text-xs font-medium text-white">
+              {INTRO_VIDEO.caption}
+            </span>
           </span>
-        </span>
 
-        {/* Bottom-left metadata row */}
-        <span className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center gap-2">
-          <span className="rounded-full border border-brand-accent/35 bg-[#060807]/75 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-brand-accent uppercase backdrop-blur-sm">
-            {INTRO_VIDEO.badge}
-          </span>
-          <span className="truncate text-xs font-medium text-white">
-            {INTRO_VIDEO.caption}
+          <span
+            aria-hidden="true"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 bg-[#060807]/75 text-white backdrop-blur-md transition-colors duration-200 group-hover:border-brand-accent group-hover:bg-brand-accent group-hover:text-[#060807] motion-reduce:transition-none"
+          >
+            <Play className="ml-0.5 h-3.5 w-3.5 fill-current" strokeWidth={1.75} aria-hidden="true" />
           </span>
         </span>
       </button>
