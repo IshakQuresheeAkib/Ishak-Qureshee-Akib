@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowUpRight } from "lucide-react";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { resolveIntroVideoSource } from "@/lib/introVideo";
 
 export interface IntroVideoModalProps {
@@ -22,11 +23,14 @@ export default function IntroVideoModal({
   externalUrl,
   triggerRef,
 }: IntroVideoModalProps): React.ReactElement | null {
+  const { stopScroll, startScroll, reducedMotion } = useSmoothScroll();
   const [shouldRender, setShouldRender] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
+  const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
 
   const source = resolveIntroVideoSource(videoUrl);
@@ -34,6 +38,8 @@ export default function IntroVideoModal({
   useEffect(() => {
     if (isOpen) {
       wasOpenRef.current = true;
+      previousFocusRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setShouldRender(true);
       const frame = requestAnimationFrame(() => {
         setIsVisible(true);
@@ -45,14 +51,11 @@ export default function IntroVideoModal({
     setIsVisible(false);
     if (wasOpenRef.current) {
       wasOpenRef.current = false;
-      triggerRef?.current?.focus();
+      (triggerRef?.current ?? previousFocusRef.current)?.focus();
+      previousFocusRef.current = null;
     }
 
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReduced) {
+    if (reducedMotion) {
       setShouldRender(false);
       return;
     }
@@ -61,19 +64,25 @@ export default function IntroVideoModal({
       setShouldRender(false);
     }, 180);
     return () => window.clearTimeout(timer);
-  }, [isOpen, triggerRef]);
+  }, [isOpen, reducedMotion, triggerRef]);
 
-  // Lock body scroll while dialog is mounted
+  // Lock Lenis + document scroll while dialog is mounted
   useEffect(() => {
     if (!shouldRender) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    stopScroll();
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    if (reducedMotion) {
+      document.documentElement.style.overflow = "hidden";
+    }
     return () => {
-      document.body.style.overflow = previousOverflow;
+      startScroll();
+      if (reducedMotion) {
+        document.documentElement.style.overflow = previousHtmlOverflow;
+      }
     };
-  }, [shouldRender]);
+  }, [shouldRender, stopScroll, startScroll, reducedMotion]);
 
-  // Keyboard Escape + focus trap inside dialog
+  // Keyboard Escape + complete focus trap inside dialog
   useEffect(() => {
     if (!shouldRender) return;
 
@@ -93,6 +102,12 @@ export default function IntroVideoModal({
 
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
+
+      if (!dialogRef.current.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
 
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
@@ -129,8 +144,8 @@ export default function IntroVideoModal({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="intro-video-modal-title"
-        className={`relative z-10 w-full max-w-4xl rounded-3xl border border-white/15 bg-[#0F1412]/95 p-4 backdrop-blur-xl sm:rounded-[2rem] sm:p-6 transition-[transform,opacity] motion-reduce:transition-none ${
+        aria-labelledby={titleId}
+        className={`relative z-10 max-h-[92dvh] w-full max-w-[min(56rem,calc((92dvh-11rem)*16/9))] overflow-y-auto overscroll-contain rounded-3xl border border-white/15 bg-[#0F1412]/95 p-4 sm:rounded-[2rem] sm:p-6 transition-[transform,opacity] motion-reduce:transition-none ${
           isVisible
             ? "scale-100 opacity-100 duration-[280ms]"
             : "scale-[0.96] opacity-0 duration-[180ms]"
@@ -144,7 +159,7 @@ export default function IntroVideoModal({
               Intro
             </p>
             <h2
-              id="intro-video-modal-title"
+              id={titleId}
               className="truncate text-base font-medium tracking-tight text-white sm:text-lg"
             >
               {title}
@@ -199,8 +214,9 @@ export default function IntroVideoModal({
         </div>
 
         {/* Quiet fallback bar */}
-        <div className="mt-3.5 flex items-center justify-between gap-4 text-xs text-white/60 sm:mt-4">
-          <span>Press Esc or click outside to close</span>
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-white/60 sm:mt-4">
+          <span className="sm:hidden">Tap outside to close</span>
+          <span className="hidden sm:inline">Press Esc or click outside to close</span>
           <a
             href={externalUrl}
             target="_blank"

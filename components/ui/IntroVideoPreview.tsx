@@ -16,16 +16,16 @@ export default function IntroVideoPreview(): React.ReactElement {
         ref={triggerRef}
         type="button"
         onClick={() => setIsOpen(true)}
-        aria-label={`Play ${INTRO_VIDEO.title}`}
+        aria-label={`${INTRO_VIDEO.caption} — ${INTRO_VIDEO.title}`}
         aria-haspopup="dialog"
-        className="pressable group relative block aspect-video w-full max-w-[260px] cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-[#0c100e] text-left transition-colors duration-200 hover:border-brand-accent/55 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand-accent"
+        className="group relative block aspect-video w-full max-w-[260px] cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-[#0c100e] text-left transition-[transform,border-color] duration-200 hover:border-brand-accent/55 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand-accent"
       >
         <Image
           src={INTRO_VIDEO.posterSrc}
-          alt="Ishak Qureshee Akib intro video thumbnail"
+          alt=""
           fill
           sizes="260px"
-          className="object-cover object-top transition-opacity duration-200 group-hover:opacity-90"
+          className="object-cover object-top transition-opacity duration-200 group-hover:opacity-90 motion-reduce:transition-none"
         />
 
         {/* Dark bottom scrim for crisp badge and label contrast */}
