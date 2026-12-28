@@ -18,7 +18,7 @@ export default function IntroVideoPreview(): React.ReactElement {
         onClick={() => setIsOpen(true)}
         aria-label={`${INTRO_VIDEO.caption} — ${INTRO_VIDEO.title}`}
         aria-haspopup="dialog"
-        className="group relative block aspect-video w-full max-w-[260px] cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-[#0c100e] text-left transition-[transform,border-color] duration-200 hover:border-brand-accent/55 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand-accent"
+        className="group relative block aspect-video w-full max-w-[260px] lg:w-[260px] cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-[#0c100e] text-left transition-[transform,border-color] duration-200 hover:border-brand-accent/55 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand-accent"
       >
         <Image
           src={INTRO_VIDEO.posterSrc}

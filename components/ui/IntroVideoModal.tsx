@@ -41,11 +41,7 @@ export default function IntroVideoModal({
       previousFocusRef.current =
         document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setShouldRender(true);
-      const frame = requestAnimationFrame(() => {
-        setIsVisible(true);
-        closeButtonRef.current?.focus();
-      });
-      return () => cancelAnimationFrame(frame);
+      return;
     }
 
     setIsVisible(false);
@@ -66,6 +62,16 @@ export default function IntroVideoModal({
     return () => window.clearTimeout(timer);
   }, [isOpen, reducedMotion, triggerRef]);
 
+  // Focus close button and start enter transition after the portal mounts
+  useEffect(() => {
+    if (!isOpen || !shouldRender) return;
+    closeButtonRef.current?.focus();
+    const frame = requestAnimationFrame(() => {
+      setIsVisible(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isOpen, shouldRender]);
+
   // Lock Lenis + document scroll while dialog is mounted
   useEffect(() => {
     if (!shouldRender) return;
@@ -82,9 +88,9 @@ export default function IntroVideoModal({
     };
   }, [shouldRender, stopScroll, startScroll, reducedMotion]);
 
-  // Keyboard Escape + complete focus trap inside dialog
+  // Keyboard Escape + complete focus trap while dialog is open
   useEffect(() => {
-    if (!shouldRender) return;
+    if (!isOpen || !shouldRender) return;
 
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === "Escape") {
@@ -120,7 +126,7 @@ export default function IntroVideoModal({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [shouldRender, onClose]);
+  }, [isOpen, shouldRender, onClose]);
 
   if (!shouldRender || typeof document === "undefined") return null;
 

@@ -59,8 +59,6 @@ export const INTRO_VIDEO = {
   posterSrc: "/images/intro-video-poster.jpg",
   driveUrl:
     "https://drive.google.com/file/d/1eGGuQ9661jpD8x-7YZ-ZsP9JEddmcKRM/view?usp=drivesdk",
-  embedUrl:
-    "https://drive.google.com/file/d/1eGGuQ9661jpD8x-7YZ-ZsP9JEddmcKRM/preview",
 } as const;
 
 export const getEmailJSConfig = () => ({

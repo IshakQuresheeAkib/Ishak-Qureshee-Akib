@@ -38,7 +38,7 @@
   - `export interface ResolvedVideoSource { kind: "iframe" | "video" | "invalid"; src: string; }`
   - `export function resolveIntroVideoSource(url: string): ResolvedVideoSource`
 - Produces in `lib/constants.ts`:
-  - `export const INTRO_VIDEO` with `title`, `badge`, `caption`, `posterSrc`, `driveUrl`, `embedUrl`
+  - `export const INTRO_VIDEO` with `title`, `badge`, `caption`, `posterSrc`, `driveUrl`
 
 - [ ] **Step 1: Write the failing test in `lib/introVideo.test.mjs`**
 
@@ -113,9 +113,8 @@ Expected: FAIL with `ERR_MODULE_NOT_FOUND` for `./introVideo.ts`.
   - `title: "Quick Intro — Ishak Qureshee Akib"`
   - `badge: "INTRO"`
   - `caption: "Watch intro"`
-  - `posterSrc: "/images/ishak-hero-teal.png"`
+  - `posterSrc: "/images/intro-video-poster.jpg"`
   - `driveUrl: "https://drive.google.com/file/d/1eGGuQ9661jpD8x-7YZ-ZsP9JEddmcKRM/view?usp=drivesdk"`
-  - `embedUrl: "https://drive.google.com/file/d/1eGGuQ9661jpD8x-7YZ-ZsP9JEddmcKRM/preview"`
 
 - [ ] **Step 4: Run tests to verify they pass**
 
@@ -200,9 +199,31 @@ git commit -m "feat: add accessible IntroVideoModal lightbox component"
 Run: `npm test && npm run lint && npm run build`
 Expected: All tests pass, ESLint reports 0 errors, and `next build` succeeds cleanly.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add components/ui/IntroVideoPreview.tsx components/ui/Footer.tsx
 git commit -m "feat: add compact intro video preview card to footer"
 ```
+
+---
+
+### Task 4: Post-Review Fixes (Focus Lifecycle, Close-Fade Trap, Desktop Width)
+
+**Files:**
+- Modify: `components/ui/IntroVideoModal.tsx`
+- Modify: `components/ui/IntroVideoPreview.tsx`
+- Modify: `lib/constants.ts`
+
+- [x] **Step 1: Move initial modal focus into a post-mount effect**
+  - In `IntroVideoModal.tsx`, separate `setShouldRender(true)` from `closeButtonRef.current?.focus()` and `requestAnimationFrame(() => setIsVisible(true))` by gating focus + enter transition in a dedicated `useEffect` on `[isOpen, shouldRender]` so `closeButtonRef.current` is guaranteed mounted before `.focus()`.
+- [x] **Step 2: Gate the keyboard focus trap on `isOpen && shouldRender`**
+  - In `IntroVideoModal.tsx`, require `isOpen` in the keydown listener effect (`if (!isOpen || !shouldRender) return;`, deps `[isOpen, shouldRender, onClose]`) so pressing `Tab` during the 180ms close fade cannot pull focus back into the unmounting dialog.
+- [x] **Step 3: Preserve 260px preview card width at `lg` viewports**
+  - In `IntroVideoPreview.tsx`, add `lg:w-[260px]` to the `<button>` so `Footer`'s `lg:w-auto` left column does not collapse the preview to the 160px logo width and truncate `"Watch intro"`.
+- [x] **Step 4: Remove unused `INTRO_VIDEO.embedUrl` config**
+  - Remove the dead `embedUrl` property from `INTRO_VIDEO` in `lib/constants.ts` (the resolver derives `/preview` from `driveUrl`).
+- [x] **Step 5: Verify via `npm test`, `npm run lint`, `npm run build`, and live browser checks**
+  - Confirm initial focus lands on `"Close intro video"` after click.
+  - Confirm `Escape` followed immediately by `Tab` does not pull focus back into the fading dialog or drop it to `<body>`.
+  - Confirm preview card renders at `260×146` and `"Watch intro"` is not truncated at `1024px`, `1280px`, and `1440px`.
