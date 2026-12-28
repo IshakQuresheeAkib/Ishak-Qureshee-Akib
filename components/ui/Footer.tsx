@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import SocialLinks from "@/components/ui/SocialLinks";
 import PillButton from "@/components/ui/PillButton";
+import IntroVideoPreview from "@/components/ui/IntroVideoPreview";
 import { useContactModal } from "@/components/providers/ContactModalProvider";
 import { EXTERNAL_URLS, PERSONAL_INFO } from "@/lib/constants";
 import { isDesktopStickyEligible } from "@/lib/motionConfig";
@@ -69,7 +70,7 @@ export default function Footer(): React.ReactElement {
         >
           {/* Top CTA row — Elena Voss pattern: CTA & button above centered logo on mobile/tablet; logo left & right-aligned CTA on desktop */}
           <div className="flex flex-col-reverse items-center justify-between gap-8 border-b border-white/15 pb-8 text-center sm:gap-10 sm:pb-10 lg:flex-row lg:items-start lg:text-right">
-            <div className="shrink-0 lg:pt-1">
+            <div className="flex w-full shrink-0 flex-col items-center gap-5 lg:w-auto lg:items-start lg:gap-6 lg:pt-1">
               <Image
                 src="/images/akib-logo.svg"
                 width={1862}
@@ -78,6 +79,7 @@ export default function Footer(): React.ReactElement {
                 sizes="(min-width: 768px) 160px, 144px"
                 className="h-auto w-36 md:w-40"
               />
+              <IntroVideoPreview />
             </div>
 
             <div className="flex flex-col items-center gap-6 lg:w-[70%] lg:items-end lg:gap-7">
