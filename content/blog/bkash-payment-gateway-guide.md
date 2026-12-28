@@ -210,7 +210,7 @@ A state machine is a list of allowed statuses and allowed moves. It stops you fr
 - Treating a timeout as a failure.
 - Letting a cancelled payment move back to "paid" because a late message arrived.
 
-The state machine is the spine of the whole integration. The API calls are just the muscles.
+> The state machine is the spine of the whole integration. The API calls are just the muscles.
 
 ### The five laws
 

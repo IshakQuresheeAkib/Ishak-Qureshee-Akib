@@ -5,6 +5,7 @@ import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
 import rehypeSlug from "rehype-slug";
+import rehypeShiki from "@shikijs/rehype";
 import rehypeStringify from "rehype-stringify";
 import {
   BLOG_POSTS,
@@ -70,15 +71,27 @@ function getContentPath(sourceFile: string): string {
   return path.join(process.cwd(), "content", "blog", sourceFile);
 }
 
-export async function renderMarkdownToHtml(markdown: string): Promise<string> {
-  const result = await unified()
-    .use(remarkParse)
-    .use(remarkGfm)
-    .use(remarkRehype, { allowDangerousHtml: false })
-    .use(rehypeSlug)
-    .use(rehypeStringify)
-    .process(markdown);
+const markdownProcessor = unified()
+  .use(remarkParse)
+  .use(remarkGfm)
+  .use(remarkRehype, { allowDangerousHtml: false })
+  .use(rehypeSlug)
+  .use(rehypeShiki, {
+    theme: "ayu-dark",
+    fallbackLanguage: "text",
+    addLanguageClass: true,
+    transformers: [
+      {
+        pre(node) {
+          node.properties["data-language"] = this.options.lang;
+        },
+      },
+    ],
+  })
+  .use(rehypeStringify);
 
+export async function renderMarkdownToHtml(markdown: string): Promise<string> {
+  const result = await markdownProcessor.process(markdown);
   return String(result);
 }
 

@@ -11,7 +11,7 @@ Meta tracking works best through two parallel channels:
 1. **Meta Pixel (Client):** JavaScript runs in the browser. It records actions like page views, button clicks, and cart updates with `_fbp` and `_fbc` cookies.
 2. **Conversions API (Server):** Express sends HTTP POST requests directly to Meta Graph API.
 
-Ad blockers and browser privacy tools drop up to 40% of browser events. Server traffic bypasses ad blockers. The hybrid model runs both channels together to capture all conversions.
+> Ad blockers and browser privacy tools drop up to 40% of browser events. Server traffic bypasses ad blockers. The hybrid model runs both channels together to capture all conversions.
 
 ### How Deduplication Works
 
