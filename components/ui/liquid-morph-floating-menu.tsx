@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 
@@ -8,6 +9,7 @@ const items = [
   { label: "About Me", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Personal Blog", href: "#blog" },
 ];
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -29,6 +31,9 @@ export default function LiquidMorphFloatingMenu(): React.ReactElement {
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const navId = useId();
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === "/";
   const { reducedMotion, scrollToTarget } = useSmoothScroll();
   const iconTransition = { duration: reducedMotion ? 0 : 0.4, ease };
 
@@ -57,6 +62,10 @@ export default function LiquidMorphFloatingMenu(): React.ReactElement {
 
     event.preventDefault();
     closeAndFocusTrigger();
+    if (!isHome) {
+      router.push(`/${href}`);
+      return;
+    }
     window.history.replaceState(null, "", href);
     scrollToTarget(href, { immediate: reducedMotion });
   }
@@ -64,7 +73,7 @@ export default function LiquidMorphFloatingMenu(): React.ReactElement {
   return (
     <div
       ref={rootRef}
-      className="relative h-(--trigger-height) w-11 [--menu-height:12.5rem] [--menu-width:min(13rem,90vw)] [--trigger-height:2.75rem] min-[400px]:w-26 md:[--menu-height:16.25rem] md:[--menu-width:17.5rem] md:[--trigger-height:3rem]"
+      className="relative h-(--trigger-height) w-11 [--menu-height:15.5rem] [--menu-width:min(13.5rem,90vw)] [--trigger-height:2.75rem] min-[400px]:w-26 md:[--menu-height:19.25rem] md:[--menu-width:18rem] md:[--trigger-height:3rem]"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
       }}
@@ -139,7 +148,7 @@ export default function LiquidMorphFloatingMenu(): React.ReactElement {
           {items.map(({ label, href }, index) => (
             <motion.a
               key={href}
-              href={href}
+              href={isHome ? href : `/${href}`}
               aria-label={label}
               onClick={(event) => selectSection(event, href)}
               className="flex min-h-11 items-center rounded-md px-3 text-lg font-medium uppercase tracking-tight focus-visible:opacity-100! focus-visible:outline-white! md:text-2xl"
