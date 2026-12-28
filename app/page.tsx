@@ -3,6 +3,7 @@ import PortfolioSection from "@/components/sections/PortfolioSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
 import HighlightsSection from "@/components/sections/HighlightsSection";
+import BlogSection from "@/components/sections/BlogSection";
 import FaqSection from "@/components/sections/FaqSection";
 import { PERSONAL_INFO, SOCIAL_LINKS } from "@/lib/constants";
 
@@ -49,6 +50,7 @@ export default function HomePage(): React.ReactElement {
       <AboutSection />
       <ExperienceSection />
       <HighlightsSection />
+      <BlogSection />
       <FaqSection />
     </>
   );

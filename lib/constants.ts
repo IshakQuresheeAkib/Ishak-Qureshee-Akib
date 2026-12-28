@@ -52,6 +52,15 @@ export const EXTERNAL_URLS = {
     "https://www.dropbox.com/scl/fi/5t5b4xapf2ktardww479f/Akib_software_developer.pdf?rlkey=3o3kso6hfme7fjj8oio7dcroo&st=3seeh8rm&dl=1",
 } as const;
 
+export const INTRO_VIDEO = {
+  title: "Quick Intro — Ishak Qureshee Akib",
+  badge: "INTRO",
+  caption: "Watch intro",
+  posterSrc: "/images/intro-video-poster.jpg",
+  driveUrl:
+    "https://drive.google.com/file/d/1eGGuQ9661jpD8x-7YZ-ZsP9JEddmcKRM/view?usp=drivesdk",
+} as const;
+
 export const getEmailJSConfig = () => ({
   serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "",
   templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "",

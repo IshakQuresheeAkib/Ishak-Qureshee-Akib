@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import { CustomEase } from "gsap/CustomEase";
@@ -30,16 +31,15 @@ export default function Header(): React.ReactElement {
 
   const [isBlurred, setIsBlurred] = useState(false);
 
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === "/";
   const { scrollToTarget, reducedMotion } = useSmoothScroll();
   const { introPhase, skipIntro, isIntroComplete, markFlipping, markComplete } =
     useIntroPreloader();
 
   introPhaseRef.current = introPhase;
 
-  // Modern upright preloader choreography:
-  // 1) Crisp upright baseline rise (a, k, i, b) + soft-focus precision drop for the #00dada apex triangle
-  // 2) Seamless 1:1 swap to unified full-res SVG
-  // 3) Magnetic GSAP Flip glide into #header-logo slot with strong cubic-bezier deceleration
   useEffect(() => {
     const word = wordRef.current;
     const slicesWrap = slicesWrapRef.current;
@@ -56,7 +56,7 @@ export default function Header(): React.ReactElement {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hasHash = Boolean(window.location.hash && window.location.hash.length > 1);
 
-    if (skipIntro || prefersReduced || hasHash) {
+    if (skipIntro || prefersReduced || hasHash || !isHome) {
       word.classList.remove("akib-word--stage");
       word.classList.add("akib-word--docked");
       if (unifiedImg) gsap.set(unifiedImg, { opacity: 1 });
@@ -225,7 +225,7 @@ export default function Header(): React.ReactElement {
         slicesWrap.style.opacity = "";
       }
     };
-  }, [markComplete, markFlipping, reducedMotion, skipIntro]);
+  }, [isHome, markComplete, markFlipping, reducedMotion, skipIntro]);
 
   // Hide-on-scroll-down / show-on-scroll-up header behavior (active once intro completes)
   useEffect(() => {
@@ -306,9 +306,13 @@ export default function Header(): React.ReactElement {
       <div className="mx-auto flex w-full items-center justify-between gap-3 sm:gap-4">
         <a
           id="header-logo"
-          href="#banner"
+          href={isHome ? "#banner" : "/"}
           onClick={(e) => {
             e.preventDefault();
+            if (!isHome) {
+              router.push("/");
+              return;
+            }
             scrollToTarget(0);
           }}
           className="akib-logo-link pressable inline-flex shrink-0 items-center"
